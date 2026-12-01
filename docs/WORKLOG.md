@@ -67,6 +67,19 @@ Unchanged during this work:
 - `app/globals.css`
 - `app/api/print-cards/route.ts`
 
+## Latest follow-up — 2026-12-01
+Updated `app/globals.css` on `production`:
+- Removed the obsolete active-step CSS that hid every settings group except the selected tab.
+- Removed the conditional visibility rules for the template library and batch history.
+- Kept the horizontal section navigation and anchor-based scrolling; settings now remain in one continuous vertical flow.
+- Preserved the existing live preview sizing/sticky rules and the card rendering code.
+- CSS-only change; no database, API, billing, snapshot or print logic changed.
+
+Verification performed through GitHub read-back:
+- The obsolete visibility block is absent.
+- No `display:none !important` rules remain in the stylesheet.
+- Full local TypeScript/build and Android visual verification are still pending; do not mark this change fully tested until those checks are run.
+
 ## Important implementation limitations / open risks
 - Live preview and PDF still have separate markup trees. Palette, text styling and background-image logic are shared, but full single-source rendering is not yet complete.
 - Only rectangle and square card shapes are supported; circle, rounded and triangle are retired.
