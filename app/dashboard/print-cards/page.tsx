@@ -185,6 +185,10 @@ export default function PrintCardsPage() {
   const [printedCards, setPrintedCards] = useState<any[]>([])
   const [batchPrintSnapshot, setBatchPrintSnapshot] = useState<any>(null)
   const [showConfirm, setShowConfirm] = useState(false)
+  const [confirmStage, setConfirmStage] = useState<'preview' | 'confirm'>('preview')
+  const [showDesignPreview, setShowDesignPreview] = useState(false)
+  const [batchPreviewMarkup, setBatchPreviewMarkup] = useState<string[]>([])
+  const [batchPreviewLoading, setBatchPreviewLoading] = useState(false)
   const [isSaving, setIsSaving] = useState(false)
   const [printRetryAvailable, setPrintRetryAvailable] = useState(false)
   const [batchIdempotencyKey, setBatchIdempotencyKey] = useState<string | null>(null)
@@ -201,7 +205,6 @@ export default function PrintCardsPage() {
   const [activeDesignTemplate, setActiveDesignTemplate] = useState('royal-blue')
   const [cardsCountDraft, setCardsCountDraft] = useState('100')
   const [colsCountDraft, setColsCountDraft] = useState('3')
-  const previewRef = useRef<HTMLDivElement>(null)
   const [previewCardMarkup, setPreviewCardMarkup] = useState('')
 
   const [formData, setFormData] = useState({
@@ -841,6 +844,8 @@ const fontFamilies: any = {
     })
     setBatchIdempotencyKey(nextIdempotencyKey)
     setPrintRetryAvailable(false)
+    setBatchPreviewMarkup([])
+    setConfirmStage('preview')
     setShowConfirm(true)
   }
 
@@ -854,6 +859,21 @@ const fontFamilies: any = {
       })
     return () => { current = false }
   }, [previewNumber, formData])
+
+  useEffect(() => {
+    if (!showConfirm || printedCards.length === 0) return
+    let current = true
+    const pageSize = Math.min(6, Math.max(1, Number(batchPrintSnapshot?.settings?.colsCount) || 3) * 2)
+    setBatchPreviewLoading(true)
+    Promise.all(printedCards.slice(0, pageSize).map((card) => renderCardMarkup(card)))
+      .then((markup) => { if (current) setBatchPreviewMarkup(markup) })
+      .catch((error) => {
+        console.error('Batch preview render failed:', error)
+        if (current) setBatchPreviewMarkup([])
+      })
+      .finally(() => { if (current) setBatchPreviewLoading(false) })
+    return () => { current = false }
+  }, [showConfirm, printedCards, batchPrintSnapshot])
 
   const confirmAndPrint = async () => {
     if (isSaving || printedCards.length === 0) return
@@ -1097,69 +1117,21 @@ const fontFamilies: any = {
               <span>{formData.cardStyle === 'plain' ? 'الكروت العادية' : 'الكروت الملونة'}</span>
             </div>
                     {studioTask === 'design' && <>
-        {/* المعاينة الديناميكية - تظهر في وضع التصميم فقط */}
-        <div ref={previewRef} className="print-cards-preview studio-preview-dock" style={{
-          position: 'sticky', top: '4px', zIndex: 100, marginBottom: '12px',
-          background: 'rgba(255,255,255,0.05)', backdropFilter: 'blur(18px)',
-          borderRadius: '16px', padding: '10px',
-          border: '1px solid rgba(124,58,237,0.38)',
-          boxShadow: '0 10px 30px rgba(0,0,0,0.28)'
-        }}>
-          <div className="studio-preview-toolbar" style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', marginBottom: '6px' }}>
-            <div style={{ display: 'flex', gap: '8px' }}>
-              <button onClick={() => { void exportSamplePDF() }} style={{ padding: '8px 15px', background: 'linear-gradient(135deg, #2563eb, #7c3aed)', color: '#0f172a', border: 'none', borderRadius: '8px', fontSize: '13px', fontWeight: 'bold', cursor: 'pointer', boxShadow: '0 4px 15px rgba(37,99,235,0.30)' }}>
-                📄 عينة PDF
-              </button>
-            </div>
-          </div>
-          <div style={{ display: 'flex', justifyContent: 'center' }}>
-            <div
-              className="print-cards-preview-card"
-              data-card-shape={previewCard.cardShape}
-              style={{ width: '100%', maxWidth: previewCard.cardShape === 'square' ? '280px' : '440px' }}
-              dangerouslySetInnerHTML={{ __html: previewCardMarkup }}
-            />
-          </div>
-          <div className="studio-preview-caption" dir="rtl">
-            <span>👁️ معاينة الكرت</span>
-            <small>تتحدث مباشرة مع كل تعديل</small>
-          </div>
+        <div className="studio-preview-action-row">
+          <button type="button" className="studio-preview-open-button" onClick={() => setShowDesignPreview(true)}>
+            <span aria-hidden="true">◉</span> معاينة التصميم
+          </button>
+          <span>افحص شكل البطاقة قبل إنشاء الدفعة</span>
         </div>
-
-
-        </>}
 
         <nav className="studio-workspace-tabs" aria-label="مساحة العمل">
           <button type="button" className={studioTask === 'design' ? 'is-active' : ''} onClick={() => { setStudioTask('design'); goToStudioStep('identity') }}><span>🎨</span><strong>التصميم</strong><small>القوالب والألوان والخطوط</small></button>
           <button type="button" className={studioTask === 'print' ? 'is-active' : ''} onClick={() => { setStudioTask('print'); goToStudioStep('print') }}><span>🖨️</span><strong>الطباعة</strong><small>المقاسات والتوزيع وملف PDF</small></button>
         </nav>
 
-        <div className="studio-stepper-wrap" hidden={studioTask === 'print'}>
-          <nav className="studio-section-nav" aria-label="خطوات إعداد تصميم الكرت">
-          {studioSectionSteps.map((section) => (
-            <button
-              key={section.id}
-              type="button"
-              className={`studio-section-tab${activeStudioSection === section.id ? ' is-active' : ''}`}
-              aria-current={activeStudioSection === section.id ? 'location' : undefined}
-              onClick={() => goToStudioStep(section.id)}
-            >
-              <span aria-hidden="true">{section.icon}</span>
-              <span>{section.label}</span>
-            </button>
-          ))}
-          </nav>
-          <div className="studio-step-controls">
-            <button type="button" onClick={() => {
-              const index = studioSectionSteps.findIndex((item) => item.id === activeStudioSection)
-              goToStudioStep(studioSectionSteps[Math.max(0, index - 1)].id)
-            }} disabled={activeStudioSection === studioSectionSteps[0].id}>السابق</button>
-            <span>{Math.max(1, studioSectionSteps.findIndex((item) => item.id === activeStudioSection) + 1)} / {studioSectionSteps.length}</span>
-            <button type="button" onClick={() => {
-              const index = studioSectionSteps.findIndex((item) => item.id === activeStudioSection)
-              goToStudioStep(studioSectionSteps[Math.min(studioSectionSteps.length - 1, index + 1)].id)
-            }} disabled={activeStudioSection === studioSectionSteps[studioSectionSteps.length - 1].id}>التالي ←</button>
-          </div>
+        <div className="studio-vertical-flow-intro">
+          <strong>{studioTask === 'design' ? 'إعداد تصميم البطاقة' : 'إعداد الطباعة وتجهيز الدفعة'}</strong>
+          <span>{studioTask === 'design' ? 'تابع الإعدادات رأسياً من الهوية حتى اللمسات النهائية.' : 'راجع المقاسات والكمية والتوزيع قبل معاينة الدفعة.'}</span>
         </div>
 
         <section aria-labelledby="batch-history-heading" data-active-step={activeStudioSection} style={{ marginBottom: '20px', padding: '20px', borderRadius: '18px', background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(214,173,85,0.45)', boxShadow: '0 8px 28px rgba(0,0,0,0.18)' }}>
@@ -1956,48 +1928,77 @@ const fontFamilies: any = {
         )}
 
 
-        {/* نافذة تأكيد الكمية */}
+        {/* معاينة الدفعة أولاً، ثم التأكيد النهائي والخصم */}
         {showConfirm && printedCards.length > 0 && (
-          <div className="print-cards-modal" style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.9)', backdropFilter: 'blur(10px)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px', zIndex: 1000 }}>
-            <div className="print-cards-modal-card" style={{ background: 'linear-gradient(135deg, #1e293b, #0f172a)', borderRadius: '25px', padding: '30px', maxWidth: '500px', width: '100%', border: '2px solid rgba(124,58,237,0.45)', boxShadow: '0 20px 60px rgba(0,0,0,0.5)' }}>
-              <div style={{ textAlign: 'center', marginBottom: '25px' }}>
-                <div style={{ fontSize: '60px', marginBottom: '15px' }}>🖨️</div>
-                <h2 style={{ color: '#FFD700', margin: '0 0 10px 0', fontSize: '24px' }}>تأكيد طباعة الكروت</h2>
-                <p style={{ color: '#94a3b8', margin: 0, fontSize: '14px' }}>هل تريد طباعة الكروت بالكمية المحددة؟</p>
+          <div className="print-cards-modal studio-batch-preview-overlay" role="dialog" aria-modal="true" aria-labelledby="batch-preview-title">
+            <div className="print-cards-modal-card studio-batch-preview-modal">
+              <div className="studio-modal-heading">
+                <span aria-hidden="true">{confirmStage === 'preview' ? '▦' : '✓'}</span>
+                <h2 id="batch-preview-title">{confirmStage === 'preview' ? 'معاينة الكروت قبل الطباعة' : 'مراجعة التأكيد النهائي'}</h2>
+                <p>{confirmStage === 'preview' ? 'راجع شكل الكروت وأرقامها قبل حفظ الدفعة أو خصم الرصيد.' : 'لن يتم حفظ الدفعة أو خصم الرصيد إلا بعد ضغطك على تأكيد الطباعة.'}</p>
               </div>
-              <div style={{ background: 'rgba(0,255,255,0.1)', borderRadius: '15px', padding: '20px', marginBottom: '25px', border: '1px solid rgba(124,58,237,0.45)' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '12px', paddingBottom: '12px', borderBottom: '1px solid rgba(255,255,255,0.1)' }}>
-                  <span style={{ color: '#94a3b8' }}>الشبكة:</span>
-                  <span style={{ color: '#fff', fontWeight: 'bold' }}>{formData.networkName}</span>
-                </div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '12px', paddingBottom: '12px', borderBottom: '1px solid rgba(255,255,255,0.1)' }}>
-                  <span style={{ color: '#94a3b8' }}>الكمية:</span>
-                  <span style={{ color: '#FFD700', fontWeight: 'bold', fontSize: '18px' }}>{printedCards.length} كرت</span>
-                </div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '12px', paddingBottom: '12px', borderBottom: '1px solid rgba(255,255,255,0.1)' }}>
-                  <span style={{ color: '#94a3b8' }}>المدة:</span>
-                  <span style={{ color: '#fff', fontWeight: 'bold' }}>{formData.cardTime} {timeLabels[formData.cardTimeType]}</span>
-                </div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '12px', paddingBottom: '12px', borderBottom: '1px solid rgba(255,255,255,0.1)' }}>
-                  <span style={{ color: '#94a3b8' }}>السعة:</span>
-                  <span style={{ color: '#fff', fontWeight: 'bold' }}>{formData.dataPackage === 'unlimited' ? 'بدون حد' : formData.dataAmount + ' ' + formData.dataUnit}</span>
-                </div>
-                <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                  <span style={{ color: '#94a3b8' }}>السعر:</span>
-                  <span style={{ color: '#FFD700', fontWeight: 'bold', fontSize: '18px' }}>{formData.cardPrice} جنيه</span>
-                </div>
-              </div>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
-                <button onClick={() => void confirmAndPrint()} disabled={isSaving} style={{ padding: '15px', background: isSaving ? '#64748b' : 'linear-gradient(135deg, #10b981, #059669)', color: '#fff', fontSize: '16px', fontWeight: 'bold', borderRadius: '12px', border: 'none', cursor: isSaving ? 'wait' : 'pointer', opacity: isSaving ? 0.7 : 1, boxShadow: '0 5px 20px rgba(16,185,129,0.4)' }}>
-                  {isSaving ? '⏳ جارٍ حفظ الكروت...' : '✅ تأكيد الطباعة'}
-                </button>
-                <button onClick={() => setShowConfirm(false)} style={{ padding: '15px', background: 'rgba(255,255,255,0.1)', color: '#fff', fontSize: '16px', fontWeight: 'bold', borderRadius: '12px', border: '2px solid rgba(255,255,255,0.2)', cursor: 'pointer' }}>
-                  ❌ إلغاء
-                </button>
-              </div>
+              {confirmStage === 'preview' ? (
+                <>
+                  <div className="studio-batch-preview-summary">
+                    <span>إجمالي الدفعة <b>{printedCards.length.toLocaleString('ar')} كرت</b></span>
+                    <span>معاينة الصفحة الأولى <b>{Math.min(printedCards.length, batchPreviewMarkup.length)} كرت</b></span>
+                    <span>الشكل <b>{formData.cardShape === 'square' ? 'مربع' : 'مستطيل'}</b></span>
+                  </div>
+                  {batchPreviewLoading ? (
+                    <div className="studio-batch-preview-loading" role="status">جارٍ تجهيز معاينة الكروت ورموز QR…</div>
+                  ) : batchPreviewMarkup.length > 0 ? (
+                    <div className="studio-batch-preview-grid">
+                      {batchPreviewMarkup.map((markup, index) => (
+                        <div className="studio-batch-preview-item" key={printedCards[index]?.id || index}>
+                          <div className="studio-batch-preview-card" dangerouslySetInnerHTML={{ __html: markup }} />
+                          <small>{String(printedCards[index]?.username || '')}</small>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="studio-batch-preview-loading" role="alert">تعذر تجهيز المعاينة. أغلق النافذة وأعد إنشاء الدفعة للمحاولة مرة أخرى.</div>
+                  )}
+                  <div className="studio-modal-actions">
+                    <button type="button" onClick={() => setShowConfirm(false)}>رجوع للتعديل</button>
+                    <button type="button" className="is-primary" onClick={() => setConfirmStage('confirm')} disabled={batchPreviewLoading || batchPreviewMarkup.length === 0}>متابعة إلى التأكيد النهائي ←</button>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <div className="studio-batch-preview-summary studio-final-summary">
+                    <span>الشبكة <b>{formData.networkName}</b></span>
+                    <span>عدد الكروت <b>{printedCards.length.toLocaleString('ar')}</b></span>
+                    <span>المدة <b>{formData.cardTime} {timeLabels[formData.cardTimeType]}</b></span>
+                    <span>السعة <b>{formData.dataPackage === 'unlimited' ? 'بدون حد' : formData.dataAmount + ' ' + formData.dataUnit}</b></span>
+                    <span>السعر للكرت <b>{formData.cardPrice} جنيه</b></span>
+                  </div>
+                  <p className="studio-charge-notice">تأكيدك سيرسل الدفعة للحفظ، وسيتم احتساب خصم الرصيد وفق عدد الكروت المعتمد في الخادم. لا يحدث أي خصم في مرحلة المعاينة.</p>
+                  <div className="studio-modal-actions">
+                    <button type="button" onClick={() => setConfirmStage('preview')} disabled={isSaving}>العودة للمعاينة</button>
+                    <button type="button" className="is-primary" onClick={() => void confirmAndPrint()} disabled={isSaving}>{isSaving ? 'جارٍ الحفظ…' : 'تأكيد الطباعة والخصم'}</button>
+                  </div>
+                </>
+              )}
             </div>
           </div>
         )}
+
+        {showDesignPreview && (
+          <div className="print-cards-modal studio-design-preview-overlay" role="dialog" aria-modal="true" aria-labelledby="design-preview-title" onClick={() => setShowDesignPreview(false)}>
+            <div className="print-cards-modal-card studio-design-preview-modal" onClick={(event) => event.stopPropagation()}>
+              <div className="studio-modal-heading">
+                <span aria-hidden="true">◉</span>
+                <h2 id="design-preview-title">معاينة تصميم البطاقة</h2>
+                <p>هذه معاينة للتصميم الحالي فقط؛ لا تنشئ دفعة ولا تخصم رصيداً.</p>
+              </div>
+              <div className="studio-design-preview-stage">
+                {previewCardMarkup ? <div className="studio-design-preview-card" dangerouslySetInnerHTML={{ __html: previewCardMarkup }} /> : <span>جارٍ تجهيز المعاينة…</span>}
+              </div>
+              <button type="button" className="studio-preview-close-button" onClick={() => setShowDesignPreview(false)}>العودة إلى الإعدادات</button>
+            </div>
+          </div>
+        )}
+
       </div>
     </div>
   )
