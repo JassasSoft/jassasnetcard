@@ -123,3 +123,5 @@ Verification performed through GitHub read-back:
 - Removed the always-visible inline card preview. Added an explicit `معاينة التصميم` action in the workspace, available while working in design or print mode, opening a dedicated preview dialog that uses the shared `renderCardMarkup` renderer.
 - Changed generated-batch flow: generating cards now opens a batch preview first. It renders up to six cards from the first sheet/page with their actual usernames and QR codes. The user must proceed to a separate final-confirmation step before `confirmAndPrint` can POST the batch to `/api/print-cards`; the existing idempotency key and save/print retry flow are retained.
 - Added responsive dialog styles and vertical-flow styling. Validation pending: run `git diff --check`, `npx tsc --noEmit`, and `npm run build`, then verify preview dialogs and batch confirmation on Android. No production merge or customer deployment was performed.
+
+- Extended the generated-batch preview with pagination: up to six cards per preview group, with previous/next navigation across the entire generated batch before final confirmation.
