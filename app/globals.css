@@ -6145,3 +6145,14 @@ body {
   .print-cards-shell .studio-batch-preview-modal,
   .print-cards-shell .studio-design-preview-modal { padding:14px !important; }
 }
+
+.print-cards-shell .studio-batch-preview-pagination {
+  display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:10px;
+  padding:8px 10px; border:1px solid #c9d8e7; border-radius:11px; background:#edf4fb;
+  color:#315575; font-size:12px; font-weight:800;
+}
+.print-cards-shell .studio-batch-preview-pagination button {
+  min-height:36px; padding:7px 13px; border:1px solid #b8cce0; border-radius:9px;
+  background:#fff; color:#234563; font-weight:800;
+}
+.print-cards-shell .studio-batch-preview-pagination button:disabled { opacity:.4; cursor:not-allowed; }
