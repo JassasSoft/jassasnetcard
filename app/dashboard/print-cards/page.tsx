@@ -1116,7 +1116,6 @@ const fontFamilies: any = {
               <button type="button" onClick={() => setStudioEntry('choose')}>← تغيير نوع الكرت</button>
               <span>{formData.cardStyle === 'plain' ? 'الكروت العادية' : 'الكروت الملونة'}</span>
             </div>
-                    {studioTask === 'design' && <>
         <div className="studio-preview-action-row">
           <button type="button" className="studio-preview-open-button" onClick={() => setShowDesignPreview(true)}>
             <span aria-hidden="true">◉</span> معاينة التصميم
