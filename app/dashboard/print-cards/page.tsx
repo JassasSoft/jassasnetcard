@@ -1114,7 +1114,7 @@ const fontFamilies: any = {
           </div>
           <div style={{ display: 'flex', justifyContent: 'center' }}>
             <div
-              className="print-cards-preview-card studio-preview-card"
+              className="print-cards-preview-card"
               data-card-shape={previewCard.cardShape}
               style={{ width: '100%', maxWidth: previewCard.cardShape === 'square' ? '280px' : '440px' }}
               dangerouslySetInnerHTML={{ __html: previewCardMarkup }}
