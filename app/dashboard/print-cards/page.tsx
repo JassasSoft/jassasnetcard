@@ -198,6 +198,7 @@ export default function PrintCardsPage() {
   const [selectedTextStyleKey, setSelectedTextStyleKey] = useState('network')
   const [activeStudioSection, setActiveStudioSection] = useState('identity')
   const [studioEntry, setStudioEntry] = useState<'choose' | 'workspace'>('choose')
+  const [studioCardType, setStudioCardType] = useState<'plain' | 'colored'>('plain')
   const [studioTask, setStudioTask] = useState<'design' | 'print'>('design')
   const [activeDesignTemplate, setActiveDesignTemplate] = useState('royal-blue')
   const [cardsCountDraft, setCardsCountDraft] = useState('100')
@@ -1091,7 +1092,7 @@ const fontFamilies: any = {
 
 
   return (
-    <div className="print-cards-shell" style={{ minHeight: '100vh', padding: '15px', fontFamily: 'Segoe UI, Tahoma' }}>
+    <div className="print-cards-shell" data-card-type={studioCardType} style={{ minHeight: '100vh', padding: '15px', fontFamily: 'Segoe UI, Tahoma' }}>
       <div style={{ maxWidth: '1120px', width: '100%', margin: '0 auto' }}>
         
         <header className="print-cards-header">
@@ -1121,14 +1122,14 @@ const fontFamilies: any = {
               <p>اختر نوع الكروت، ثم انتقل إلى التصميم أو تجهيز الطباعة.</p>
             </div>
             <div className="studio-entry-grid">
-              <button type="button" className="studio-entry-card studio-entry-plain" onClick={() => { setFormData(current => ({ ...current, cardStyle: 'plain' })); setStudioTask('design'); setStudioEntry('workspace') }}>
+              <button type="button" className="studio-entry-card studio-entry-plain" onClick={() => { setStudioCardType('plain'); setActiveDesignTemplate('classic-clean'); setFormData(current => ({ ...current, cardStyle: 'plain', cardBackgroundImage: '' })); setStudioTask('design'); setStudioEntry('workspace') }}>
                 <span className="studio-entry-art"><span>▤</span><i>JASSAS NET</i><small>HOTSPOT VOUCHER</small></span>
                 <strong>الكروت العادية</strong>
                 <small>تصميم عملي واقتصادي، واضح وسهل القراءة</small>
                 <span className="studio-entry-features">قوالب بسيطة · خطوط واضحة · طباعة اقتصادية</span>
                 <b>اختيار الكروت العادية ←</b>
               </button>
-              <button type="button" className="studio-entry-card studio-entry-color" onClick={() => { setFormData(current => ({ ...current, cardStyle: 'colored' })); setStudioTask('design'); setStudioEntry('workspace') }}>
+              <button type="button" className="studio-entry-card studio-entry-color" onClick={() => { setStudioCardType('colored'); setActiveDesignTemplate('sky-minimal'); setFormData(current => ({ ...current, cardStyle: 'three-color' })); setStudioTask('design'); setStudioEntry('workspace') }}>
                 <span className="studio-entry-art"><span>✦</span><i>JASSAS NET</i><small>PREMIUM HOTSPOT</small></span>
                 <strong>الكروت الملونة</strong>
                 <small>ألوان متناسقة وإطارات وتأثيرات فاخرة</small>
@@ -1486,7 +1487,10 @@ const fontFamilies: any = {
             </div>
             <p style={{ margin: '0 0 12px', color: '#cbd5e1', fontSize: '12px', lineHeight: 1.7 }}>اختر نقطة بداية، ثم عدّل الألوان والخطوط والخانات بحرية. القالب يغيّر المظهر فقط ولا يغيّر بيانات الشبكة أو إعدادات إنشاء الكروت.</p>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2,minmax(0,1fr))', gap: '8px' }}>
-              {CARD_DESIGN_TEMPLATES.map((template) => {
+              {CARD_DESIGN_TEMPLATES.filter((template) => studioCardType === 'plain'
+                ? template.cardStyle === 'plain' || template.cardStyle === 'luxury'
+                : template.cardStyle === 'three-color' || template.cardStyle === 'colored'
+              ).map((template) => {
                 const selected = activeDesignTemplate === template.id
                 const swatch = template.id === 'classic-clean'
                   ? 'linear-gradient(135deg,#fff,#e5e7eb)'
@@ -1540,11 +1544,14 @@ const fontFamilies: any = {
           <h3 id="studio-section-design" style={{ color: '#FFD700', margin: '25px 0 15px 0', fontSize: '18px', fontWeight: 'bold', borderBottom: '2px solid rgba(124,58,237,0.45)', paddingBottom: '10px' }}>🎨 أوضاع تصميم الكرت</h3>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '10px', marginBottom: '14px' }}>
             {([
-              { value: 'plain', title: 'كروت عادي', detail: 'نظيف وعملي بلا زخارف أو ألوان تصميم', active: 'linear-gradient(135deg,#e5e7eb,#9ca3af)', ink: '#111827' },
-              { value: 'luxury', title: 'كروت عادي فاخر', detail: 'إطارات وزخارف راقية بألوان هادئة', active: 'linear-gradient(135deg,#123f78,#d6ad55)', ink: '#fffaf0' },
-              { value: 'three-color', title: 'كروت ملونه', detail: 'تدرج متناسق من 3 إلى 4 ألوان', active: 'linear-gradient(135deg,#2563eb,#7c3aed)', ink: '#ffffff' },
-              { value: 'colored', title: 'كروت ملونه فخمه', detail: 'لوحات ألوان وصورة خلفية وتأثيرات كاملة', active: 'linear-gradient(135deg,#0f766e,#2563eb,#d4af37)', ink: '#ffffff' },
-            ] as const).map((mode) => {
+              { value: 'plain', title: 'عادي أساسي', detail: 'تصميم نظيف وواضح للطباعة الاقتصادية', active: 'linear-gradient(135deg,#f8fafc,#dbe5ef)', ink: '#102b4b' },
+              { value: 'luxury', title: 'عادي فاخر أحادي', detail: 'إطار ملكي ونقش هادئ دون لوحات ألوان متعددة', active: 'linear-gradient(135deg,#123f78,#d6ad55)', ink: '#fffaf0' },
+              { value: 'three-color', title: 'ملون 3–4 ألوان', detail: 'تدرجات متناسقة وخيارات ألوان جاهزة', active: 'linear-gradient(135deg,#2563eb,#7c3aed)', ink: '#ffffff' },
+              { value: 'colored', title: 'ملون فاخر كامل', detail: 'لوحات ألوان وخلفيات وتأثيرات وزخارف متقدمة', active: 'linear-gradient(135deg,#0f766e,#2563eb,#d4af37)', ink: '#ffffff' },
+            ] as const).filter((mode) => studioCardType === 'plain'
+              ? mode.value === 'plain' || mode.value === 'luxury'
+              : mode.value === 'three-color' || mode.value === 'colored'
+            ).map((mode) => {
               const selected = formData.cardStyle === mode.value
               return (
                 <button key={mode.value} type="button" aria-pressed={selected}
@@ -1560,7 +1567,7 @@ const fontFamilies: any = {
             })}
           </div>
 
-          {formData.cardStyle === 'colored' && (
+          {studioCardType === 'colored' && formData.cardStyle === 'colored' && (
             <InputRow activeField={activeField} label="نظام الألوان" icon="🌈" fieldId="colorScheme">
               <select value={formData.colorScheme} onChange={(e) => { setFormData({...formData, colorScheme: e.target.value}); setActiveField('colorScheme') }} style={{ flex: 1, padding: '10px', background: 'rgba(0,0,0,0.5)', border: '2px solid rgba(124,58,237,0.45)', borderRadius: '8px', color: '#fff', fontSize: '14px', textAlign: 'center' }}>
                 {Object.keys(colorSchemes).map((key: string) => (
@@ -1582,7 +1589,7 @@ const fontFamilies: any = {
             </InputRow>
           )}
 
-          {formData.cardStyle === 'colored' && (
+          {studioCardType === 'colored' && formData.cardStyle === 'colored' && (
             <InputRow activeField={activeField} label="صورة خلفية" icon="🖼️" fieldId="cardBackgroundImage">
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', flex: 1, minWidth: 0 }}>
                 <input type="file" accept="image/jpeg,image/png,image/webp" aria-label="اختيار صورة خلفية للكرت"
