@@ -5936,100 +5936,20 @@ body {
 }
 
 
-/* Each editor tab is a focused settings page; keep the live preview outside it. */
-.print-cards-settings[data-active-step] > .print-cards-row,
-.print-cards-settings[data-active-step] > #studio-section-design,
-.print-cards-settings[data-active-step] > #studio-section-design + div,
-.print-cards-settings[data-active-step] > #studio-section-typography,
-.print-cards-settings[data-active-step] > div:last-child {
-  display:none !important;
-}
-.print-cards-settings[data-active-step="identity"] > #studio-field-profile,
-.print-cards-settings[data-active-step="identity"] > #studio-field-network,
-.print-cards-settings[data-active-step="numbers"] > #studio-field-prefix,
-.print-cards-settings[data-active-step="numbers"] > #studio-field-length,
-.print-cards-settings[data-active-step="numbers"] > #studio-field-usernameColor,
-.print-cards-settings[data-active-step="duration"] > #studio-field-validity,
-.print-cards-settings[data-active-step="duration"] > #studio-field-userDuration,
-.print-cards-settings[data-active-step="duration"] > #studio-field-dataPackage,
-.print-cards-settings[data-active-step="time"] > #studio-field-cardTime,
-.print-cards-settings[data-active-step="time"] > #studio-field-price,
-.print-cards-settings[data-active-step="time"] > #studio-field-distributor,
-.print-cards-settings[data-active-step="content"] > #studio-field-recharge,
-.print-cards-settings[data-active-step="content"] > #studio-field-special,
-.print-cards-settings[data-active-step="content"] > #studio-field-customMessage,
-.print-cards-settings[data-active-step="design"] > #studio-section-design,
-.print-cards-settings[data-active-step="design"] > #studio-section-design + div,
-.print-cards-settings[data-active-step="design"] > #studio-field-colorScheme,
-.print-cards-settings[data-active-step="design"] > #studio-field-cardBackgroundImage,
-.print-cards-settings[data-active-step="design"] > #studio-field-cardEffect,
-.print-cards-settings[data-active-step="design"] > #studio-field-cardShape,
-.print-cards-settings[data-active-step="design"] > #studio-field-borderStyle,
-.print-cards-settings[data-active-step="design"] > #studio-field-borderWidth,
-.print-cards-settings[data-active-step="design"] > #studio-field-qr,
-.print-cards-settings[data-active-step="design"] > #studio-field-qrSize,
-.print-cards-settings[data-active-step="design"] > #studio-field-borderColor,
-.print-cards-settings[data-active-step="typography"] > #studio-section-typography,
-.print-cards-settings[data-active-step="print"] > #studio-field-count,
-.print-cards-settings[data-active-step="print"] > #studio-field-cols,
-.print-cards-settings[data-active-step="print"] > div:last-child {
-  display:block !important;
-}
-.print-cards-settings[data-active-step="design"] > #studio-section-design + div {
-  display:grid !important;
-}
-.print-cards-settings[data-active-step="typography"] > #studio-section-typography {
-  display:block !important;
-}
-.print-cards-settings[data-active-step="print"] > div:last-child {
-  display:grid !important;
-}
+/* Vertical studio flow: quick navigation scrolls to sections without hiding settings. */
 .print-cards-shell > div > section[aria-labelledby="batch-history-heading"] {
   display:none;
 }
 .print-cards-shell > div > section[aria-labelledby="batch-history-heading"][data-active-step="history"] {
   display:block;
 }
-.print-cards-settings[data-active-step="history"] {
-  display:none !important;
-}
 .print-cards-settings[data-active-step] > h2 {
-  margin-bottom:12px !important;
-  font-size:18px !important;
-}
-.print-cards-settings[data-active-step="identity"] > #studio-field-profile,
-.print-cards-settings[data-active-step="identity"] > #studio-field-network,
-.print-cards-settings[data-active-step="numbers"] > #studio-field-prefix,
-.print-cards-settings[data-active-step="numbers"] > #studio-field-length,
-.print-cards-settings[data-active-step="numbers"] > #studio-field-usernameColor,
-.print-cards-settings[data-active-step="duration"] > #studio-field-validity,
-.print-cards-settings[data-active-step="duration"] > #studio-field-userDuration,
-.print-cards-settings[data-active-step="duration"] > #studio-field-dataPackage,
-.print-cards-settings[data-active-step="time"] > #studio-field-cardTime,
-.print-cards-settings[data-active-step="time"] > #studio-field-price,
-.print-cards-settings[data-active-step="time"] > #studio-field-distributor,
-.print-cards-settings[data-active-step="content"] > #studio-field-recharge,
-.print-cards-settings[data-active-step="content"] > #studio-field-special,
-.print-cards-settings[data-active-step="content"] > #studio-field-customMessage,
-.print-cards-settings[data-active-step="design"] > #studio-field-colorScheme,
-.print-cards-settings[data-active-step="design"] > #studio-field-cardBackgroundImage,
-.print-cards-settings[data-active-step="design"] > #studio-field-cardEffect,
-.print-cards-settings[data-active-step="design"] > #studio-field-cardShape,
-.print-cards-settings[data-active-step="design"] > #studio-field-borderStyle,
-.print-cards-settings[data-active-step="design"] > #studio-field-borderWidth,
-.print-cards-settings[data-active-step="design"] > #studio-field-qr,
-.print-cards-settings[data-active-step="design"] > #studio-field-qrSize,
-.print-cards-settings[data-active-step="design"] > #studio-field-borderColor,
-.print-cards-settings[data-active-step="print"] > #studio-field-count,
-.print-cards-settings[data-active-step="print"] > #studio-field-cols {
-  display:flex !important;
+  margin-bottom:16px !important;
+  font-size:20px !important;
 }
 
-/* Keep the template library inside the Design step only. */
-.print-cards-settings[data-active-step] > #studio-section-templates {
-  display:none !important;
-}
-.print-cards-settings[data-active-step="design"] > #studio-section-templates {
+/* Keep the template library visible in the vertical design flow. */
+.print-cards-settings > #studio-section-templates {
   display:block !important;
 }
 
@@ -6408,3 +6328,362 @@ html[data-auth-theme="dark"] .print-cards-row {
   background:linear-gradient(145deg,#214f7b,#1a4169) !important;
 }
 html[data-auth-theme="dark"] .print-cards-row > div:last-child { color:#f0d58f !important; }
+
+
+
+/* =========================================================
+   JASSAS SOFT PRO — APP-WIDE VISUAL SYSTEM
+   Mobile-first • Arabic RTL • calm light / royal dark
+   ========================================================= */
+:root {
+  --jassas-blue: #174b82;
+  --jassas-purple: #667493;
+  --jassas-gold: #c99f4a;
+  --jassas-silver: #cbd5e1;
+  --jassas-brand-deep: #092747;
+  --jassas-brand-mid: #1d5b91;
+  --jassas-brand-ice: #e8f1fa;
+  --jassas-brand-line: rgba(37, 87, 137, .16);
+  --jassas-font: "Noto Sans Arabic", "Noto Kufi Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+}
+html,
+body,
+button,
+input,
+select,
+textarea {
+  font-family: var(--jassas-font);
+}
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+}
+:where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid rgba(201,159,74,.9);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* Authentication: refined royal-blue and warm-gold identity. */
+.auth-shell {
+  --auth-cyan: #2c73ad;
+  --auth-purple: #6d7898;
+  --auth-gold: #b98b39;
+  background:
+    radial-gradient(ellipse at 82% 10%, rgba(201,159,74,.14), transparent 32%),
+    radial-gradient(ellipse at 10% 86%, rgba(45,119,180,.16), transparent 36%),
+    linear-gradient(145deg, #edf4fb 0%, #e5eef7 48%, #f6f4ef 100%) !important;
+}
+.auth-orb-one { background:#c99f4a !important; opacity:.12 !important; }
+.auth-orb-two { background:#2c73ad !important; opacity:.14 !important; }
+.auth-card {
+  border-color:rgba(255,255,255,.96) !important;
+  box-shadow:0 28px 72px rgba(15,48,82,.15), 0 0 0 1px rgba(201,159,74,.12) inset !important;
+}
+.auth-card::before {
+  background:linear-gradient(90deg,transparent,rgba(201,159,74,.85),rgba(44,115,173,.55),transparent) !important;
+}
+.auth-card :where(h1,h2,h3) { color:#123d68; }
+.auth-card :where(input,select,textarea) {
+  border-color:#d4dfeb !important;
+  background:#f8fbff !important;
+  color:#173653 !important;
+}
+.auth-card :where(input,select,textarea):focus {
+  border-color:#2c73ad !important;
+  box-shadow:0 0 0 4px rgba(44,115,173,.12) !important;
+}
+
+/* Studio workspace: visible vertical sections, card-type-aware controls. */
+.print-cards-shell {
+  --studio-ink:#123451;
+  --studio-blue:#174b82;
+  --studio-gold:#c99f4a;
+  --studio-line:rgba(37,87,137,.16);
+  color:#173653 !important;
+  font-family:var(--jassas-font) !important;
+}
+.print-cards-shell .print-cards-header {
+  border-color:rgba(255,255,255,.96) !important;
+  border-radius:24px !important;
+  box-shadow:0 16px 42px rgba(16,54,91,.12), inset 0 1px 0 #fff !important;
+}
+.print-cards-shell .print-cards-settings {
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  padding:clamp(14px,3vw,26px) !important;
+  border:1px solid rgba(37,87,137,.16) !important;
+  border-radius:24px !important;
+  background:linear-gradient(145deg,#ffffff 0%,#f3f8fd 100%) !important;
+  box-shadow:0 18px 46px rgba(16,54,91,.10),inset 0 1px 0 #fff !important;
+  color:#173653 !important;
+}
+.print-cards-shell .print-cards-settings > h2 {
+  padding:0 0 12px;
+  border-bottom:1px solid rgba(201,159,74,.38);
+  color:#174b82 !important;
+  line-height:1.5;
+}
+.print-cards-shell .print-cards-settings > h3 {
+  color:#174b82 !important;
+  border-color:rgba(201,159,74,.55) !important;
+  line-height:1.55;
+}
+.print-cards-shell .print-cards-row {
+  min-height:62px;
+  margin-bottom:2px !important;
+  padding:12px 14px !important;
+  border:1px solid rgba(48,91,132,.15) !important;
+  border-radius:16px !important;
+  background:linear-gradient(135deg,#fff,#f5f9fd) !important;
+  box-shadow:0 7px 18px rgba(19,58,94,.055) !important;
+}
+.print-cards-shell .print-cards-row > div:last-child {
+  color:#174b82 !important;
+  font-size:14px !important;
+  font-weight:850 !important;
+}
+.print-cards-shell .print-cards-row :where(input:not([type="checkbox"]):not([type="range"]):not([type="color"]),select,textarea) {
+  min-height:42px;
+  border:1px solid #d4e0ed !important;
+  border-radius:11px !important;
+  background:#f8fbff !important;
+  color:#173653 !important;
+  box-shadow:inset 0 1px 2px rgba(17,54,88,.035);
+}
+.print-cards-shell .print-cards-row :where(input,select,textarea):focus {
+  border-color:#3b78ad !important;
+  box-shadow:0 0 0 3px rgba(44,115,173,.12) !important;
+}
+.print-cards-shell .print-cards-row input[type="range"] { accent-color:#c99f4a; }
+.print-cards-shell #studio-section-templates {
+  margin:14px 0 18px !important;
+  padding:16px !important;
+  border:1px solid rgba(37,87,137,.16) !important;
+  border-radius:20px !important;
+  background:linear-gradient(145deg,#fff,#f2f7fc) !important;
+  box-shadow:0 12px 28px rgba(16,54,91,.07);
+}
+.print-cards-shell #studio-section-templates h3 { color:#174b82 !important; }
+.print-cards-shell #studio-section-templates p,
+.print-cards-shell #studio-section-templates span small { color:#647b91 !important; }
+.print-cards-shell #studio-section-templates button {
+  min-height:70px !important;
+  border:1px solid #d7e2ee !important;
+  border-radius:15px !important;
+  background:#fff !important;
+  color:#173653 !important;
+  box-shadow:0 5px 15px rgba(16,54,91,.055);
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.print-cards-shell #studio-section-templates button[aria-pressed="true"] {
+  border:2px solid #c99f4a !important;
+  background:linear-gradient(135deg,#f4f8fd,#fff8e9) !important;
+  box-shadow:0 9px 22px rgba(201,159,74,.14) !important;
+}
+.print-cards-shell #studio-section-design + div {
+  gap:10px !important;
+}
+.print-cards-shell #studio-section-design + div > button {
+  min-height:88px !important;
+  border:1px solid #d4e0ed !important;
+  border-radius:17px !important;
+  background:linear-gradient(145deg,#fff,#f2f7fc) !important;
+  color:#173653 !important;
+  box-shadow:0 8px 20px rgba(16,54,91,.07);
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.print-cards-shell #studio-section-design + div > button[aria-pressed="true"] {
+  border:2px solid #c99f4a !important;
+  box-shadow:0 10px 24px rgba(201,159,74,.16) !important;
+}
+.print-cards-shell #studio-section-design + div > button:active,
+.print-cards-shell #studio-section-templates button:active {
+  transform:scale(.985);
+}
+.print-cards-shell #studio-section-typography {
+  padding:18px !important;
+  border:1px solid rgba(37,87,137,.17) !important;
+  border-radius:20px !important;
+  background:linear-gradient(145deg,#fff,#f2f7fc) !important;
+  box-shadow:0 12px 28px rgba(16,54,91,.07) !important;
+}
+.print-cards-shell #studio-section-typography :where(h3,label) { color:#174b82 !important; }
+.print-cards-shell #studio-section-typography p { color:#637b92 !important; }
+.print-cards-shell #studio-section-typography :where(select,input:not([type="checkbox"]):not([type="range"])) {
+  min-height:42px;
+  border:1px solid #d4e0ed !important;
+  border-radius:11px !important;
+  background:#f8fbff !important;
+  color:#173653 !important;
+}
+.print-cards-shell .studio-stepper-wrap {
+  border:1px solid rgba(37,87,137,.14) !important;
+  border-radius:17px !important;
+  background:rgba(255,255,255,.92) !important;
+  box-shadow:0 9px 24px rgba(16,54,91,.08);
+}
+.print-cards-shell .studio-section-tab {
+  min-height:44px !important;
+  border-radius:12px !important;
+  color:#526d87 !important;
+  font-weight:800 !important;
+}
+.print-cards-shell .studio-section-tab.is-active {
+  background:linear-gradient(135deg,#174b82,#286a9f) !important;
+  color:#fff !important;
+  box-shadow:0 7px 17px rgba(23,75,130,.2);
+}
+.print-cards-shell .studio-step-controls button {
+  min-height:40px !important;
+  border-color:rgba(201,159,74,.45) !important;
+  background:linear-gradient(135deg,#f7faff,#fff7e8) !important;
+  color:#174b82 !important;
+}
+.print-cards-shell .studio-preview-dock {
+  border:1px solid rgba(201,159,74,.36) !important;
+  border-radius:21px !important;
+  background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(237,245,252,.96)) !important;
+  box-shadow:0 16px 38px rgba(16,54,91,.12) !important;
+}
+.print-cards-shell .studio-preview-caption { color:#174b82 !important; }
+.print-cards-shell .studio-preview-caption small { color:#68819a !important; }
+.print-cards-shell .studio-workspace-topline {
+  color:#174b82 !important;
+  font-size:14px !important;
+}
+.print-cards-shell .studio-workspace-topline button {
+  min-height:40px !important;
+  border:1px solid rgba(201,159,74,.48) !important;
+  border-radius:12px !important;
+  background:linear-gradient(135deg,#fff,#f3f8fd) !important;
+  color:#174b82 !important;
+  box-shadow:0 5px 14px rgba(16,54,91,.06);
+}
+.print-cards-shell .studio-workspace-tabs {
+  border:1px solid rgba(37,87,137,.15) !important;
+  border-radius:18px !important;
+  background:rgba(255,255,255,.9) !important;
+  box-shadow:0 9px 24px rgba(16,54,91,.07);
+}
+.print-cards-shell .studio-workspace-tabs button { color:#526d87 !important; }
+.print-cards-shell .studio-workspace-tabs button small { color:#70869c !important; }
+.print-cards-shell .studio-workspace-tabs button.is-active {
+  border-color:rgba(201,159,74,.58) !important;
+  background:linear-gradient(135deg,#174b82,#286a9f) !important;
+  color:#fff !important;
+}
+.print-cards-shell .studio-workspace-tabs button.is-active small { color:#e7f0fa !important; }
+.print-cards-shell .studio-entry-card {
+  border-color:rgba(37,87,137,.18) !important;
+  background:linear-gradient(145deg,#fff,#f0f6fc) !important;
+  color:#173653 !important;
+  box-shadow:0 15px 32px rgba(16,54,91,.09),inset 0 1px 0 #fff !important;
+}
+.print-cards-shell .studio-entry-card > strong { color:#174b82 !important; }
+.print-cards-shell .studio-entry-card > small { color:#607b94 !important; }
+.print-cards-shell .studio-entry-features { color:#9b742e !important; }
+.print-cards-shell .studio-entry-art {
+  border-color:#c99f4a !important;
+  box-shadow:inset 0 0 18px rgba(9,39,71,.12),0 7px 16px rgba(16,54,91,.09);
+}
+.print-cards-shell .studio-entry-plain .studio-entry-art {
+  background:linear-gradient(145deg,#f7f9fc,#dfe8f1) !important;
+  color:#174b82 !important;
+}
+.print-cards-shell .studio-entry-color .studio-entry-art {
+  background:linear-gradient(125deg,#153e69,#246eaa,#9875a8) !important;
+  color:#f6d58a !important;
+}
+@media(max-width:640px) {
+  .print-cards-shell { padding:10px !important; }
+  .print-cards-shell .print-cards-settings { padding:13px !important; gap:8px; }
+  .print-cards-shell .print-cards-row { align-items:stretch !important; gap:9px !important; }
+  .print-cards-shell .print-cards-row > div:last-child { min-width:96px !important; font-size:12px !important; }
+  .print-cards-shell .studio-preview-dock { top:4px !important; }
+  .print-cards-shell .studio-section-tab { flex:0 0 auto !important; padding:8px 12px !important; }
+}
+
+/* Dark theme companion surfaces. */
+html[data-auth-theme="dark"] .auth-shell {
+  background:
+    radial-gradient(ellipse at 82% 10%,rgba(201,159,74,.12),transparent 32%),
+    radial-gradient(ellipse at 10% 86%,rgba(44,115,173,.18),transparent 36%),
+    linear-gradient(145deg,#07172b 0%,#0c2340 55%,#121d31 100%) !important;
+}
+html[data-auth-theme="dark"] .auth-card {
+  border-color:rgba(214,173,85,.22) !important;
+  background:linear-gradient(145deg,rgba(15,39,66,.97),rgba(10,29,51,.96)) !important;
+}
+html[data-auth-theme="dark"] .auth-card :where(h1,h2,h3) { color:#f2d58e !important; }
+html[data-auth-theme="dark"] .auth-card :where(input,select,textarea) {
+  border-color:rgba(166,194,222,.25) !important;
+  background:#102c49 !important;
+  color:#f2f7fc !important;
+}
+html[data-auth-theme="dark"] .print-cards-shell .print-cards-settings {
+  border-color:rgba(214,173,85,.22) !important;
+  background:linear-gradient(145deg,#12385d,#0b2745) !important;
+  color:#edf5fc !important;
+}
+html[data-auth-theme="dark"] .print-cards-shell .print-cards-settings > h2,
+html[data-auth-theme="dark"] .print-cards-shell .print-cards-settings > h3,
+html[data-auth-theme="dark"] .print-cards-shell #studio-section-typography :where(h3,label) {
+  color:#f2d58e !important;
+}
+html[data-auth-theme="dark"] .print-cards-shell .print-cards-row {
+  border-color:rgba(166,194,222,.2) !important;
+  background:linear-gradient(145deg,#1c4a73,#153b60) !important;
+}
+html[data-auth-theme="dark"] .print-cards-shell .print-cards-row > div:last-child { color:#f2d58e !important; }
+html[data-auth-theme="dark"] .print-cards-shell .print-cards-row :where(input:not([type="checkbox"]):not([type="range"]):not([type="color"]),select,textarea),
+html[data-auth-theme="dark"] .print-cards-shell #studio-section-typography :where(select,input:not([type="checkbox"]):not([type="range"])) {
+  border-color:rgba(166,194,222,.28) !important;
+  background:#102c49 !important;
+  color:#f2f7fc !important;
+}
+html[data-auth-theme="dark"] .print-cards-shell #studio-section-templates,
+html[data-auth-theme="dark"] .print-cards-shell #studio-section-typography {
+  border-color:rgba(166,194,222,.2) !important;
+  background:linear-gradient(145deg,#12385d,#0b2745) !important;
+}
+html[data-auth-theme="dark"] .print-cards-shell #studio-section-templates h3,
+html[data-auth-theme="dark"] .print-cards-shell #studio-section-templates p,
+html[data-auth-theme="dark"] .print-cards-shell #studio-section-templates span small,
+html[data-auth-theme="dark"] .print-cards-shell #studio-section-typography p {
+  color:#c3d6e8 !important;
+}
+html[data-auth-theme="dark"] .print-cards-shell #studio-section-templates button,
+html[data-auth-theme="dark"] .print-cards-shell #studio-section-design + div > button {
+  border-color:rgba(166,194,222,.22) !important;
+  background:linear-gradient(145deg,#1a456c,#123453) !important;
+  color:#edf5fc !important;
+}
+html[data-auth-theme="dark"] .print-cards-shell .studio-stepper-wrap,
+html[data-auth-theme="dark"] .print-cards-shell .studio-workspace-tabs {
+  border-color:rgba(166,194,222,.2) !important;
+  background:rgba(12,35,60,.96) !important;
+}
+html[data-auth-theme="dark"] .print-cards-shell .studio-section-tab { color:#c3d6e8 !important; }
+html[data-auth-theme="dark"] .print-cards-shell .studio-section-tab.is-active,
+html[data-auth-theme="dark"] .print-cards-shell .studio-workspace-tabs button.is-active {
+  background:linear-gradient(135deg,#1d5b91,#2c78b4) !important;
+  color:#fff !important;
+}
+html[data-auth-theme="dark"] .print-cards-shell .studio-preview-dock {
+  border-color:rgba(214,173,85,.28) !important;
+  background:linear-gradient(145deg,rgba(18,56,93,.97),rgba(11,39,69,.97)) !important;
+}
+html[data-auth-theme="dark"] .print-cards-shell .studio-preview-caption { color:#f2d58e !important; }
+html[data-auth-theme="dark"] .print-cards-shell .studio-preview-caption small { color:#c3d6e8 !important; }
+
