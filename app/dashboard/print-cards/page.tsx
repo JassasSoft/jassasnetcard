@@ -1,6 +1,5 @@
 "use client"
 import { useState, useEffect, useRef, useMemo, type ReactNode } from 'react'
-import { QRCodeSVG } from 'qrcode.react'
 import QRCodeGenerator from 'qrcode'
 import { createClient } from '@/lib/supabase/client'
 import { useRouter } from 'next/navigation'
@@ -756,53 +755,6 @@ const fontFamilies: any = {
     fontFamily: fontFamilies[formData.fontFamily]
   }
 
-  const getCardStyle = (card: any, isActive: boolean = false) => {
-    const c = card.colors
-    let bg = c.bg
-    const shapeStyle = getCardShapeStyle(card.cardShape)
-    let shadow = card.cardStyle === 'plain' ? 'none' : '0 10px 30px rgba(0,0,0,0.3)'
-    let border = card.cardStyle === 'plain' ? '1px solid #d1d5db' : card.borderWidth + 'px ' + card.borderStyle + ' ' + c.border
-    let extraStyle: any = {}
-    if (card.cardStyle !== 'plain' && card.cardEffect === '3d') {
-      shadow = '0 20px 50px rgba(0,0,0,0.5), inset 0 2px 10px rgba(255,255,255,0.3), inset 0 -2px 10px rgba(0,0,0,0.2)'
-      border = (card.borderWidth + 2) + 'px ' + card.borderStyle + ' ' + c.accent
-    } else if (card.cardStyle !== 'plain' && card.cardEffect === 'shadow') {
-      shadow = '0 25px 60px rgba(0,0,0,0.6), 0 15px 40px rgba(0,0,0,0.4)'
-    } else if (card.cardStyle !== 'plain' && card.cardEffect === 'glow') {
-      shadow = '0 0 30px ' + c.accent + ', 0 0 60px ' + c.accent + '88'
-      border = (card.borderWidth + 2) + 'px ' + card.borderStyle + ' ' + c.accent
-    }
-    if (isActive && card.cardStyle !== 'plain') {
-      shadow = '0 0 0 4px rgba(124,58,237,0.45), ' + shadow
-      extraStyle.transform = 'scale(1.02)'
-    }
-    const uploadedBackground = getCardBackgroundImage(card)
-    const backgroundLayers = [uploadedBackground, bg].filter(
-      (layer): layer is string => typeof layer === 'string' && layer.length > 0
-    )
-
-    return {
-      // Keep the solid fallback separate from layered gradients/images.
-      // React warns when the background shorthand and backgroundImage are
-      // updated together on the same element.
-      backgroundColor: card.cardStyle === 'plain' ? bg : '#1e3c72',
-      backgroundImage: backgroundLayers.length ? backgroundLayers.join(', ') : undefined,
-      backgroundSize: uploadedBackground ? 'cover, cover, 100% 100%' : undefined,
-      backgroundPosition: uploadedBackground ? 'center, center, center' : undefined,
-      boxShadow: shadow,
-      borderRadius: shapeStyle.borderRadius,
-      aspectRatio: shapeStyle.aspectRatio,
-      border: border,
-      color: c.text,
-      padding: '15px',
-      position: 'relative',
-      overflow: 'hidden',
-      fontFamily: card.fontFamily,
-      transition: 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
-      ...extraStyle
-    }
-  }
-
   const generateCards = () => {
     const cards = []
     const qty = Number(cardsCountDraft)
@@ -1070,8 +1022,6 @@ const fontFamilies: any = {
       alert('الرجاء السماح بفتح النوافذ المنبثقة')
       return false
     }
-
-    const cardsHTML: string[] = []
 
     const cardsHTML: string[] = []
     try {
