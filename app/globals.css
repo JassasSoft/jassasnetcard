@@ -6687,3 +6687,165 @@ html[data-auth-theme="dark"] .print-cards-shell .studio-preview-dock {
 html[data-auth-theme="dark"] .print-cards-shell .studio-preview-caption { color:#f2d58e !important; }
 html[data-auth-theme="dark"] .print-cards-shell .studio-preview-caption small { color:#c3d6e8 !important; }
 
+
+
+/* Dashboard and card vault — match the shared royal-blue / gold language. */
+html[data-auth-theme="dark"] { color-scheme:dark; }
+html[data-auth-theme="light"] { color-scheme:light; }
+
+.dashboard-shell {
+  --dash-blue:#174b82 !important;
+  --dash-purple:#667b95 !important;
+  --dash-gold:#b98b39 !important;
+  background:
+    radial-gradient(ellipse at 8% 5%,rgba(56,132,190,.17),transparent 34%),
+    radial-gradient(ellipse at 92% 20%,rgba(201,159,74,.13),transparent 32%),
+    radial-gradient(ellipse at 50% 85%,rgba(113,164,204,.12),transparent 42%),
+    linear-gradient(145deg,#edf4fa 0%,#e5eef7 52%,#f5f2e9 100%) !important;
+}
+.dashboard-shell .dashboard-glow-one { background:#397eae !important; }
+.dashboard-shell .dashboard-glow-two { background:#c99f4a !important; }
+.dashboard-shell .dashboard-welcome h1 span {
+  background:linear-gradient(100deg,#174b82 0%,#2d75a8 52%,#b98b39 100%) !important;
+  -webkit-background-clip:text !important;
+  background-clip:text !important;
+  -webkit-text-fill-color:transparent !important;
+}
+.dashboard-shell .dashboard-avatar {
+  background:linear-gradient(145deg,#12395f,#286d9e 70%,#c99f4a) !important;
+  box-shadow:0 12px 28px rgba(23,75,130,.18),inset 0 1px rgba(255,255,255,.4) !important;
+}
+.dashboard-shell .dashboard-balance-card {
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(255,255,255,.25),transparent 42%),
+    radial-gradient(ellipse at 92% 100%,rgba(201,159,74,.22),transparent 45%),
+    linear-gradient(118deg,#0b2b4b 0%,#174b82 56%,#286f9d 100%) !important;
+  box-shadow:0 22px 48px rgba(15,55,91,.2),inset 0 1px rgba(255,255,255,.32) !important;
+}
+.dashboard-shell .dashboard-stat-icon.stat-icon-purple,
+.dashboard-shell .dashboard-action-icon.stat-icon-gold {
+  filter:saturate(.82);
+}
+.dashboard-shell .dashboard-action-primary {
+  border-color:rgba(201,159,74,.5) !important;
+  background:linear-gradient(145deg,#174b82,#286d9e) !important;
+  box-shadow:0 14px 30px rgba(23,75,130,.17),inset 0 1px rgba(255,255,255,.15) !important;
+}
+.dashboard-shell .dashboard-stat-card,
+.dashboard-shell .dashboard-action-card,
+.dashboard-shell .dashboard-account-strip {
+  border-color:rgba(37,87,137,.15) !important;
+  box-shadow:0 10px 26px rgba(16,54,91,.07) !important;
+}
+.dashboard-shell .dashboard-stat-card:hover,
+.dashboard-shell .dashboard-action-card:hover {
+  border-color:rgba(201,159,74,.48) !important;
+  box-shadow:0 15px 32px rgba(16,54,91,.11) !important;
+  transform:translateY(-2px);
+}
+.dashboard-shell .dashboard-bottom-nav {
+  border-color:rgba(37,87,137,.17) !important;
+  background:rgba(255,255,255,.94) !important;
+  box-shadow:0 -8px 30px rgba(16,54,91,.08) !important;
+}
+.dashboard-shell .dashboard-nav-item.is-active {
+  color:#174b82 !important;
+}
+.dashboard-shell .dashboard-nav-item.is-active::before {
+  background:linear-gradient(90deg,#174b82,#c99f4a) !important;
+}
+html[data-auth-theme="dark"] .dashboard-shell {
+  background:
+    radial-gradient(ellipse at 8% 5%,rgba(44,115,173,.18),transparent 34%),
+    radial-gradient(ellipse at 92% 20%,rgba(201,159,74,.1),transparent 32%),
+    linear-gradient(145deg,#07172b 0%,#0c2340 58%,#111d31 100%) !important;
+}
+html[data-auth-theme="dark"] .dashboard-shell .dashboard-balance-card {
+  background:linear-gradient(118deg,#08213a 0%,#123d67 58%,#1c527a 100%) !important;
+}
+
+/* Vault list and search controls: refined data-dense mobile layout. */
+.vault-shell {
+  background:
+    radial-gradient(ellipse at 90% 4%,rgba(201,159,74,.12),transparent 30%),
+    radial-gradient(ellipse at 5% 78%,rgba(49,116,170,.12),transparent 36%),
+    linear-gradient(145deg,#edf4fa,#e7eff7 58%,#f6f3eb) !important;
+}
+.vault-header,
+.vault-panel {
+  border-color:rgba(37,87,137,.15) !important;
+  box-shadow:0 14px 34px rgba(16,54,91,.075),inset 0 1px #fff !important;
+}
+.vault-summary {
+  border-color:rgba(201,159,74,.35) !important;
+  background:
+    radial-gradient(circle at 85% 10%,rgba(201,159,74,.2),transparent 35%),
+    linear-gradient(125deg,#092747,#174b82 62%,#286f9d) !important;
+  box-shadow:0 17px 36px rgba(15,55,91,.18) !important;
+}
+.vault-back,
+.vault-pagination button {
+  border-color:rgba(201,159,74,.45) !important;
+  background:linear-gradient(135deg,#174b82,#286d9e) !important;
+}
+.vault-card-item {
+  border-color:rgba(37,87,137,.16) !important;
+  border-radius:17px !important;
+  box-shadow:0 8px 20px rgba(16,54,91,.055);
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.vault-card-item:hover {
+  transform:translateY(-1px);
+  border-color:rgba(201,159,74,.45) !important;
+  box-shadow:0 13px 26px rgba(16,54,91,.09);
+}
+.vault-copy {
+  border-color:rgba(201,159,74,.36) !important;
+  color:#174b82 !important;
+  background:linear-gradient(135deg,#fff,#f8f0dc) !important;
+}
+html[data-auth-theme="dark"] .vault-shell {
+  background:
+    radial-gradient(ellipse at 90% 4%,rgba(201,159,74,.1),transparent 30%),
+    linear-gradient(145deg,#06172a,#0b2644 58%,#101d31) !important;
+}
+html[data-auth-theme="dark"] .vault-summary {
+  background:linear-gradient(125deg,#071e35,#123d67 62%,#1b527a) !important;
+}
+
+/* Authentication details: warm-gold highlights, crisp focus and tactile actions. */
+.auth-shell .auth-input-wrap:focus-within {
+  border-color:rgba(44,115,173,.72) !important;
+  box-shadow:0 0 0 3px rgba(44,115,173,.12),0 5px 20px rgba(44,115,173,.06) !important;
+}
+.auth-shell :where(button,a,input,select,textarea):focus-visible {
+  outline:3px solid rgba(201,159,74,.9) !important;
+  outline-offset:3px !important;
+}
+.auth-shell .auth-submit {
+  border:1px solid rgba(255,255,255,.24) !important;
+  background:linear-gradient(120deg,#0c2d4f 0%,#1d5a8d 68%,#a77b32 100%) !important;
+  box-shadow:0 12px 28px rgba(17,66,108,.2),inset 0 1px rgba(255,255,255,.16) !important;
+}
+.auth-shell .auth-submit:hover:not(:disabled) {
+  box-shadow:0 16px 32px rgba(17,66,108,.26),0 0 0 1px rgba(201,159,74,.22) !important;
+}
+.auth-shell .auth-gift {
+  border-color:rgba(201,159,74,.34) !important;
+  background:linear-gradient(135deg,rgba(250,239,210,.72),rgba(255,255,255,.76)) !important;
+}
+.auth-shell .auth-gift :where(strong,b) { color:#8b6725 !important; }
+.auth-shell .auth-feature-icon.feature-purple {
+  color:#286d9e !important;
+  background:rgba(44,115,173,.1) !important;
+}
+.auth-shell .auth-feature-icon.feature-gold {
+  color:#9b742e !important;
+  background:rgba(201,159,74,.13) !important;
+}
+html[data-auth-theme="dark"] .auth-shell .auth-gift {
+  border-color:rgba(201,159,74,.3) !important;
+  background:rgba(201,159,74,.1) !important;
+}
+html[data-auth-theme="dark"] .auth-shell .auth-gift :where(strong,b) { color:#f2d58e !important; }
+
