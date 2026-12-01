@@ -107,3 +107,11 @@ Verification performed through GitHub read-back:
 4. Test the two category entry screen, four design modes, rectangle and square, preview, image background and PDF on Android.
 5. Verify batch save, balance charging, idempotent retry, history, restore and reprint using safe test conditions; never use real customer balance without approval.
 6. Keep all future page work on `production`; no side branch, merge or manual deployment.
+
+
+## 2026-12-01 — Shared card renderer branch
+- Created isolated branch `studio-unified-card-renderer` from `production`; no changes were made to `production`.
+- Extracted the printable card HTML into one asynchronous `renderCardMarkup` function. Both the live preview and print/PDF export now call this same renderer, including QR generation, selected shape ratio, card effects, text styling, background image, and card content.
+- Replaced the independently maintained React preview markup with the shared rendered markup and removed the obsolete preview-only renderer to prevent visual drift.
+- Preserved the existing print-window workflow, batch save request, idempotency key, snapshot, and retry path.
+- Validation is pending: run `git diff --check`, `npx tsc --noEmit`, and `npm run build` on the branch, then inspect rectangle/square previews and printed output on Android. No merge to `production` was performed.
