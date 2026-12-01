@@ -6505,7 +6505,9 @@ html {
 }
 .print-cards-shell #studio-section-design + div > button[aria-pressed="true"] {
   border:2px solid #c99f4a !important;
-  box-shadow:0 10px 24px rgba(201,159,74,.16) !important;
+  background:linear-gradient(135deg,#174b82,#286d9e) !important;
+  color:#fff !important;
+  box-shadow:0 10px 24px rgba(23,75,130,.2),inset 0 1px rgba(255,255,255,.16) !important;
 }
 .print-cards-shell #studio-section-design + div > button:active,
 .print-cards-shell #studio-section-templates button:active {
@@ -6668,6 +6670,11 @@ html[data-auth-theme="dark"] .print-cards-shell #studio-section-design + div > b
   border-color:rgba(166,194,222,.22) !important;
   background:linear-gradient(145deg,#1a456c,#123453) !important;
   color:#edf5fc !important;
+}
+html[data-auth-theme="dark"] .print-cards-shell #studio-section-design + div > button[aria-pressed="true"] {
+  border-color:#d6b56b !important;
+  background:linear-gradient(135deg,#174b82,#286d9e) !important;
+  color:#fff !important;
 }
 html[data-auth-theme="dark"] .print-cards-shell .studio-stepper-wrap,
 html[data-auth-theme="dark"] .print-cards-shell .studio-workspace-tabs {
