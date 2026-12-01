@@ -188,6 +188,7 @@ export default function PrintCardsPage() {
   const [confirmStage, setConfirmStage] = useState<'preview' | 'confirm'>('preview')
   const [showDesignPreview, setShowDesignPreview] = useState(false)
   const [batchPreviewMarkup, setBatchPreviewMarkup] = useState<string[]>([])
+  const [batchPreviewPage, setBatchPreviewPage] = useState(0)
   const [batchPreviewLoading, setBatchPreviewLoading] = useState(false)
   const [isSaving, setIsSaving] = useState(false)
   const [printRetryAvailable, setPrintRetryAvailable] = useState(false)
@@ -845,6 +846,7 @@ const fontFamilies: any = {
     setBatchIdempotencyKey(nextIdempotencyKey)
     setPrintRetryAvailable(false)
     setBatchPreviewMarkup([])
+    setBatchPreviewPage(0)
     setConfirmStage('preview')
     setShowConfirm(true)
   }
@@ -864,8 +866,9 @@ const fontFamilies: any = {
     if (!showConfirm || printedCards.length === 0) return
     let current = true
     const pageSize = Math.min(6, Math.max(1, Number(batchPrintSnapshot?.settings?.colsCount) || 3) * 2)
+    const pageStart = batchPreviewPage * pageSize
     setBatchPreviewLoading(true)
-    Promise.all(printedCards.slice(0, pageSize).map((card) => renderCardMarkup(card)))
+    Promise.all(printedCards.slice(pageStart, pageStart + pageSize).map((card) => renderCardMarkup(card)))
       .then((markup) => { if (current) setBatchPreviewMarkup(markup) })
       .catch((error) => {
         console.error('Batch preview render failed:', error)
@@ -873,7 +876,7 @@ const fontFamilies: any = {
       })
       .finally(() => { if (current) setBatchPreviewLoading(false) })
     return () => { current = false }
-  }, [showConfirm, printedCards, batchPrintSnapshot])
+  }, [showConfirm, printedCards, batchPrintSnapshot, batchPreviewPage])
 
   const confirmAndPrint = async () => {
     if (isSaving || printedCards.length === 0) return
@@ -1940,7 +1943,7 @@ const fontFamilies: any = {
                 <>
                   <div className="studio-batch-preview-summary">
                     <span>إجمالي الدفعة <b>{printedCards.length.toLocaleString('ar')} كرت</b></span>
-                    <span>معاينة الصفحة الأولى <b>{Math.min(printedCards.length, batchPreviewMarkup.length)} كرت</b></span>
+                    <span>مجموعة المعاينة <b>{batchPreviewPage + 1} / {Math.max(1, Math.ceil(printedCards.length / Math.min(6, Math.max(1, Number(batchPrintSnapshot?.settings?.colsCount) || 3) * 2)))}</b></span>
                     <span>الشكل <b>{formData.cardShape === 'square' ? 'مربع' : 'مستطيل'}</b></span>
                   </div>
                   {batchPreviewLoading ? (
@@ -1957,6 +1960,11 @@ const fontFamilies: any = {
                   ) : (
                     <div className="studio-batch-preview-loading" role="alert">تعذر تجهيز المعاينة. أغلق النافذة وأعد إنشاء الدفعة للمحاولة مرة أخرى.</div>
                   )}
+                  <div className="studio-batch-preview-pagination">
+                    <button type="button" onClick={() => setBatchPreviewPage((page) => Math.max(0, page - 1))} disabled={batchPreviewPage === 0 || batchPreviewLoading}>السابق</button>
+                    <span>مجموعة {batchPreviewPage + 1} من {Math.max(1, Math.ceil(printedCards.length / Math.min(6, Math.max(1, Number(batchPrintSnapshot?.settings?.colsCount) || 3) * 2)))}</span>
+                    <button type="button" onClick={() => setBatchPreviewPage((page) => Math.min(Math.ceil(printedCards.length / Math.min(6, Math.max(1, Number(batchPrintSnapshot?.settings?.colsCount) || 3) * 2)) - 1, page + 1))} disabled={batchPreviewPage >= Math.ceil(printedCards.length / Math.min(6, Math.max(1, Number(batchPrintSnapshot?.settings?.colsCount) || 3) * 2)) - 1 || batchPreviewLoading}>التالي</button>
+                  </div>
                   <div className="studio-modal-actions">
                     <button type="button" onClick={() => setShowConfirm(false)}>رجوع للتعديل</button>
                     <button type="button" className="is-primary" onClick={() => setConfirmStage('confirm')} disabled={batchPreviewLoading || batchPreviewMarkup.length === 0}>متابعة إلى التأكيد النهائي ←</button>
