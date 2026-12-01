@@ -115,3 +115,11 @@ Verification performed through GitHub read-back:
 - Replaced the independently maintained React preview markup with the shared rendered markup and removed the obsolete preview-only renderer to prevent visual drift.
 - Preserved the existing print-window workflow, batch save request, idempotency key, snapshot, and retry path.
 - Validation is pending: run `git diff --check`, `npx tsc --noEmit`, and `npm run build` on the branch, then inspect rectangle/square previews and printed output on Android. No merge to `production` was performed.
+
+
+## 2026-12-01 — Vertical studio flow and safe pre-charge preview
+- Created isolated branch `studio-vertical-preview-flow` from `studio-unified-card-renderer`; production remains untouched.
+- Removed the horizontal section stepper (identity/numbers/validity tabs and previous/next strip). The editor remains a vertical settings flow, while the two workspace modes (design and print) remain available.
+- Removed the always-visible inline card preview. Added an explicit `معاينة التصميم` action in the workspace, available while working in design or print mode, opening a dedicated preview dialog that uses the shared `renderCardMarkup` renderer.
+- Changed generated-batch flow: generating cards now opens a batch preview first. It renders up to six cards from the first sheet/page with their actual usernames and QR codes. The user must proceed to a separate final-confirmation step before `confirmAndPrint` can POST the batch to `/api/print-cards`; the existing idempotency key and save/print retry flow are retained.
+- Added responsive dialog styles and vertical-flow styling. Validation pending: run `git diff --check`, `npx tsc --noEmit`, and `npm run build`, then verify preview dialogs and batch confirmation on Android. No production merge or customer deployment was performed.
