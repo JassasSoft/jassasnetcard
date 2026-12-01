@@ -17,9 +17,9 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
-  themeColor: "#eaf8ff",
+  maximumScale: 5,
+  userScalable: true,
+  themeColor: "#174b82",
 }
 
 export default function RootLayout({
@@ -34,9 +34,9 @@ export default function RootLayout({
         <link rel="apple-touch-icon" href="/icon-192.svg" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-        <meta name="theme-color" content="#eaf8ff" />
+        <meta name="theme-color" content="#174b82" />
       </head>
-      <body style={{ margin: 0, padding: 0, background: "#f5f7fc" }}>
+      <body style={{ margin: 0, padding: 0, background: "#edf4fa" }}>
         {children}
         <InstallPrompt />
         <script
