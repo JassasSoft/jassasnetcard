@@ -203,6 +203,7 @@ export default function PrintCardsPage() {
   const [cardsCountDraft, setCardsCountDraft] = useState('100')
   const [colsCountDraft, setColsCountDraft] = useState('3')
   const previewRef = useRef<HTMLDivElement>(null)
+  const [previewCardMarkup, setPreviewCardMarkup] = useState('')
 
   const [formData, setFormData] = useState({
     profile: 'DEFAULT',
@@ -720,23 +721,6 @@ const fontFamilies: any = {
     [formData.usernamePrefix, formData.usernameLength]
   )
 
-  const QRCode = ({
-    cardNumber,
-    size = 55,
-  }: {
-    cardNumber: string
-    size: number
-  }) => (
-    <QRCodeSVG
-      value={cardNumber}
-      size={size}
-      level="M"
-      marginSize={1}
-      bgColor="#ffffff"
-      fgColor="#000000"
-    />
-  )
-
   const previewCard = {
     username: previewNumber,
     customMessage: formData.customMessage,
@@ -908,6 +892,17 @@ const fontFamilies: any = {
     setShowConfirm(true)
   }
 
+  useEffect(() => {
+    let current = true
+    renderCardMarkup(previewCard)
+      .then((markup) => { if (current) setPreviewCardMarkup(markup) })
+      .catch((error) => {
+        console.error('Preview card render failed:', error)
+        if (current) setPreviewCardMarkup('')
+      })
+    return () => { current = false }
+  }, [previewNumber, formData])
+
   const confirmAndPrint = async () => {
     if (isSaving || printedCards.length === 0) return
 
@@ -968,28 +963,8 @@ const fontFamilies: any = {
     }
   }
 
-  const exportSamplePDF = async (
-    cardsToPrint: any[] = [previewCard],
-    batch = false,
-    preopenedWindow?: Window | null,
-    printSettings: any = formData
-  ): Promise<boolean> => {
-    if (!Array.isArray(cardsToPrint) || cardsToPrint.length === 0) {
-      alert('لا توجد كروت جاهزة للطباعة.')
-      return false
-    }
-
-    const printWindow = preopenedWindow === undefined
-      ? window.open('', '_blank')
-      : preopenedWindow
-    if (!printWindow) {
-      alert('الرجاء السماح بفتح النوافذ المنبثقة')
-      return false
-    }
-
-    const cardsHTML: string[] = []
-
-    for (const card of cardsToPrint) {
+  // المصدر الوحيد لبنية البطاقة: يُستخدم في المعاينة والطباعة معاً.
+  const renderCardMarkup = async (card: any): Promise<string> => {
     let qrDataUrl = ''
     try {
       if (card.qrEnabled) {
@@ -1003,10 +978,7 @@ const fontFamilies: any = {
         )
       }
     } catch (error) {
-      printWindow.close()
-      console.error('QR generation failed:', error)
-      alert('تعذر إنشاء رمز QR. حاول مرة أخرى.')
-      return false
+      throw new Error('تعذر إنشاء رمز QR. حاول مرة أخرى.', { cause: error })
     }
 
     const c = card.colors
@@ -1077,7 +1049,38 @@ const fontFamilies: any = {
             <div style="grid-column:1 / -1; position:relative; z-index:1; text-align:center; margin-top:0; padding-top:6px; border-top:1px solid ${c.accent}; font-size:10px; opacity:0.8; color:${c.text};">جساس نت كرت – JASSAS NET CARD</div>
       </div>
     `
-    cardsHTML.push(cardHTML)
+    return cardHTML
+  }
+
+  const exportSamplePDF = async (
+    cardsToPrint: any[] = [previewCard],
+    batch = false,
+    preopenedWindow?: Window | null,
+    printSettings: any = formData
+  ): Promise<boolean> => {
+    if (!Array.isArray(cardsToPrint) || cardsToPrint.length === 0) {
+      alert('لا توجد كروت جاهزة للطباعة.')
+      return false
+    }
+
+    const printWindow = preopenedWindow === undefined
+      ? window.open('', '_blank')
+      : preopenedWindow
+    if (!printWindow) {
+      alert('الرجاء السماح بفتح النوافذ المنبثقة')
+      return false
+    }
+
+    const cardsHTML: string[] = []
+
+    const cardsHTML: string[] = []
+    try {
+      for (const card of cardsToPrint) cardsHTML.push(await renderCardMarkup(card))
+    } catch (error) {
+      printWindow.close()
+      console.error('Card render failed:', error)
+      alert(error instanceof Error ? error.message : 'تعذر تجهيز البطاقة للطباعة.')
+      return false
     }
     printWindow.document.write(`<!DOCTYPE html><html dir="rtl"><head><meta charset="UTF-8"><title>عينة كرت - ${escapeHtml(printSettings.networkName)}</title><style>@page { size: A4; margin: 20mm; } body { font-family: Arial, Tahoma, sans-serif; background: #f5f5f5; padding: 20px; } .no-print { background: linear-gradient(135deg, #0f172a, #1e293b); color: #fff; padding: 20px; text-align: center; margin-bottom: 20px; border-radius: 12px; } .no-print button { padding: 12px 25px; margin: 5px; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; } @media print { body { padding: 0; background: #fff; } .no-print { display: none !important; } }</style></head><body><div class="no-print"><h2>🖨️ عينة الكرت - طباعة PDF</h2><p>اضغط Ctrl+P ثم اختر "حفظ كـ PDF"</p><button onclick="window.print()" style="background: linear-gradient(135deg, #2563eb, #7c3aed); color: #0f172a;">️ طباعة / حفظ PDF</button><button onclick="window.close()" style="background: #ef4444; color: #fff;">إغلاق</button></div><div class="cards-grid" style="display:grid;grid-template-columns:repeat(${batch ? Math.max(1, Math.min(6, Number(printSettings.colsCount) || 3)) : 1},minmax(0,1fr));gap:12px;align-items:start;">${cardsHTML.join('')}</div></body></html>`)
     printWindow.document.close()
@@ -1160,80 +1163,12 @@ const fontFamilies: any = {
             </div>
           </div>
           <div style={{ display: 'flex', justifyContent: 'center' }}>
-            <div className="print-cards-preview-card studio-preview-card" data-card-shape={previewCard.cardShape} style={{ ...getCardStyle(previewCard, activeField !== ''), maxWidth: previewCard.cardShape === 'square' ? '280px' : '440px', width: '100%', aspectRatio: previewCard.cardShape === 'square' ? '1 / 1' : '1.78 / 1', height: 'auto', maxHeight: 'none', minHeight: 0, boxSizing: 'border-box', position: 'relative', overflow: 'hidden', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1.15fr)', gridTemplateAreas: '"header header" "username info" "footer footer"', alignItems: 'start', gap: '6px', padding: '10px' }}>
-              {previewCard.cardStyle !== 'plain' && <div aria-hidden="true" style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%) rotate(-25deg)', width: '95%', textAlign: 'center', fontSize: '16px', opacity: 0.12, fontWeight: 900, whiteSpace: 'normal', lineHeight: 1.8, pointerEvents: 'none', zIndex: 0, color: previewCard.colors.accent }}>جساس نت كرت<br />JASSAS NET CARD</div>}
-              <div style={{ gridArea: 'header', minWidth: 0, display: 'flex', justifyContent: 'space-between', alignItems: 'center', position: 'relative', zIndex: 1, marginBottom: 0 }}>
-                <div style={{ flex: 1, background: previewCard.colors.panelAlt, backdropFilter: 'blur(10px)', borderRadius: '12px', padding: '10px 15px', textAlign: 'center', border: previewCard.cardStyle === 'plain' ? '0' : previewCard.borderWidth + 'px ' + previewCard.borderStyle + ' ' + previewCard.borderColor, marginRight: (previewCard.qrEnabled || previewCard.rechargeText) ? '10px' : '0', boxShadow: previewCard.cardStyle === 'plain' ? 'none' : 'inset 0 2px 10px rgba(0,0,0,0.2)' }}>
-                  <div style={{ fontSize: previewCard.labelFontSize + 'px', color: previewCard.labelColor, opacity: 0.9, marginBottom: '4px' }}>{previewCard.cardStyle === 'plain' ? 'الشبكة' : '🌐 الشبكة'}</div>
-                  {previewCard.textStyles?.network?.show !== false && <h3 style={{ margin: 0, fontWeight: 'bold', lineHeight: 1.2, textShadow: '0 3px 10px rgba(0,0,0,0.4)', ...getCardTextStyle(previewCard, 'network') }}>{previewCard.network}</h3>}
-                </div>
-                {(previewCard.qrEnabled || previewCard.rechargeText) && (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', flexShrink: 0 }}>
-                    {previewCard.qrEnabled && (
-                      <div style={{ background: '#fff', borderRadius: '10px', padding: '4px', boxShadow: '0 4px 15px rgba(0,0,0,0.3)', border: '2px solid ' + previewCard.colors.accent }}>
-                        <QRCode cardNumber={previewCard.username} size={previewCard.qrSize} />
-                      </div>
-                    )}
-                    {previewCard.rechargeText && previewCard.textStyles?.recharge?.show !== false && (
-                      <div style={{ background: previewCard.colors.rechargeBg, borderRadius: '10px', padding: '6px 10px', boxShadow: '0 4px 15px rgba(37,99,235,0.35)', border: '1px solid ' + previewCard.colors.accent }}>
-                        <div style={{ fontWeight: 'bold', whiteSpace: 'nowrap', textShadow: '0 2px 5px rgba(0,0,0,0.3)', ...getCardTextStyle(previewCard, 'recharge') }}>⚡ {previewCard.rechargeText}</div>
-                      </div>
-                    )}
-                  </div>
-                )}
-              </div>
-              <div style={{ gridArea: 'username', minWidth: 0, alignSelf: 'stretch', background: previewCard.colors.panel, backdropFilter: 'blur(10px)', borderRadius: '12px', padding: '10px 8px', position: 'relative', zIndex: 1, border: previewCard.cardStyle === 'plain' ? '1px solid #d1d5db' : '2px dashed ' + previewCard.colors.accent, marginBottom: 0, boxShadow: previewCard.cardStyle === 'plain' ? 'none' : 'inset 0 3px 10px rgba(0,0,0,0.3)' }}>
-                <div style={{ fontSize: previewCard.labelFontSize + 'px', color: previewCard.labelColor, opacity: 0.9, textAlign: 'center', marginBottom: '5px' }}>{previewCard.cardStyle === 'plain' ? 'رقم الكرت / اسم المستخدم' : '🔢 رقم الكرت / اسم المستخدم'}</div>
-                {previewCard.textStyles?.username?.show !== false && <div style={{ ...getCardTextStyle(previewCard, 'username'), fontWeight: 'bold', letterSpacing: '3px', textShadow: '0 3px 10px rgba(0,0,0,0.5)' }}>{previewCard.username}</div>}
-              </div>
-              <div style={{ gridArea: 'info', minWidth: 0, fontSize: previewCard.infoFontSize + 'px', position: 'relative', zIndex: 1, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px' }}>
-                <div style={{ background: previewCard.colors.panel, padding: '8px', borderRadius: '10px', textAlign: 'center', border: '1px solid ' + previewCard.colors.accent, boxShadow: previewCard.cardStyle === 'plain' ? 'none' : 'inset 0 2px 8px rgba(0,0,0,0.2)' }}>
-                  <div style={{ fontSize: previewCard.labelFontSize + 'px', color: previewCard.labelColor, opacity: 0.8, marginBottom: '3px' }}>⏱️ الصلاحية</div>
-                  {previewCard.textStyles?.validity?.show !== false && <div style={{ fontWeight: 'bold', ...getCardTextStyle(previewCard, 'validity') }}>{previewCard.validity}</div>}
-                </div>
-                <div style={{ background: previewCard.colors.panel, padding: '8px', borderRadius: '10px', textAlign: 'center', border: '1px solid ' + previewCard.colors.accent, boxShadow: previewCard.cardStyle === 'plain' ? 'none' : 'inset 0 2px 8px rgba(0,0,0,0.2)' }}>
-                  <div style={{ fontSize: previewCard.labelFontSize + 'px', color: previewCard.labelColor, opacity: 0.8, marginBottom: '3px' }}>⏰ الوقت</div>
-                  {previewCard.textStyles?.time?.show !== false && <div style={{ fontWeight: 'bold', ...getCardTextStyle(previewCard, 'time') }}>{previewCard.cardTime}</div>}
-                </div>
-                <div style={{ background: previewCard.colors.panel, padding: '8px', borderRadius: '10px', textAlign: 'center', border: '1px solid ' + previewCard.colors.accent, boxShadow: previewCard.cardStyle === 'plain' ? 'none' : 'inset 0 2px 8px rgba(0,0,0,0.2)' }}>
-                  <div style={{ fontSize: previewCard.labelFontSize + 'px', color: previewCard.labelColor, opacity: 0.8, marginBottom: '3px' }}>💾 البيانات</div>
-                  {previewCard.textStyles?.data?.show !== false && <div style={{ fontWeight: 'bold', ...getCardTextStyle(previewCard, 'data') }}>{previewCard.dataPackage}</div>}
-                </div>
-                <div style={{ background: previewCard.colors.panel, padding: '8px', borderRadius: '10px', textAlign: 'center', border: '1px solid ' + previewCard.colors.accent, boxShadow: previewCard.cardStyle === 'plain' ? 'none' : 'inset 0 2px 8px rgba(0,0,0,0.2)' }}>
-                  <div style={{ fontSize: previewCard.labelFontSize + 'px', color: previewCard.labelColor, opacity: 0.8, marginBottom: '3px' }}>💰 السعر</div>
-                  {previewCard.textStyles?.price?.show !== false && <div style={{ fontWeight: 'bold', ...getCardTextStyle(previewCard, 'price') }}>{previewCard.price}</div>}
-                </div>
-              </div>
-              {previewCard.distributor && previewCard.textStyles?.distributor?.show !== false && <div style={{ gridColumn: '1 / -1', marginTop: 0, position: 'relative', zIndex: 1, ...getCardTextStyle(previewCard, 'distributor') }}>الموزع: {previewCard.distributor}</div>}
-              {previewCard.specialOffer && previewCard.textStyles?.offer?.show !== false && <div style={Object.assign(
-                  {
-                    gridColumn: '1 / -1',
-                    marginTop: 0,
-                    padding: '6px',
-                    background: previewCard.colors.offerBg,
-                    borderRadius: '8px',
-                    textAlign: 'center' as const,
-                    position: 'relative' as const,
-                    zIndex: 1,
-                    border: '1px solid ' + previewCard.colors.accent,
-                  },
-                  getCardTextStyle(previewCard, 'offer'),
-                  {
-                    background: previewCard.textStyles?.offer?.background && previewCard.textStyles.offer.background !== 'transparent'
-                      ? previewCard.textStyles.offer.background
-                      : previewCard.colors.offerBg,
-                    border: Number(previewCard.textStyles?.offer?.borderWidth) > 0
-                      ? getCardTextStyle(previewCard, 'offer').border
-                      : '1px solid ' + previewCard.colors.accent,
-                  }
-                )}>🎁 {previewCard.specialOffer}</div>}
-              {previewCard.customMessage && previewCard.textStyles?.customMessage?.show !== false && (
-                <div style={{ gridColumn: '1 / -1', ...getCardTextStyle(previewCard, 'customMessage'), marginTop: 0, position: 'relative', zIndex: 1 }}>
-                  {previewCard.customMessage}
-                </div>
-              )}
-                            {previewCard.textStyles?.warning?.show !== false && <div style={{ gridColumn: '1 / -1', marginTop: 0, position: 'relative', zIndex: 1, lineHeight: 1.6, fontWeight: 600, ...getCardTextStyle(previewCard, 'warning') }}>احتفظ بهذا الكرت بعد التسجيل لاستكمال المدة والاستفادة من الباقة كاملة</div>}
-            </div>
+            <div
+              className="print-cards-preview-card studio-preview-card"
+              data-card-shape={previewCard.cardShape}
+              style={{ width: '100%', maxWidth: previewCard.cardShape === 'square' ? '280px' : '440px' }}
+              dangerouslySetInnerHTML={{ __html: previewCardMarkup }}
+            />
           </div>
           <div className="studio-preview-caption" dir="rtl">
             <span>👁️ معاينة الكرت</span>
