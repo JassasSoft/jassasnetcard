@@ -6211,3 +6211,11 @@ html[data-auth-theme="dark"] .jassas-info-related a { color:#e6d39f; background:
   .jassas-info-section p,.jassas-info-section li { font-size:12px; }
   .jassas-info-related { grid-template-columns:1fr; }
 }
+
+/* Shared navigation links for auth and dashboard entry points */
+.auth-legal-links { display:flex; flex-wrap:wrap; justify-content:center; gap:8px 16px; margin:16px 0 2px; }
+.auth-legal-links a { color:var(--auth-muted,#60728d); font-size:11px; font-weight:750; text-decoration:none; transition:color .18s ease; }
+.auth-legal-links a:hover { color:var(--auth-cyan,#168de2); text-decoration:underline; text-underline-offset:3px; }
+.dashboard-info-links { display:flex; flex-wrap:wrap; justify-content:center; gap:10px 18px; margin:0 auto 18px; padding:13px 16px; border:1px solid var(--dash-border); border-radius:15px; background:rgba(17,26,45,.58); }
+.dashboard-info-links a { color:var(--dash-muted); font-size:11px; font-weight:750; text-decoration:none; }
+.dashboard-info-links a:hover { color:var(--dash-gold); }
