@@ -36,7 +36,7 @@ export default function InfoPageShell({
       <div className="jassas-info-glow jassas-info-glow-two" aria-hidden="true" />
       <div className="jassas-info-container">
         <header className="jassas-info-topbar">
-          <button type="button" className="jassas-info-back" onClick={() => router.back()} aria-label="العودة">
+          <button type="button" className="jassas-info-back" onClick={() => { if (window.history.length > 1) router.back(); else router.push("/login") }} aria-label="العودة">
             <span aria-hidden="true">→</span>
             <span>رجوع</span>
           </button>
