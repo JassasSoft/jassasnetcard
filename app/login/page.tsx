@@ -234,6 +234,13 @@ function LoginContent() {
             </Link>
           </div>
 
+          <nav className="auth-legal-links" aria-label="روابط قانونية ومعلوماتية">
+            <Link href="/about">عن التطبيق</Link>
+            <Link href="/privacy">الخصوصية</Link>
+            <Link href="/terms">الشروط</Link>
+            <Link href="/help">المساعدة</Link>
+          </nav>
+
           <footer className="auth-footer">
             <span>JASSAS SOFT PRO</span>
             <span className="auth-footer-separator">•</span>
