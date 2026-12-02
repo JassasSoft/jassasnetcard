@@ -3,8 +3,8 @@ import "./globals.css"
 import InstallPrompt from "@/components/InstallPrompt"
 
 export const metadata: Metadata = {
-  title: "Jassas Net Card - نظام إدارة شبكات المايكروتك",
-  description: "نظام إدارة شبكات المايكروتك وطباعة كروت الإنترنت",
+  title: "Jassas Net Card | جساس نت كرت",
+  description: "منصة جساس نت كرت لتصميم وإدارة وطباعة كروت الإنترنت وربط شبكات MikroTik.",
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
@@ -17,8 +17,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
+  maximumScale: 5,
+  userScalable: true,
   themeColor: "#eaf8ff",
 }
 
