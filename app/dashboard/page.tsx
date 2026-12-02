@@ -1,5 +1,7 @@
 "use client"
 
+import Link from "next/link"
+
 import { useCallback, useEffect, useState } from "react"
 import { useRouter } from "next/navigation"
 import BrandLogo from "@/components/BrandLogo"
@@ -451,13 +453,13 @@ export default function DashboardPage() {
         </section>
 
         <nav className="dashboard-info-links" aria-label="معلومات وخدمات جساس">
-          <a href="/academy">أكاديمية جساس</a>
-          <a href="/mikrotik">إدارة MikroTik</a>
-          <a href="/rewards">مكافآت جساس</a>
-          <a href="/help">مركز المساعدة</a>
-          <a href="/about">عن التطبيق</a>
-          <a href="/privacy">الخصوصية</a>
-          <a href="/terms">الشروط والأحكام</a>
+          <Link href="/academy">أكاديمية جساس</Link>
+          <Link href="/mikrotik">إدارة MikroTik</Link>
+          <Link href="/rewards">مكافآت جساس</Link>
+          <Link href="/help">مركز المساعدة</Link>
+          <Link href="/about">عن التطبيق</Link>
+          <Link href="/privacy">الخصوصية</Link>
+          <Link href="/terms">الشروط والأحكام</Link>
         </nav>
 
         <footer className="dashboard-footer">
