@@ -452,6 +452,8 @@ export default function DashboardPage() {
 
         <nav className="dashboard-info-links" aria-label="معلومات وخدمات جساس">
           <a href="/academy">أكاديمية جساس</a>
+          <a href="/mikrotik">إدارة MikroTik</a>
+          <a href="/rewards">مكافآت جساس</a>
           <a href="/help">مركز المساعدة</a>
           <a href="/about">عن التطبيق</a>
           <a href="/privacy">الخصوصية</a>
