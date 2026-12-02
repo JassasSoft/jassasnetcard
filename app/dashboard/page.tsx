@@ -450,6 +450,14 @@ export default function DashboardPage() {
           <span className="dashboard-account-role">عميل</span>
         </section>
 
+        <nav className="dashboard-info-links" aria-label="معلومات وخدمات جساس">
+          <a href="/academy">أكاديمية جساس</a>
+          <a href="/help">مركز المساعدة</a>
+          <a href="/about">عن التطبيق</a>
+          <a href="/privacy">الخصوصية</a>
+          <a href="/terms">الشروط والأحكام</a>
+        </nav>
+
         <footer className="dashboard-footer">
           <BrandLogo compact />
           <p>إدارة كروت الإنترنت باحتراف وأمان</p>
