@@ -139,3 +139,8 @@ Verification performed through GitHub read-back:
 
 - Replaced the legacy `/admin` localStorage-only demo and hard-coded metrics with a server-rendered admin overview. Access now requires an authenticated Supabase user and a server-side `public.users.role = 'admin'` lookup; displayed metrics are live database counts. MikroTik command controls remain unavailable while the API returns 503.
 - Read-only Supabase security review found RLS enabled but no policies on the six public tables (`users`, `subscriptions`, `mikrotik_devices`, `printed_cards`, `printed_card_batches`, `transactions`), plus leaked-password protection disabled. No database policies or Auth settings were changed in this UI branch. This is a release-blocking security workstream before enabling client-side table access or MikroTik administration.
+
+- Latest preview branch head: `c10f69a59ee54f7fa433b472f1fd6542a243465e`.
+- Vercel Preview build for that exact commit completed successfully: Next.js 16.4.6, optimized webpack compilation, TypeScript, static generation (20/20), and build traces. Preview deployment is READY.
+- Added the complete dashboard light-theme overrides; the dark theme remains the royal-blue variant.
+- Still pending: local Termux `git diff --check`/typecheck/build confirmation, Android visual and interaction testing, PDF/print verification, legal wording review, and remediation of the Supabase security findings. Production remains untouched.
