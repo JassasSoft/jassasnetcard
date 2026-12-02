@@ -125,3 +125,14 @@ Verification performed through GitHub read-back:
 - Added responsive dialog styles and vertical-flow styling. Validation pending: run `git diff --check`, `npx tsc --noEmit`, and `npm run build`, then verify preview dialogs and batch confirmation on Android. No production merge or customer deployment was performed.
 
 - Extended the generated-batch preview with pagination: up to six cards per preview group, with previous/next navigation across the entire generated batch before final confirmation.
+
+## 2026-12-02 — JASSAS SIGNATURE application-wide experience (preview branch)
+- Created isolated branch `app-signature-redesign` from the reviewed `studio-vertical-preview-flow` baseline; production remains untouched and no deployment was triggered.
+- Inspected the existing nine-page Canva source `Jassas Net Card Blueprint` (login/register, dashboard, card studio, tools, components, accessibility) and the separate app identity board. The nine-page blueprint remains the visual source; it was not overwritten.
+- Added a shared responsive informational/legal page shell with Jassas branding, theme toggle, back navigation, mobile-first layout, and consistent footer links.
+- Added Arabic routes: `/about`, `/privacy`, `/terms`, `/help`, `/academy`, `/mikrotik`, and `/rewards`.
+- Added links to About, Privacy, Terms and Help on login, registration, password recovery and reset screens; added Academy, Help, About, Privacy, Terms, MikroTik and Rewards links to the dashboard.
+- Improved auth mobile sizing and keyboard accessibility; restored browser zoom by changing viewport maximumScale to 5 and userScalable to true.
+- Kept authentication and business APIs unchanged. MikroTik page accurately states direct commands are paused (the API currently returns 503). Rewards page accurately states the points ledger is not yet enabled and does not display mock balances.
+- Figma connection currently reports a View seat; no editable Figma source URL/file key was available in the project context. Canva source was inspected and preserved; no claim is made that a Figma file was edited.
+- Validation still pending: fetch branch in Termux, run `git diff --check`, `npx tsc --noEmit`, `npm run build`, and verify routes on Android. No production merge or deployment performed.
