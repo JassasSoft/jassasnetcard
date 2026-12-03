@@ -328,7 +328,7 @@ export default function PrintCardsPage() {
       ['history', 'batch-history-heading'],
     ] as const
 
-    if (typeof IntersectionObserver === 'undefined') return
+    if (studioEntry !== 'workspace' || typeof IntersectionObserver === 'undefined') return
 
     const visibleSections = new Map<string, number>()
     const observer = new IntersectionObserver((entries) => {
@@ -359,7 +359,7 @@ export default function PrintCardsPage() {
     })
 
     return () => observer.disconnect()
-  }, [])
+  }, [studioEntry])
 
   useEffect(() => {
     if (!user) return
