@@ -6395,3 +6395,205 @@ html[data-auth-theme="light"] .dashboard-info-links { border-color:rgba(48,91,13
 html[data-auth-theme="light"] .dashboard-info-links a { color:#647b96; }
 html[data-auth-theme="light"] .dashboard-info-links a:hover { color:#9a7022; }
 html[data-auth-theme="light"] .dashboard-logout { color:#31577f; border-color:rgba(48,91,139,.18); background:#fff; }
+
+
+/* JASSAS DESIGN SYSTEM — shared royal palette and mobile interaction baseline */
+:root {
+  --jassas-navy-950: #08182d;
+  --jassas-navy-900: #102a4c;
+  --jassas-navy-800: #173b63;
+  --jassas-blue-700: #2457a6;
+  --jassas-gold-500: #d6ad55;
+  --jassas-gold-300: #f3d58a;
+  --jassas-ink: #142b45;
+  --jassas-muted: #70839a;
+  --jassas-surface: #f4f7fc;
+  --jassas-border: rgba(214, 173, 85, .34);
+  --jassas-shadow: 0 14px 36px rgba(5, 22, 43, .16);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: "Noto Kufi Arabic", "Noto Naskh Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button, [role="button"] {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+input, textarea, select {
+  min-width: 0;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 3px solid var(--jassas-gold-300);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* JASSAS CARD STUDIO PRO — persistent compact live preview */
+.print-cards-shell .studio-live-preview {
+  position: sticky;
+  top: max(8px, env(safe-area-inset-top));
+  z-index: 45;
+  display: grid;
+  gap: 9px;
+  margin: 8px 0 14px;
+  padding: 12px;
+  border: 1px solid rgba(243, 213, 138, .72);
+  border-radius: 19px;
+  background: linear-gradient(145deg, rgba(10, 34, 62, .97), rgba(23, 59, 99, .96));
+  box-shadow: 0 12px 30px rgba(3, 14, 29, .28), inset 0 1px 0 rgba(255,255,255,.09);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.print-cards-shell .studio-live-preview-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #fff;
+}
+
+.print-cards-shell .studio-live-preview-heading > div {
+  display: grid;
+  gap: 2px;
+}
+
+.print-cards-shell .studio-live-preview-kicker {
+  color: #e9c875;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .14em;
+  direction: ltr;
+  text-align: right;
+}
+
+.print-cards-shell .studio-live-preview-heading strong {
+  color: #ffe4a0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.print-cards-shell .studio-live-preview-heading small {
+  color: #c4d7eb;
+  font-size: 10px;
+}
+
+.print-cards-shell .studio-live-preview-expand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  min-height: 38px;
+  padding: 7px 11px;
+  border: 1px solid rgba(243, 213, 138, .7);
+  border-radius: 11px;
+  background: linear-gradient(135deg, #2457a6, #5740a0);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 850;
+}
+
+.print-cards-shell .studio-live-preview-stage {
+  display: grid;
+  place-items: center;
+  min-height: 112px;
+  max-height: 190px;
+  overflow: hidden;
+  padding: 9px;
+  border: 1px solid rgba(209, 225, 243, .25);
+  border-radius: 13px;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(255,255,255,.1), transparent 35%),
+    linear-gradient(135deg, #0d2746, #193f68);
+}
+
+.print-cards-shell .studio-live-preview-card {
+  width: min(100%, 390px);
+  max-height: 172px;
+  overflow: hidden;
+  filter: drop-shadow(0 7px 12px rgba(0,0,0,.28));
+}
+
+.print-cards-shell .studio-live-preview-card > div {
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: 172px !important;
+  margin-inline: auto !important;
+}
+
+.print-cards-shell .studio-live-preview-placeholder {
+  color: #d8e7f7;
+  font-size: 12px;
+  text-align: center;
+}
+
+.print-cards-shell .studio-live-preview-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.print-cards-shell .studio-live-preview-meta span {
+  padding: 4px 8px;
+  border: 1px solid rgba(214,173,85,.25);
+  border-radius: 999px;
+  background: rgba(3,17,34,.35);
+  color: #d8e7f7;
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.print-cards-shell #batch-history-heading {
+  scroll-margin-top: 100px;
+}
+
+.print-cards-shell [aria-labelledby="batch-history-heading"] {
+  margin-top: 24px !important;
+}
+
+@media (max-width: 520px) {
+  .print-cards-shell .studio-live-preview {
+    padding: 9px;
+    border-radius: 15px;
+  }
+  .print-cards-shell .studio-live-preview-stage {
+    min-height: 96px;
+    max-height: 148px;
+    padding: 6px;
+  }
+  .print-cards-shell .studio-live-preview-card,
+  .print-cards-shell .studio-live-preview-card > div {
+    max-height: 132px !important;
+  }
+  .print-cards-shell .studio-live-preview-heading strong {
+    font-size: 14px;
+  }
+}
