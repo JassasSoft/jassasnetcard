@@ -1119,12 +1119,20 @@ const fontFamilies: any = {
               <button type="button" onClick={() => setStudioEntry('choose')}>← تغيير نوع الكرت</button>
               <span>{formData.cardStyle === 'plain' ? 'الكروت العادية' : 'الكروت الملونة'}</span>
             </div>
-        <div className="studio-preview-action-row">
-          <button type="button" className="studio-preview-open-button" onClick={() => setShowDesignPreview(true)}>
-            <span aria-hidden="true">◉</span> معاينة التصميم
-          </button>
-          <span>افحص شكل البطاقة قبل إنشاء الدفعة</span>
-        </div>
+        <section className="studio-live-preview" aria-label="معاينة البطاقة المباشرة">
+          <div className="studio-live-preview-heading">
+            <div><span className="studio-live-preview-kicker">LIVE DESIGN PREVIEW</span><strong>معاينة البطاقة</strong><small>تتحدث تلقائياً مع كل تعديل على التصميم</small></div>
+            <button type="button" className="studio-live-preview-expand" onClick={() => setShowDesignPreview(true)} aria-label="تكبير معاينة البطاقة"><span aria-hidden="true">⤢</span> تكبير</button>
+          </div>
+          <div className="studio-live-preview-stage">
+            {previewCardMarkup ? <div className="studio-live-preview-card" dangerouslySetInnerHTML={{ __html: previewCardMarkup }} /> : <div className="studio-live-preview-placeholder" role="status">جارٍ تجهيز معاينة البطاقة…</div>}
+          </div>
+          <div className="studio-live-preview-meta">
+            <span>{formData.cardShape === 'square' ? 'شكل مربع' : 'شكل مستطيل'}</span>
+            <span>{formData.cardStyle === 'plain' ? 'تصميم عادي' : 'تصميم ملون'}</span>
+            <span>لا يتم خصم رصيد في المعاينة</span>
+          </div>
+        </section>
 
         <nav className="studio-workspace-tabs" aria-label="مساحة العمل">
           <button type="button" className={studioTask === 'design' ? 'is-active' : ''} onClick={() => { setStudioTask('design'); goToStudioStep('identity') }}><span>🎨</span><strong>التصميم</strong><small>القوالب والألوان والخطوط</small></button>
@@ -1136,53 +1144,7 @@ const fontFamilies: any = {
           <span>{studioTask === 'design' ? 'تابع الإعدادات رأسياً من الهوية حتى اللمسات النهائية.' : 'راجع المقاسات والكمية والتوزيع قبل معاينة الدفعة.'}</span>
         </div>
 
-        <section aria-labelledby="batch-history-heading" data-active-step={activeStudioSection} style={{ marginBottom: '20px', padding: '20px', borderRadius: '18px', background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(214,173,85,0.45)', boxShadow: '0 8px 28px rgba(0,0,0,0.18)' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', flexWrap: 'wrap', marginBottom: '14px' }}>
-            <div>
-              <h2 id="batch-history-heading" style={{ color: '#f3d58a', margin: 0, fontSize: '19px' }}>🗂️ سجل دفعات الطباعة</h2>
-              <p style={{ color: '#cbd5e1', margin: '6px 0 0', fontSize: '13px' }}>استرجع أي دفعة سابقة واطبعها بنفس تصميمها دون خصم جديد.</p>
-            </div>
-            <button type="button" onClick={() => {
-              setHistoryLoading(true)
-              setHistoryError('')
-              void fetch('/api/print-cards', { cache: 'no-store' })
-                .then(async (response) => {
-                  const result = await response.json().catch(() => null)
-                  if (!response.ok || result?.success !== true) throw new Error(result?.message || 'تعذر تحديث السجل.')
-                  setBatchHistory(Array.isArray(result.batches) ? result.batches : [])
-                })
-                .catch((error) => setHistoryError(error instanceof Error ? error.message : 'تعذر تحديث السجل.'))
-                .finally(() => setHistoryLoading(false))
-            }} disabled={historyLoading} style={{ minHeight: '42px', padding: '9px 14px', borderRadius: '10px', border: '1px solid rgba(214,173,85,0.5)', background: 'rgba(30,64,175,0.35)', color: '#fff', fontWeight: 700, cursor: historyLoading ? 'wait' : 'pointer' }}>
-              {historyLoading ? 'جارٍ التحديث...' : '↻ تحديث السجل'}
-            </button>
-          </div>
 
-          {historyError && <p role="alert" style={{ color: '#fca5a5', fontSize: '13px' }}>{historyError}</p>}
-          {historyLoading && batchHistory.length === 0 && <p role="status" style={{ color: '#cbd5e1' }}>جارٍ تحميل الدفعات...</p>}
-          {!historyLoading && !historyError && batchHistory.length === 0 && <p style={{ color: '#cbd5e1', fontSize: '14px' }}>لا توجد دفعات محفوظة حتى الآن.</p>}
-
-          {batchHistory.length > 0 && (
-            <div style={{ display: 'grid', gap: '10px' }}>
-              {batchHistory.map((batch) => (
-                <div key={batch.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap', padding: '13px', borderRadius: '12px', background: 'rgba(15,23,42,0.55)', border: '1px solid rgba(148,163,184,0.2)' }}>
-                  <div style={{ minWidth: 0, flex: 1 }}>
-                    <div style={{ color: '#f8fafc', fontWeight: 800, fontSize: '14px' }}>{Number(batch.card_count) || 0} كرت</div>
-                    <div style={{ color: '#cbd5e1', fontSize: '12px', marginTop: '5px' }}>
-                      {batch.created_at ? new Date(batch.created_at).toLocaleString('ar') : 'تاريخ غير متاح'}
-                    </div>
-                    <div style={{ color: '#f3d58a', fontSize: '12px', marginTop: '4px' }}>
-                      الرصيد بعد الحفظ: {batch.cards_remaining ?? 'غير متاح'}
-                    </div>
-                  </div>
-                  <button type="button" onClick={() => void restoreBatch(String(batch.id))} disabled={restoringBatchId !== null} style={{ minHeight: '44px', padding: '10px 14px', borderRadius: '10px', border: '1px solid rgba(96,165,250,0.65)', background: 'linear-gradient(135deg,#1d4ed8,#4338ca)', color: '#fff', fontWeight: 800, cursor: restoringBatchId !== null ? 'wait' : 'pointer', opacity: restoringBatchId !== null && restoringBatchId !== batch.id ? 0.55 : 1 }}>
-                    {restoringBatchId === batch.id ? 'جارٍ الاسترجاع...' : 'استرجاع وإعادة طباعة'}
-                  </button>
-                </div>
-              ))}
-            </div>
-          )}
-        </section>
 
         {restoredBatchId && printedCards.length > 0 && (
           <div role="status" style={{ marginBottom: '18px', padding: '18px', borderRadius: '16px', background: 'rgba(59,130,246,0.12)', border: '1px solid rgba(96,165,250,0.55)', color: '#e2e8f0' }}>
@@ -1926,6 +1888,54 @@ const fontFamilies: any = {
             </button>
           </div>
         </div>
+
+                <section aria-labelledby="batch-history-heading" data-active-step={activeStudioSection} style={{ marginBottom: '20px', padding: '20px', borderRadius: '18px', background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(214,173,85,0.45)', boxShadow: '0 8px 28px rgba(0,0,0,0.18)' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', flexWrap: 'wrap', marginBottom: '14px' }}>
+                    <div>
+                      <h2 id="batch-history-heading" style={{ color: '#f3d58a', margin: 0, fontSize: '19px' }}>🗂️ سجل دفعات الطباعة</h2>
+                      <p style={{ color: '#cbd5e1', margin: '6px 0 0', fontSize: '13px' }}>استرجع أي دفعة سابقة واطبعها بنفس تصميمها دون خصم جديد.</p>
+                    </div>
+                    <button type="button" onClick={() => {
+                      setHistoryLoading(true)
+                      setHistoryError('')
+                      void fetch('/api/print-cards', { cache: 'no-store' })
+                        .then(async (response) => {
+                          const result = await response.json().catch(() => null)
+                          if (!response.ok || result?.success !== true) throw new Error(result?.message || 'تعذر تحديث السجل.')
+                          setBatchHistory(Array.isArray(result.batches) ? result.batches : [])
+                        })
+                        .catch((error) => setHistoryError(error instanceof Error ? error.message : 'تعذر تحديث السجل.'))
+                        .finally(() => setHistoryLoading(false))
+                    }} disabled={historyLoading} style={{ minHeight: '42px', padding: '9px 14px', borderRadius: '10px', border: '1px solid rgba(214,173,85,0.5)', background: 'rgba(30,64,175,0.35)', color: '#fff', fontWeight: 700, cursor: historyLoading ? 'wait' : 'pointer' }}>
+                      {historyLoading ? 'جارٍ التحديث...' : '↻ تحديث السجل'}
+                    </button>
+                  </div>
+        
+                  {historyError && <p role="alert" style={{ color: '#fca5a5', fontSize: '13px' }}>{historyError}</p>}
+                  {historyLoading && batchHistory.length === 0 && <p role="status" style={{ color: '#cbd5e1' }}>جارٍ تحميل الدفعات...</p>}
+                  {!historyLoading && !historyError && batchHistory.length === 0 && <p style={{ color: '#cbd5e1', fontSize: '14px' }}>لا توجد دفعات محفوظة حتى الآن.</p>}
+        
+                  {batchHistory.length > 0 && (
+                    <div style={{ display: 'grid', gap: '10px' }}>
+                      {batchHistory.map((batch) => (
+                        <div key={batch.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap', padding: '13px', borderRadius: '12px', background: 'rgba(15,23,42,0.55)', border: '1px solid rgba(148,163,184,0.2)' }}>
+                          <div style={{ minWidth: 0, flex: 1 }}>
+                            <div style={{ color: '#f8fafc', fontWeight: 800, fontSize: '14px' }}>{Number(batch.card_count) || 0} كرت</div>
+                            <div style={{ color: '#cbd5e1', fontSize: '12px', marginTop: '5px' }}>
+                              {batch.created_at ? new Date(batch.created_at).toLocaleString('ar') : 'تاريخ غير متاح'}
+                            </div>
+                            <div style={{ color: '#f3d58a', fontSize: '12px', marginTop: '4px' }}>
+                              الرصيد بعد الحفظ: {batch.cards_remaining ?? 'غير متاح'}
+                            </div>
+                          </div>
+                          <button type="button" onClick={() => void restoreBatch(String(batch.id))} disabled={restoringBatchId !== null} style={{ minHeight: '44px', padding: '10px 14px', borderRadius: '10px', border: '1px solid rgba(96,165,250,0.65)', background: 'linear-gradient(135deg,#1d4ed8,#4338ca)', color: '#fff', fontWeight: 800, cursor: restoringBatchId !== null ? 'wait' : 'pointer', opacity: restoringBatchId !== null && restoringBatchId !== batch.id ? 0.55 : 1 }}>
+                            {restoringBatchId === batch.id ? 'جارٍ الاسترجاع...' : 'استرجاع وإعادة طباعة'}
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </section>
           </>
         )}
 
