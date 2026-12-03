@@ -6597,3 +6597,32 @@ input, textarea, select {
     font-size: 14px;
   }
 }
+
+
+.print-cards-shell .studio-live-preview,
+.print-cards-shell #studio-section-design,
+.print-cards-shell #studio-section-typography,
+.print-cards-shell #studio-field-profile,
+.print-cards-shell #studio-field-prefix,
+.print-cards-shell #studio-field-validity,
+.print-cards-shell #studio-field-cardTime,
+.print-cards-shell #studio-field-customMessage,
+.print-cards-shell #studio-field-count,
+.print-cards-shell #batch-history-heading {
+  scroll-margin-top: 220px;
+}
+
+@media (max-width: 520px) {
+  .print-cards-shell .studio-live-preview,
+  .print-cards-shell #studio-section-design,
+  .print-cards-shell #studio-section-typography,
+  .print-cards-shell #studio-field-profile,
+  .print-cards-shell #studio-field-prefix,
+  .print-cards-shell #studio-field-validity,
+  .print-cards-shell #studio-field-cardTime,
+  .print-cards-shell #studio-field-customMessage,
+  .print-cards-shell #studio-field-count,
+  .print-cards-shell #batch-history-heading {
+    scroll-margin-top: 190px;
+  }
+}
