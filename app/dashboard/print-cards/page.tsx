@@ -1715,7 +1715,7 @@ const fontFamilies: any = {
             ))}
           </div>
 
-          {formData.cardStyle === 'colored' && (
+          {['colored', 'three-color'].includes(formData.cardStyle) && (
             <InputRow activeField={activeField} label="نظام الألوان" icon="🌈" fieldId="colorScheme">
               <select value={formData.colorScheme} onChange={(e) => { setFormData({...formData, colorScheme: e.target.value}); setActiveField('colorScheme') }} style={{ flex: 1, padding: '10px', background: 'rgba(0,0,0,0.5)', border: '2px solid rgba(124,58,237,0.45)', borderRadius: '8px', color: '#fff', fontSize: '14px', textAlign: 'center' }}>
                 {Object.keys(colorSchemes).map((key: string) => (
@@ -1737,7 +1737,7 @@ const fontFamilies: any = {
             </InputRow>
           )}
 
-          {formData.cardStyle === 'colored' && (
+          {['colored', 'three-color'].includes(formData.cardStyle) && (
             <InputRow activeField={activeField} label="صورة خلفية" icon="🖼️" fieldId="cardBackgroundImage">
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', flex: 1, minWidth: 0 }}>
                 <input type="file" accept="image/jpeg,image/png,image/webp" aria-label="اختيار صورة خلفية للكرت"
