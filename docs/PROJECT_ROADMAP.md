@@ -140,3 +140,12 @@ Last updated: 2026-11-28
 - PROPOSED: details still need approval.
 - PENDING: not implemented or not verified.
 - DONE: implemented and tested.
+
+
+## 2026-12-06 implementation update
+- Shared JASSAS brand tokens and global application surface alignment: IMPLEMENTED on `app-signature-redesign`; visual review pending.
+- Branded PWA install prompt and root metadata: IMPLEMENTED; Android install-flow verification pending.
+- Card-count draft/commit separation to avoid QR preview rerender on every digit: IMPLEMENTED; keyboard behavior pending.
+- Large PDF batch rendering yields every 20 cards and reports progress: IMPLEMENTED; 10,000-card memory, browser and print stress tests pending.
+- Current branch is still a review/preview branch, 52 commits ahead of `production` after this pass. No merge or production deployment has occurred.
+- Next validation is a single consolidated local run on Android: `git diff --check`, `npx tsc --noEmit`, `npm run build`, then functional stress tests. Do not repeat unchanged checks after each individual UI edit.
