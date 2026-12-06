@@ -6513,3 +6513,216 @@ html[data-auth-theme="dark"] .print-cards-shell section[aria-labelledby="batch-h
     transition-duration: .01ms !important;
   }
 }
+
+
+/* =========================================================
+   Studio mobile workflow correction — preview first,
+   two clear card families, horizontal tool rails, feature tiles.
+   ========================================================= */
+.print-cards-shell .print-cards-header {
+  min-height: 66px !important;
+  padding: 10px 14px !important;
+  border-radius: 18px !important;
+}
+.print-cards-shell .print-cards-brand { gap: 10px !important; }
+.print-cards-shell .print-cards-brand-copy h1 {
+  margin: 0 !important;
+  font-size: clamp(15px, 3.6vw, 21px) !important;
+  line-height: 1.45 !important;
+}
+.print-cards-shell .print-cards-brand-copy p {
+  margin: 2px 0 0 !important;
+  font-size: 9px !important;
+  letter-spacing: .7px !important;
+}
+.print-cards-shell .print-cards-header .brand-logo,
+.print-cards-shell .print-cards-header .brand-logo-wrap {
+  transform: scale(.84);
+  transform-origin: center;
+}
+
+.print-cards-shell .studio-workspace-topline.studio-card-type-switch {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px !important;
+  align-items: stretch !important;
+  margin: 10px 0 12px !important;
+  padding: 8px !important;
+  border: 1px solid rgba(181,138,53,.32) !important;
+  border-radius: 17px !important;
+  background: rgba(255,255,255,.78) !important;
+  box-shadow: 0 8px 20px rgba(31,59,99,.07);
+}
+.print-cards-shell .studio-type-switch-label {
+  grid-column: 1 / -1;
+  color: #8b682b !important;
+  font-size: 11px !important;
+  font-weight: 900 !important;
+  text-align: right;
+  padding: 0 5px 2px;
+}
+.print-cards-shell .studio-card-type-switch > button {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px !important;
+  min-width: 0;
+  min-height: 62px !important;
+  padding: 8px 5px !important;
+  border: 1px solid rgba(117,145,181,.25) !important;
+  border-radius: 12px !important;
+  background: linear-gradient(145deg, #fff, #edf3fa) !important;
+  color: #24476d !important;
+  box-shadow: none !important;
+}
+.print-cards-shell .studio-card-type-switch > button > span {
+  font-size: 17px;
+  color: #a98236;
+}
+.print-cards-shell .studio-card-type-switch > button strong {
+  font-size: 13px !important;
+  font-weight: 950 !important;
+}
+.print-cards-shell .studio-card-type-switch > button small {
+  color: #7789a0 !important;
+  font-size: 10px !important;
+}
+.print-cards-shell .studio-card-type-switch > button.is-active {
+  border-color: rgba(181,138,53,.72) !important;
+  background: linear-gradient(135deg, #214f83, #153b68) !important;
+  color: #fff !important;
+  box-shadow: 0 7px 17px rgba(21,59,104,.19), inset 0 1px 0 rgba(255,255,255,.16) !important;
+}
+.print-cards-shell .studio-card-type-switch > button.is-active > span { color: #f0d58e; }
+.print-cards-shell .studio-card-type-switch > button.is-active small { color: #d2deed !important; }
+
+.print-cards-shell .studio-preview-dock {
+  position: sticky !important;
+  top: 5px !important;
+  z-index: 35 !important;
+  margin: 0 0 10px !important;
+  padding: 8px !important;
+  border-radius: 18px !important;
+}
+.print-cards-shell .studio-preview-toolbar { margin-bottom: 5px !important; }
+.print-cards-shell .studio-preview-toolbar button {
+  min-height: 34px !important;
+  padding: 6px 11px !important;
+  font-size: 11px !important;
+}
+.print-cards-shell .studio-preview-card {
+  max-width: min(100%, 440px) !important;
+  max-height: min(48vh, 340px) !important;
+}
+.print-cards-shell .studio-preview-caption {
+  margin-top: 5px !important;
+  font-size: 11px !important;
+}
+.print-cards-shell .studio-workspace-tabs {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+  margin: 9px 0 !important;
+  padding: 5px !important;
+}
+.print-cards-shell .studio-workspace-tabs > button {
+  flex: 1 0 145px;
+  min-width: 0;
+}
+.print-cards-shell .studio-stepper-wrap {
+  margin: 8px 0 14px !important;
+}
+.print-cards-shell .studio-section-nav {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  gap: 7px !important;
+  overflow-x: auto !important;
+  overscroll-behavior-inline: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scroll-snap-type: x proximity;
+  padding: 6px !important;
+}
+.print-cards-shell .studio-section-tab {
+  flex: 0 0 auto !important;
+  min-width: max-content;
+  scroll-snap-align: start;
+  white-space: nowrap !important;
+}
+.print-cards-shell .studio-step-controls {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center;
+  gap: 10px !important;
+  margin-top: 7px !important;
+  font-size: 11px !important;
+}
+
+.print-cards-shell .print-cards-settings {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 10px !important;
+}
+.print-cards-shell .print-cards-settings > h2 {
+  grid-column: 1 / -1;
+  margin: 0 0 3px !important;
+}
+.print-cards-shell .print-cards-settings > .print-cards-row {
+  min-width: 0;
+  min-height: 78px;
+  margin: 0 !important;
+  display: flex !important;
+  flex-direction: column;
+  align-items: stretch !important;
+  justify-content: center;
+  gap: 7px !important;
+  padding: 10px 11px !important;
+}
+.print-cards-shell .print-cards-settings > .print-cards-row > div:last-child {
+  width: 100%;
+  min-width: 0 !important;
+}
+.print-cards-shell .print-cards-settings > .print-cards-row input,
+.print-cards-shell .print-cards-settings > .print-cards-row select {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.print-cards-shell .print-cards-settings > .print-cards-row > div:last-child > div {
+  min-width: 0;
+}
+.print-cards-shell .print-cards-settings > :not(h2):not(.print-cards-row) {
+  min-width: 0;
+}
+html[data-auth-theme="dark"] .print-cards-shell .studio-card-type-switch {
+  border-color: rgba(214,173,85,.28) !important;
+  background: rgba(12,29,50,.86) !important;
+}
+html[data-auth-theme="dark"] .print-cards-shell .studio-card-type-switch > button {
+  border-color: rgba(148,174,211,.2) !important;
+  background: linear-gradient(145deg, #193a60, #102b4b) !important;
+  color: #e8f0fb !important;
+}
+html[data-auth-theme="dark"] .print-cards-shell .studio-card-type-switch > button small { color: #b7c7dc !important; }
+html[data-auth-theme="dark"] .print-cards-shell .studio-card-type-switch > button.is-active {
+  border-color: rgba(230,200,120,.66) !important;
+  background: linear-gradient(135deg, #28598d, #173b65) !important;
+}
+@media (max-width: 640px) {
+  .print-cards-shell { padding: 8px !important; }
+  .print-cards-shell .print-cards-header { min-height: 58px !important; padding: 8px 10px !important; }
+  .print-cards-shell .studio-card-type-switch { margin: 8px 0 !important; }
+  .print-cards-shell .studio-card-type-switch > button { min-height: 58px !important; }
+  .print-cards-shell .studio-preview-dock { top: 3px !important; padding: 6px !important; }
+  .print-cards-shell .studio-preview-card { max-height: 42vh !important; }
+  .print-cards-shell .studio-section-tab { min-height: 39px !important; padding: 7px 11px !important; }
+  .print-cards-shell .print-cards-settings { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; padding: 10px !important; }
+  .print-cards-shell .print-cards-settings > .print-cards-row { min-height: 74px; padding: 9px !important; }
+}
+@media (max-width: 350px) {
+  .print-cards-shell .print-cards-settings { grid-template-columns: 1fr !important; }
+}
