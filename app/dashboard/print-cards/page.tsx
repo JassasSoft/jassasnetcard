@@ -97,13 +97,18 @@ const DEFAULT_TEXT_STYLES = {
 };
 
 const CARD_DESIGN_TEMPLATES = [
-  { id: 'royal-blue', name: 'الأزرق الملكي', note: 'أزرق عميق ولمسات ذهبية', cardStyle: 'colored', colorScheme: 'blue-gold', cardEffect: 'gradient', cardShape: 'rectangle', borderWidth: 2, borderColor: '#f7d77a', accent: '#f7d77a', textColor: '#fffaf0', fontFamily: 'kufi' },
-  { id: 'emerald-gold', name: 'زمرد وذهب', note: 'أخضر راقٍ وهوية دافئة', cardStyle: 'colored', colorScheme: 'green-gold', cardEffect: '3d', cardShape: 'square', borderWidth: 2, borderColor: '#facc15', accent: '#facc15', textColor: '#ffffff', fontFamily: 'arabic' },
-  { id: 'purple-silver', name: 'بنفسجي فضي', note: 'طابع عصري هادئ', cardStyle: 'colored', colorScheme: 'purple-silver', cardEffect: 'gradient', cardShape: 'square', borderWidth: 2, borderColor: '#c0c0c0', accent: '#e5e7eb', textColor: '#ffffff', fontFamily: 'sans' },
-  { id: 'midnight-gold', name: 'أسود وذهبي', note: 'مظهر فاخر بتباين قوي', cardStyle: 'colored', colorScheme: 'black-gold', cardEffect: 'glow', cardShape: 'rectangle', borderWidth: 2, borderColor: '#facc15', accent: '#facc15', textColor: '#fff7d6', fontFamily: 'serif' },
-  { id: 'sky-minimal', name: 'سماء هادئة', note: 'مساحة بيضاء وأزرق واضح', cardStyle: 'three-color', colorScheme: 'white-blue', cardEffect: 'gradient', cardShape: 'square', borderWidth: 1, borderColor: '#60a5fa', accent: '#2563eb', textColor: '#172033', fontFamily: 'system' },
-  { id: 'classic-clean', name: 'كلاسيكي بسيط', note: 'اقتصادي وواضح للطباعة', cardStyle: 'plain', colorScheme: 'blue-gold', cardEffect: 'plain', cardShape: 'rectangle', borderWidth: 1, borderColor: '#9ca3af', accent: '#374151', textColor: '#111827', fontFamily: 'naskh' },
-  { id: 'royal-luxury', name: 'ملكي فاخر', note: 'إطار ملكي ولمسات ذهبية', cardStyle: 'luxury', colorScheme: 'blue-gold', cardEffect: '3d', cardShape: 'square', borderWidth: 3, borderColor: '#d6ad55', accent: '#f7d77a', textColor: '#fffaf0', fontFamily: 'kufi' },
+  { id: 'plain-paper', name: 'ورق نقي', note: 'عادي مبسط · أبيض ومساحات واضحة', category: 'plain-simple', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: 'plain', cardShape: 'rectangle', borderWidth: 1, borderColor: '#cbd5e1', accent: '#1e3a8a', textColor: '#172033', fontFamily: 'naskh' },
+  { id: 'plain-ink', name: 'حبر كلاسيكي', note: 'عادي مبسط · تباين أسود للطباعة', category: 'plain-simple', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: 'plain', cardShape: 'rectangle', borderWidth: 1, borderColor: '#64748b', accent: '#111827', textColor: '#111827', fontFamily: 'system' },
+  { id: 'plain-blueprint', name: 'مخطط أزرق', note: 'عادي مبسط · خطوط هندسية هادئة', category: 'plain-simple', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: 'plain', cardShape: 'square', borderWidth: 2, borderColor: '#2563eb', accent: '#1d4ed8', textColor: '#172554', fontFamily: 'sans' },
+  { id: 'plain-gold-frame', name: 'إطار ذهبي', note: 'عادي فاخر · إطار زخرفي ذهبي', category: 'plain-luxury', cardStyle: 'luxury', colorScheme: 'white-blue', cardEffect: '3d', cardShape: 'rectangle', borderWidth: 3, borderColor: '#c69c45', accent: '#b8892e', textColor: '#332817', fontFamily: 'kufi' },
+  { id: 'plain-noir', name: 'أسود ملكي', note: 'عادي فاخر · زخرفة أحادية راقية', category: 'plain-luxury', cardStyle: 'luxury', colorScheme: 'black-gold', cardEffect: 'shadow', cardShape: 'square', borderWidth: 2, borderColor: '#b9a16a', accent: '#b9a16a', textColor: '#fff8e7', fontFamily: 'serif' },
+  { id: 'plain-heritage', name: 'تراث أنيق', note: 'عادي فاخر · طابع عربي كلاسيكي', category: 'plain-luxury', cardStyle: 'luxury', colorScheme: 'white-blue', cardEffect: '3d', cardShape: 'rectangle', borderWidth: 3, borderColor: '#8b6b3e', accent: '#8b6b3e', textColor: '#382b1b', fontFamily: 'naskh' },
+  { id: 'color-ocean', name: 'محيط هادئ', note: 'ملون مبسط · أزرق وتركواز', category: 'color-simple', cardStyle: 'three-color', colorScheme: 'blue-green', cardEffect: 'gradient', cardShape: 'rectangle', borderWidth: 1, borderColor: '#67e8f9', accent: '#67e8f9', textColor: '#ffffff', fontFamily: 'sans' },
+  { id: 'color-sky', name: 'سماء صافية', note: 'ملون مبسط · أبيض وأزرق', category: 'color-simple', cardStyle: 'three-color', colorScheme: 'white-blue', cardEffect: 'gradient', cardShape: 'square', borderWidth: 1, borderColor: '#60a5fa', accent: '#2563eb', textColor: '#172033', fontFamily: 'system' },
+  { id: 'color-emerald', name: 'زمرد منعش', note: 'ملون مبسط · أخضر متوازن', category: 'color-simple', cardStyle: 'three-color', colorScheme: 'green-gold', cardEffect: 'gradient', cardShape: 'rectangle', borderWidth: 2, borderColor: '#a3e635', accent: '#d9f99d', textColor: '#ffffff', fontFamily: 'arabic' },
+  { id: 'color-royal', name: 'الأزرق الملكي', note: 'ملون فاخر · أزرق عميق وذهب', category: 'color-luxury', cardStyle: 'colored', colorScheme: 'blue-gold', cardEffect: '3d', cardShape: 'rectangle', borderWidth: 3, borderColor: '#f7d77a', accent: '#f7d77a', textColor: '#fffaf0', fontFamily: 'kufi' },
+  { id: 'color-midnight', name: 'ليل وذهب', note: 'ملون فاخر · أسود وذهبي متوهج', category: 'color-luxury', cardStyle: 'colored', colorScheme: 'black-gold', cardEffect: 'glow', cardShape: 'square', borderWidth: 3, borderColor: '#facc15', accent: '#facc15', textColor: '#fff7d6', fontFamily: 'serif' },
+  { id: 'color-amethyst', name: 'جمشت فضي', note: 'ملون فاخر · بنفسجي وفضي', category: 'color-luxury', cardStyle: 'colored', colorScheme: 'purple-silver', cardEffect: '3d', cardShape: 'rectangle', borderWidth: 2, borderColor: '#d8b4fe', accent: '#e9d5ff', textColor: '#ffffff', fontFamily: 'arabic' },
 ] as const
 
 const sanitizeTextStyles = (value: unknown) => {
@@ -199,7 +204,10 @@ export default function PrintCardsPage() {
   const [activeStudioSection, setActiveStudioSection] = useState('identity')
   const [studioEntry, setStudioEntry] = useState<'choose' | 'workspace'>('choose')
   const [studioTask, setStudioTask] = useState<'design' | 'print'>('design')
-  const [activeDesignTemplate, setActiveDesignTemplate] = useState('royal-blue')
+  const [activeDesignTemplate, setActiveDesignTemplate] = useState('color-royal')
+  const [templateCategory, setTemplateCategory] = useState('color-luxury')
+  const [customTemplates, setCustomTemplates] = useState<any[]>([])
+  const [customTemplateName, setCustomTemplateName] = useState('')
   const [cardsCountDraft, setCardsCountDraft] = useState('100')
   const [colsCountDraft, setColsCountDraft] = useState('3')
   const previewRef = useRef<HTMLDivElement>(null)
@@ -397,6 +405,130 @@ export default function PrintCardsPage() {
       mounted = false
     }
   }, [user])
+
+
+  const currentTemplateCategory =
+    formData.cardStyle === 'plain' ? 'plain-simple' :
+    formData.cardStyle === 'luxury' ? 'plain-luxury' :
+    formData.cardStyle === 'three-color' ? 'color-simple' : 'color-luxury'
+
+  const createDesignSnapshot = (source: typeof formData) => ({
+    cardStyle: source.cardStyle,
+    colorScheme: source.colorScheme,
+    cardEffect: source.cardEffect,
+    cardShape: source.cardShape,
+    borderWidth: source.borderWidth,
+    borderStyle: source.borderStyle,
+    borderColor: source.borderColor,
+    fontFamily: source.fontFamily,
+    usernameColor: source.usernameColor,
+    networkFontSize: source.networkFontSize,
+    cardNumberFontSize: source.cardNumberFontSize,
+    infoFontSize: source.infoFontSize,
+    labelFontSize: source.labelFontSize,
+    networkColor: source.networkColor,
+    cardNumberColor: source.cardNumberColor,
+    infoColor: source.infoColor,
+    labelColor: source.labelColor,
+    textStyles: source.textStyles,
+  })
+
+  const applyDesignSnapshot = (design: any, templateId: string) => {
+    if (!design || typeof design !== 'object' || Array.isArray(design)) return
+    const allowedStyles = ['plain', 'luxury', 'three-color', 'colored']
+    const allowedSchemes = Object.keys(colorSchemes)
+    const allowedEffects = ['plain', 'gradient', '3d', 'shadow', 'glow']
+    const allowedShapes = ['rectangle', 'square']
+    const allowedFonts = Object.keys(fontFamilies)
+    setFormData((current) => ({
+      ...current,
+      cardStyle: allowedStyles.includes(design.cardStyle) ? design.cardStyle : current.cardStyle,
+      colorScheme: allowedSchemes.includes(design.colorScheme) ? design.colorScheme : current.colorScheme,
+      cardEffect: allowedEffects.includes(design.cardEffect) ? design.cardEffect : current.cardEffect,
+      cardShape: allowedShapes.includes(design.cardShape) ? design.cardShape : current.cardShape,
+      borderWidth: Number.isFinite(Number(design.borderWidth)) ? Math.min(8, Math.max(1, Number(design.borderWidth))) : current.borderWidth,
+      borderStyle: ['solid', 'dashed', 'dotted'].includes(design.borderStyle) ? design.borderStyle : current.borderStyle,
+      borderColor: /^#[0-9a-f]{6}$/i.test(String(design.borderColor)) ? design.borderColor : current.borderColor,
+      fontFamily: allowedFonts.includes(design.fontFamily) ? design.fontFamily : current.fontFamily,
+      usernameColor: /^#[0-9a-f]{6}$/i.test(String(design.usernameColor)) ? design.usernameColor : current.usernameColor,
+      networkFontSize: Number.isFinite(Number(design.networkFontSize)) ? Math.min(40, Math.max(8, Number(design.networkFontSize))) : current.networkFontSize,
+      cardNumberFontSize: Number.isFinite(Number(design.cardNumberFontSize)) ? Math.min(40, Math.max(8, Number(design.cardNumberFontSize))) : current.cardNumberFontSize,
+      infoFontSize: Number.isFinite(Number(design.infoFontSize)) ? Math.min(30, Math.max(8, Number(design.infoFontSize))) : current.infoFontSize,
+      labelFontSize: Number.isFinite(Number(design.labelFontSize)) ? Math.min(24, Math.max(8, Number(design.labelFontSize))) : current.labelFontSize,
+      networkColor: /^#[0-9a-f]{6}$/i.test(String(design.networkColor)) ? design.networkColor : current.networkColor,
+      cardNumberColor: /^#[0-9a-f]{6}$/i.test(String(design.cardNumberColor)) ? design.cardNumberColor : current.cardNumberColor,
+      infoColor: /^#[0-9a-f]{6}$/i.test(String(design.infoColor)) ? design.infoColor : current.infoColor,
+      labelColor: /^#[0-9a-f]{6}$/i.test(String(design.labelColor)) ? design.labelColor : current.labelColor,
+      textStyles: sanitizeTextStyles(design.textStyles),
+      cardBackgroundImage: current.cardBackgroundImage,
+    }))
+    setActiveDesignTemplate(templateId)
+    setActiveField('cardStyle')
+  }
+
+  useEffect(() => {
+    if (!user?.id) return
+    let active = true
+    const loadCustomTemplates = async () => {
+      const supabase = createClient()
+      const { data, error } = await supabase
+        .from('card_design_templates')
+        .select('id,name,category,design,created_at,updated_at')
+        .eq('user_id', user.id)
+        .order('updated_at', { ascending: false })
+      if (!active) return
+      if (error) {
+        console.error('Card template library load failed:', error)
+        return
+      }
+      setCustomTemplates(Array.isArray(data) ? data : [])
+    }
+    void loadCustomTemplates()
+    return () => { active = false }
+  }, [user?.id])
+
+  const saveCustomTemplate = async () => {
+    const name = customTemplateName.trim()
+    if (!user?.id) { alert('انتهت جلسة الدخول. سجّل الدخول ثم حاول مجدداً.'); return }
+    if (name.length < 2 || name.length > 48) { alert('اكتب اسماً للقالب بين حرفين و48 حرفاً.'); return }
+    if (customTemplates.length >= 12) { alert('وصلت إلى الحد الأقصى: 12 قالباً مخصصاً. احذف قالباً قديماً أولاً.'); return }
+    const supabase = createClient()
+    const { data, error } = await supabase
+      .from('card_design_templates')
+      .insert({ user_id: user.id, name, category: currentTemplateCategory, design: createDesignSnapshot(formData) })
+      .select('id,name,category,design,created_at,updated_at')
+      .single()
+    if (error) {
+      alert(error.message.includes('CARD_TEMPLATE_LIMIT_REACHED')
+        ? 'وصلت إلى الحد الأقصى: 12 قالباً مخصصاً.'
+        : 'تعذر حفظ القالب. تحقق من الاتصال ثم حاول مرة أخرى.')
+      return
+    }
+    setCustomTemplates((items) => [data, ...items])
+    setCustomTemplateName('')
+    alert('تم حفظ القالب في مكتبتك الخاصة.')
+  }
+
+  const renameCustomTemplate = async (template: any) => {
+    const nextName = window.prompt('اسم القالب الجديد', template.name)?.trim()
+    if (!nextName || nextName === template.name) return
+    if (nextName.length < 2 || nextName.length > 48) { alert('الاسم يجب أن يكون بين حرفين و48 حرفاً.'); return }
+    const supabase = createClient()
+    const { data, error } = await supabase.from('card_design_templates')
+      .update({ name: nextName }).eq('id', template.id).eq('user_id', user.id)
+      .select('id,name,category,design,created_at,updated_at').single()
+    if (error) { alert('تعذر تعديل اسم القالب.'); return }
+    setCustomTemplates((items) => items.map((item) => item.id === template.id ? data : item))
+  }
+
+  const deleteCustomTemplate = async (template: any) => {
+    if (!window.confirm('حذف القالب «' + template.name + '» من مكتبتك؟')) return
+    const supabase = createClient()
+    const { error } = await supabase.from('card_design_templates')
+      .delete().eq('id', template.id).eq('user_id', user.id)
+    if (error) { alert('تعذر حذف القالب.'); return }
+    setCustomTemplates((items) => items.filter((item) => item.id !== template.id))
+  }
 
   const colorSchemes: any = {
     'blue-gold': { bg: 'linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #d4af37 100%)', accent: '#FFD700', text: '#ffffff', border: '#FFD700' },
@@ -1141,10 +1273,10 @@ const fontFamilies: any = {
           <>
             <div className="studio-workspace-topline studio-card-type-switch" role="group" aria-label="اختيار فئة الكروت">
               <span className="studio-type-switch-label">فئة الكروت</span>
-              <button type="button" className={formData.cardStyle === 'plain' ? 'is-active' : ''} aria-pressed={formData.cardStyle === 'plain'} onClick={() => setFormData(current => ({ ...current, cardStyle: 'plain' }))}>
+              <button type="button" className={['plain','luxury'].includes(formData.cardStyle) ? 'is-active' : ''} aria-pressed={['plain','luxury'].includes(formData.cardStyle)} onClick={() => { setFormData(current => ({ ...current, cardStyle: 'plain' })); setTemplateCategory('plain-simple') }}>
                 <span aria-hidden="true">▤</span><strong>الكروت العادية</strong><small>بسيطة وفاخرة</small>
               </button>
-              <button type="button" className={formData.cardStyle === 'colored' ? 'is-active' : ''} aria-pressed={formData.cardStyle === 'colored'} onClick={() => setFormData(current => ({ ...current, cardStyle: 'colored' }))}>
+              <button type="button" className={['three-color','colored'].includes(formData.cardStyle) ? 'is-active' : ''} aria-pressed={['three-color','colored'].includes(formData.cardStyle)} onClick={() => { setFormData(current => ({ ...current, cardStyle: 'three-color' })); setTemplateCategory('color-simple') }}>
                 <span aria-hidden="true">✦</span><strong>الكروت الملونة</strong><small>مبسطة وفاخرة</small>
               </button>
             </div>
@@ -1482,85 +1614,105 @@ const fontFamilies: any = {
             }} aria-label="عدد الأعمدة من 1 إلى 6" style={{ flex: 1, padding: '12px', background: 'rgba(0,0,0,0.5)', border: '2px solid rgba(124,58,237,0.45)', borderRadius: '10px', color: '#fff', fontSize: '16px', textAlign: 'center', minWidth: 0 }} />
           </InputRow>
 
-          <section id="studio-section-templates" aria-label="مكتبة قوالب التصميم" style={{ margin: '18px 0 22px', padding: '14px', borderRadius: '16px', background: 'rgba(15,23,42,.42)', border: '1px solid rgba(214,173,85,.35)' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', flexWrap: 'wrap', marginBottom: '5px' }}>
-              <h3 style={{ margin: 0, color: '#f3d58a', fontSize: '16px', fontWeight: 800 }}>✦ مكتبة قوالب جساس</h3>
-              <span style={{ color: '#94a3b8', fontSize: '11px' }}>قوالب جاهزة قابلة للتعديل</span>
+          <section id="studio-section-templates" className="jassas-template-engine" aria-label="محرك قوالب جساس">
+            <div className="jassas-template-heading">
+              <div>
+                <span className="jassas-template-kicker">JASSAS TEMPLATE ENGINE PRO</span>
+                <h3>مكتبة التصميم الاحترافية</h3>
+                <p>اختر نظام التصميم أولاً، ثم طبّق قالباً جاهزاً أو احفظ إعداداتك في مكتبتك الخاصة.</p>
+              </div>
+              <span className="jassas-template-count">{customTemplates.length}/12 قوالبك</span>
             </div>
-            <p style={{ margin: '0 0 12px', color: '#cbd5e1', fontSize: '12px', lineHeight: 1.7 }}>اختر نقطة بداية، ثم عدّل الألوان والخطوط والخانات بحرية. القالب يغيّر المظهر فقط ولا يغيّر بيانات الشبكة أو إعدادات إنشاء الكروت.</p>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2,minmax(0,1fr))', gap: '8px' }}>
-              {CARD_DESIGN_TEMPLATES.map((template) => {
+            <div className="jassas-template-categories" role="tablist" aria-label="تصنيف القوالب">
+              {([
+                { id: 'plain-simple', title: 'عادي مبسط', sub: 'نظيف واقتصادي', icon: '▤' },
+                { id: 'plain-luxury', title: 'عادي فاخر', sub: 'زخارف أحادية', icon: '♛' },
+                { id: 'color-simple', title: 'ملون مبسط', sub: 'ألوان متوازنة', icon: '◈' },
+                { id: 'color-luxury', title: 'ملون فاخر', sub: 'تأثيرات ملكية', icon: '✦' },
+              ]).map((category) => (
+                <button key={category.id} type="button" role="tab" aria-selected={templateCategory === category.id}
+                  className={templateCategory === category.id ? 'is-active' : ''}
+                  onClick={() => setTemplateCategory(category.id)}>
+                  <span>{category.icon}</span><strong>{category.title}</strong><small>{category.sub}</small>
+                </button>
+              ))}
+            </div>
+            <div className="jassas-template-grid">
+              {CARD_DESIGN_TEMPLATES.filter((template) => template.category === templateCategory).map((template) => {
                 const selected = activeDesignTemplate === template.id
-                const swatch = template.id === 'classic-clean'
-                  ? 'linear-gradient(135deg,#fff,#e5e7eb)'
-                  : template.id === 'sky-minimal'
-                    ? 'linear-gradient(135deg,#fff,#bfdbfe,#2563eb)'
-                    : template.id === 'emerald-gold'
-                      ? 'linear-gradient(135deg,#134e4a,#65a30d,#facc15)'
-                      : template.id === 'purple-silver'
-                        ? 'linear-gradient(135deg,#312e81,#8b5cf6,#cbd5e1)'
-                        : template.id === 'midnight-gold'
-                          ? 'linear-gradient(135deg,#020617,#1e293b,#facc15)'
-                          : template.id === 'royal-luxury'
-                            ? 'linear-gradient(135deg,#071b3a,#123f78,#d6ad55)'
-                            : 'linear-gradient(135deg,#1e3c72,#2a5298,#d4af37)'
+                const swatches: Record<string,string> = {
+                  'plain-paper': 'linear-gradient(145deg,#fff 0 68%,#dbeafe)',
+                  'plain-ink': 'linear-gradient(145deg,#f8fafc,#cbd5e1 55%,#111827)',
+                  'plain-blueprint': 'linear-gradient(145deg,#eff6ff,#93c5fd 60%,#1d4ed8)',
+                  'plain-gold-frame': 'linear-gradient(145deg,#f8f4e8,#dfc58d 55%,#8b6b3e)',
+                  'plain-noir': 'linear-gradient(145deg,#020617,#1e293b 60%,#c6a65b)',
+                  'plain-heritage': 'linear-gradient(145deg,#f7f0df,#d7c29a 60%,#785a36)',
+                  'color-ocean': 'linear-gradient(135deg,#075985,#0891b2,#67e8f9)',
+                  'color-sky': 'linear-gradient(135deg,#fff,#bfdbfe,#2563eb)',
+                  'color-emerald': 'linear-gradient(135deg,#064e3b,#65a30d,#d9f99d)',
+                  'color-royal': 'linear-gradient(135deg,#071b3a,#2457a6,#d6ad55)',
+                  'color-midnight': 'linear-gradient(135deg,#020617,#111827,#facc15)',
+                  'color-amethyst': 'linear-gradient(135deg,#312e81,#8b5cf6,#e9d5ff)',
+                }
                 return (
                   <button key={template.id} type="button" aria-pressed={selected}
-                    onClick={() => {
-                      setFormData((current) => ({
-                        ...current,
-                        cardStyle: template.cardStyle,
-                        colorScheme: template.colorScheme,
-                        cardEffect: template.cardEffect,
-                        cardShape: template.cardShape,
-                        borderWidth: template.borderWidth,
-                        borderColor: template.borderColor,
-                        usernameColor: template.accent,
-                        fontFamily: template.fontFamily,
-                        textStyles: {
-                          ...current.textStyles,
-                          network: { ...current.textStyles.network, color: template.textColor, fontFamily: template.fontFamily },
-                          username: { ...current.textStyles.username, color: template.accent, fontFamily: template.fontFamily },
-                        },
-                      }))
-                      setActiveDesignTemplate(template.id)
-                      setActiveField('cardStyle')
-                    }}
-                    style={{ display: 'flex', alignItems: 'center', gap: '9px', minWidth: 0, minHeight: '64px', padding: '9px', textAlign: 'right', borderRadius: '12px', border: selected ? '2px solid #f7d77a' : '1px solid rgba(148,163,184,.28)', background: selected ? 'rgba(37,99,235,.2)' : 'rgba(15,23,42,.58)', color: '#f8fafc', cursor: 'pointer' }}>
-                    <span aria-hidden="true" style={{ width: '32px', height: '32px', flex: '0 0 32px', borderRadius: '9px', background: swatch, border: '1px solid rgba(255,255,255,.35)' }} />
-                    <span style={{ display: 'flex', flexDirection: 'column', gap: '3px', minWidth: 0 }}>
-                      <strong style={{ fontSize: '12px', lineHeight: 1.4 }}>{template.name}</strong>
-                      <small style={{ color: '#cbd5e1', fontSize: '10px', lineHeight: 1.4 }}>{template.note}</small>
+                    className={'jassas-template-card' + (selected ? ' is-selected' : '')}
+                    onClick={() => applyDesignSnapshot(template, template.id)}>
+                    <span className="jassas-template-art" style={{ background: swatches[template.id] }}>
+                      <span className="jassas-template-art-inner"><b>JASSAS NET</b><strong>86 123456</strong><small>INTERNET CARD</small></span>
                     </span>
-                    <span aria-hidden="true" style={{ marginInlineStart: 'auto', color: selected ? '#6ee7b7' : '#64748b', fontWeight: 900 }}>{selected ? '✓' : ''}</span>
+                    <span className="jassas-template-meta"><strong>{template.name}</strong><small>{template.note}</small></span>
+                    <span className="jassas-template-check">{selected ? '✓ مطبق' : 'تطبيق القالب'}</span>
                   </button>
                 )
               })}
             </div>
+            <div className="jassas-custom-library">
+              <div className="jassas-custom-library-title">
+                <div><strong>قوالبي المحفوظة</strong><small>تُحفظ في حسابك وتظهر عند تسجيل الدخول من أي جهاز.</small></div>
+                <span>{customTemplates.length} من 12</span>
+              </div>
+              <div className="jassas-save-template-row">
+                <input value={customTemplateName} maxLength={48} onChange={(event) => setCustomTemplateName(event.target.value)}
+                  placeholder="اسم القالب الذي تريد حفظه" aria-label="اسم القالب المخصص" />
+                <button type="button" onClick={() => void saveCustomTemplate()} disabled={customTemplates.length >= 12}>＋ حفظ التصميم الحالي</button>
+              </div>
+              {customTemplates.length === 0 ? (
+                <p className="jassas-empty-templates">لم تحفظ قوالب بعد. اضبط التصميم ثم احفظه هنا لتستخدمه لاحقاً.</p>
+              ) : (
+                <div className="jassas-saved-template-list">
+                  {customTemplates.map((template) => (
+                    <div className="jassas-saved-template" key={template.id}>
+                      <button type="button" className="jassas-saved-template-apply"
+                        onClick={() => { applyDesignSnapshot(template.design, 'saved:' + template.id); setTemplateCategory(template.category) }}>
+                        <span className="jassas-saved-template-icon">✦</span>
+                        <span><strong>{template.name}</strong><small>{template.category === 'plain-simple' ? 'عادي مبسط' : template.category === 'plain-luxury' ? 'عادي فاخر' : template.category === 'color-simple' ? 'ملون مبسط' : 'ملون فاخر'}</small></span>
+                        <b>تطبيق</b>
+                      </button>
+                      <button type="button" aria-label={'تعديل اسم ' + template.name} title="تعديل الاسم" onClick={() => void renameCustomTemplate(template)}>✎</button>
+                      <button type="button" aria-label={'حذف ' + template.name} title="حذف القالب" onClick={() => void deleteCustomTemplate(template)}>×</button>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
           </section>
 
-          {/* أوضاع التصميم الأربعة المعتمدة */}
-          <h3 id="studio-section-design" style={{ color: '#FFD700', margin: '25px 0 15px 0', fontSize: '18px', fontWeight: 'bold', borderBottom: '2px solid rgba(124,58,237,0.45)', paddingBottom: '10px' }}>🎨 أوضاع تصميم الكرت</h3>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '10px', marginBottom: '14px' }}>
+          {/* نمط التصميم التفصيلي — مرتبط بتصنيفات مكتبة القوالب */}
+          <h3 id="studio-section-design" className="jassas-design-mode-heading">نمط التصميم</h3>
+          <div className="jassas-design-mode-grid">
             {([
-              { value: 'plain', title: 'كروت عادي', detail: 'نظيف وعملي بلا زخارف أو ألوان تصميم', active: 'linear-gradient(135deg,#e5e7eb,#9ca3af)', ink: '#111827' },
-              { value: 'luxury', title: 'كروت عادي فاخر', detail: 'إطارات وزخارف راقية بألوان هادئة', active: 'linear-gradient(135deg,#123f78,#d6ad55)', ink: '#fffaf0' },
-              { value: 'three-color', title: 'كروت ملونه', detail: 'تدرج متناسق من 3 إلى 4 ألوان', active: 'linear-gradient(135deg,#2563eb,#7c3aed)', ink: '#ffffff' },
-              { value: 'colored', title: 'كروت ملونه فخمه', detail: 'لوحات ألوان وصورة خلفية وتأثيرات كاملة', active: 'linear-gradient(135deg,#0f766e,#2563eb,#d4af37)', ink: '#ffffff' },
-            ] as const).map((mode) => {
-              const selected = formData.cardStyle === mode.value
-              return (
-                <button key={mode.value} type="button" aria-pressed={selected}
-                  onClick={() => { setFormData((current) => ({ ...current, cardStyle: mode.value })); setActiveField('cardStyle') }}
-                  style={{ minHeight: '88px', padding: '12px', textAlign: 'right', borderRadius: '12px',
-                    border: selected ? '2px solid #f7d77a' : '1px solid rgba(148,163,184,.35)',
-                    background: selected ? mode.active : 'rgba(15,23,42,.62)',
-                    color: selected ? mode.ink : '#f8fafc', boxShadow: selected ? '0 8px 22px rgba(0,0,0,.22)' : 'none', cursor: 'pointer' }}>
-                  <span style={{ display: 'block', fontWeight: 800, fontSize: '14px', marginBottom: '5px' }}>{mode.title}</span>
-                  <span style={{ display: 'block', fontSize: '11px', lineHeight: 1.5, opacity: .88 }}>{mode.detail}</span>
-                </button>
-              )
-            })}
+              { value: 'plain', title: 'عادي مبسط', category: 'plain-simple', description: 'واضح واقتصادي للطباعة' },
+              { value: 'luxury', title: 'عادي فاخر', category: 'plain-luxury', description: 'إطارات وزخارف أحادية' },
+              { value: 'three-color', title: 'ملون مبسط', category: 'color-simple', description: 'ألوان قليلة ومتناسقة' },
+              { value: 'colored', title: 'ملون فاخر', category: 'color-luxury', description: 'تدرجات وتأثيرات كاملة' },
+            ] as const).map((mode) => (
+              <button key={mode.value} type="button" aria-pressed={formData.cardStyle === mode.value}
+                className={formData.cardStyle === mode.value ? 'is-active' : ''}
+                onClick={() => { setFormData((current) => ({ ...current, cardStyle: mode.value })); setTemplateCategory(mode.category); setActiveField('cardStyle') }}>
+                <strong>{mode.title}</strong><small>{mode.description}</small>
+              </button>
+            ))}
           </div>
 
           {formData.cardStyle === 'colored' && (
