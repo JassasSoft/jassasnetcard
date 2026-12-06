@@ -1148,6 +1148,39 @@ const fontFamilies: any = {
                 <span aria-hidden="true">✦</span><strong>الكروت الملونة</strong><small>مبسطة وفاخرة</small>
               </button>
             </div>
+        <nav className="studio-workspace-tabs" aria-label="مساحة العمل">
+          <button type="button" className={studioTask === 'design' ? 'is-active' : ''} onClick={() => { setStudioTask('design'); goToStudioStep('identity') }}><span>🎨</span><strong>التصميم</strong><small>القوالب والألوان والخطوط</small></button>
+          <button type="button" className={studioTask === 'print' ? 'is-active' : ''} onClick={() => { setStudioTask('print'); goToStudioStep('print') }}><span>🖨️</span><strong>الطباعة</strong><small>المقاسات والتوزيع وملف PDF</small></button>
+        </nav>
+
+        <div className="studio-stepper-wrap" hidden={studioTask === 'print'}>
+          <nav className="studio-section-nav" aria-label="خطوات إعداد تصميم الكرت">
+          {studioSectionSteps.map((section) => (
+            <button
+              key={section.id}
+              type="button"
+              className={`studio-section-tab${activeStudioSection === section.id ? ' is-active' : ''}`}
+              aria-current={activeStudioSection === section.id ? 'location' : undefined}
+              onClick={() => goToStudioStep(section.id)}
+            >
+              <span aria-hidden="true">{section.icon}</span>
+              <span>{section.label}</span>
+            </button>
+          ))}
+          </nav>
+          <div className="studio-step-controls">
+            <button type="button" onClick={() => {
+              const index = studioSectionSteps.findIndex((item) => item.id === activeStudioSection)
+              goToStudioStep(studioSectionSteps[Math.max(0, index - 1)].id)
+            }} disabled={activeStudioSection === studioSectionSteps[0].id}>السابق</button>
+            <span>{Math.max(1, studioSectionSteps.findIndex((item) => item.id === activeStudioSection) + 1)} / {studioSectionSteps.length}</span>
+            <button type="button" onClick={() => {
+              const index = studioSectionSteps.findIndex((item) => item.id === activeStudioSection)
+              goToStudioStep(studioSectionSteps[Math.min(studioSectionSteps.length - 1, index + 1)].id)
+            }} disabled={activeStudioSection === studioSectionSteps[studioSectionSteps.length - 1].id}>التالي ←</button>
+          </div>
+        </div>
+
                     {studioTask === 'design' && <>
         {/* المعاينة الديناميكية - تظهر في وضع التصميم فقط */}
         <div ref={previewRef} className="print-cards-preview studio-preview-dock" style={{
@@ -1240,47 +1273,12 @@ const fontFamilies: any = {
                             {previewCard.textStyles?.warning?.show !== false && <div style={{ gridColumn: '1 / -1', marginTop: 0, position: 'relative', zIndex: 1, lineHeight: 1.6, fontWeight: 600, ...getCardTextStyle(previewCard, 'warning') }}>احتفظ بهذا الكرت بعد التسجيل لاستكمال المدة والاستفادة من الباقة كاملة</div>}
             </div>
           </div>
-          <div className="studio-preview-caption" dir="rtl">
-            <span>👁️ معاينة الكرت</span>
-            <small>تتحدث مباشرة مع كل تعديل</small>
-          </div>
         </div>
 
 
         </>}
 
-        <nav className="studio-workspace-tabs" aria-label="مساحة العمل">
-          <button type="button" className={studioTask === 'design' ? 'is-active' : ''} onClick={() => { setStudioTask('design'); goToStudioStep('identity') }}><span>🎨</span><strong>التصميم</strong><small>القوالب والألوان والخطوط</small></button>
-          <button type="button" className={studioTask === 'print' ? 'is-active' : ''} onClick={() => { setStudioTask('print'); goToStudioStep('print') }}><span>🖨️</span><strong>الطباعة</strong><small>المقاسات والتوزيع وملف PDF</small></button>
-        </nav>
 
-        <div className="studio-stepper-wrap" hidden={studioTask === 'print'}>
-          <nav className="studio-section-nav" aria-label="خطوات إعداد تصميم الكرت">
-          {studioSectionSteps.map((section) => (
-            <button
-              key={section.id}
-              type="button"
-              className={`studio-section-tab${activeStudioSection === section.id ? ' is-active' : ''}`}
-              aria-current={activeStudioSection === section.id ? 'location' : undefined}
-              onClick={() => goToStudioStep(section.id)}
-            >
-              <span aria-hidden="true">{section.icon}</span>
-              <span>{section.label}</span>
-            </button>
-          ))}
-          </nav>
-          <div className="studio-step-controls">
-            <button type="button" onClick={() => {
-              const index = studioSectionSteps.findIndex((item) => item.id === activeStudioSection)
-              goToStudioStep(studioSectionSteps[Math.max(0, index - 1)].id)
-            }} disabled={activeStudioSection === studioSectionSteps[0].id}>السابق</button>
-            <span>{Math.max(1, studioSectionSteps.findIndex((item) => item.id === activeStudioSection) + 1)} / {studioSectionSteps.length}</span>
-            <button type="button" onClick={() => {
-              const index = studioSectionSteps.findIndex((item) => item.id === activeStudioSection)
-              goToStudioStep(studioSectionSteps[Math.min(studioSectionSteps.length - 1, index + 1)].id)
-            }} disabled={activeStudioSection === studioSectionSteps[studioSectionSteps.length - 1].id}>التالي ←</button>
-          </div>
-        </div>
 
         <section aria-labelledby="batch-history-heading" data-active-step={activeStudioSection} style={{ marginBottom: '20px', padding: '20px', borderRadius: '18px', background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(214,173,85,0.45)', boxShadow: '0 8px 28px rgba(0,0,0,0.18)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', flexWrap: 'wrap', marginBottom: '14px' }}>
