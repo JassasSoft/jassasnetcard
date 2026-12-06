@@ -1139,9 +1139,14 @@ const fontFamilies: any = {
           </section>
         ) : (
           <>
-            <div className="studio-workspace-topline">
-              <button type="button" onClick={() => setStudioEntry('choose')}>← تغيير نوع الكرت</button>
-              <span>{formData.cardStyle === 'plain' ? 'الكروت العادية' : 'الكروت الملونة'}</span>
+            <div className="studio-workspace-topline studio-card-type-switch" role="group" aria-label="اختيار فئة الكروت">
+              <span className="studio-type-switch-label">فئة الكروت</span>
+              <button type="button" className={formData.cardStyle === 'plain' ? 'is-active' : ''} aria-pressed={formData.cardStyle === 'plain'} onClick={() => setFormData(current => ({ ...current, cardStyle: 'plain' }))}>
+                <span aria-hidden="true">▤</span><strong>الكروت العادية</strong><small>بسيطة وفاخرة</small>
+              </button>
+              <button type="button" className={formData.cardStyle === 'colored' ? 'is-active' : ''} aria-pressed={formData.cardStyle === 'colored'} onClick={() => setFormData(current => ({ ...current, cardStyle: 'colored' }))}>
+                <span aria-hidden="true">✦</span><strong>الكروت الملونة</strong><small>مبسطة وفاخرة</small>
+              </button>
             </div>
                     {studioTask === 'design' && <>
         {/* المعاينة الديناميكية - تظهر في وضع التصميم فقط */}
