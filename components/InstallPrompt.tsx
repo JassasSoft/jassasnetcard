@@ -1,77 +1,73 @@
 "use client"
-import { useState, useEffect } from "react"
+
+import { useEffect, useState } from "react"
+
+type BeforeInstallPromptEvent = Event & {
+  prompt: () => Promise<void>
+  userChoice: Promise<{ outcome: "accepted" | "dismissed"; platform: string }>
+}
 
 export default function InstallPrompt() {
-  const [showInstall, setShowInstall] = useState(false)
-  const [deferredPrompt, setDeferredPrompt] = useState<any>(null)
+  const [installEvent, setInstallEvent] = useState<BeforeInstallPromptEvent | null>(null)
+  const [isInstalling, setIsInstalling] = useState(false)
+  const [isVisible, setIsVisible] = useState(false)
 
   useEffect(() => {
-    const handler = (e: Event) => {
-      e.preventDefault()
-      setDeferredPrompt(e)
-      setShowInstall(true)
+    const handleBeforeInstall = (event: Event) => {
+      event.preventDefault()
+      setInstallEvent(event as BeforeInstallPromptEvent)
+      setIsVisible(true)
     }
-    window.addEventListener('beforeinstallprompt', handler)
-    return () => window.removeEventListener('beforeinstallprompt', handler)
+
+    const handleInstalled = () => {
+      setInstallEvent(null)
+      setIsVisible(false)
+    }
+
+    window.addEventListener("beforeinstallprompt", handleBeforeInstall)
+    window.addEventListener("appinstalled", handleInstalled)
+
+    return () => {
+      window.removeEventListener("beforeinstallprompt", handleBeforeInstall)
+      window.removeEventListener("appinstalled", handleInstalled)
+    }
   }, [])
 
   const handleInstall = async () => {
-    if (!deferredPrompt) return
-    deferredPrompt.prompt()
-    const { outcome } = await deferredPrompt.userChoice
-    if (outcome === 'accepted') {
-      setShowInstall(false)
+    if (!installEvent || isInstalling) return
+
+    setIsInstalling(true)
+    try {
+      await installEvent.prompt()
+      const choice = await installEvent.userChoice
+      if (choice.outcome === "accepted") setIsVisible(false)
+      setInstallEvent(null)
+    } catch (error) {
+      console.warn("PWA installation prompt could not be completed:", error)
+    } finally {
+      setIsInstalling(false)
     }
-    setDeferredPrompt(null)
   }
 
-  if (!showInstall) return null
+  if (!isVisible || !installEvent) return null
 
   return (
-    <div style={{
-      position: "fixed",
-      bottom: 20,
-      left: 20,
-      right: 20,
-      background: "linear-gradient(135deg, #00ffff, #a855f7)",
-      color: "#0a0e27",
-      padding: "15px 20px",
-      borderRadius: "15px",
-      boxShadow: "0 10px 30px rgba(0,255,255,0.5)",
-      display: "flex",
-      justifyContent: "space-between",
-      alignItems: "center",
-      zIndex: 9999,
-      fontFamily: "Arial"
-    }}>
-      <div>
-        <p style={{ margin: 0, fontWeight: "bold", fontSize: 14 }}>📱 ثبّت التطبيق على جهازك!</p>
-        <p style={{ margin: "5px 0 0", fontSize: 12 }}>وصول أسرع وأداء أفضل</p>
+    <aside className="jassas-install-prompt" dir="rtl" aria-label="تثبيت تطبيق جساس نت كرت">
+      <div className="jassas-install-copy">
+        <span className="jassas-install-icon" aria-hidden="true">▣</span>
+        <div>
+          <strong>ثبّت جساس نت كرت على جهازك</strong>
+          <span>افتح التطبيق بسرعة من الشاشة الرئيسية</span>
+        </div>
       </div>
-      <div style={{ display: "flex", gap: "10px" }}>
-        <button onClick={handleInstall} style={{
-          padding: "10px 20px",
-          background: "#0a0e27",
-          color: "#00ffff",
-          border: "none",
-          borderRadius: "8px",
-          cursor: "pointer",
-          fontWeight: "bold",
-          fontSize: 14
-        }}>
-          تثبيت
+      <div className="jassas-install-actions">
+        <button type="button" className="jassas-install-button" onClick={handleInstall} disabled={isInstalling}>
+          {isInstalling ? "جارٍ التثبيت…" : "تثبيت التطبيق"}
         </button>
-        <button onClick={() => setShowInstall(false)} style={{
-          padding: "10px",
-          background: "transparent",
-          color: "#0a0e27",
-          border: "none",
-          cursor: "pointer",
-          fontSize: 18
-        }}>
-          ✕
+        <button type="button" className="jassas-install-dismiss" onClick={() => setIsVisible(false)} aria-label="إغلاق تذكير التثبيت">
+          <span aria-hidden="true">×</span>
         </button>
       </div>
-    </div>
+    </aside>
   )
 }
