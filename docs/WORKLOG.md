@@ -144,3 +144,23 @@ Verification performed through GitHub read-back:
 - Vercel Preview build for that exact commit completed successfully: Next.js 16.4.6, optimized webpack compilation, TypeScript, static generation (20/20), and build traces. Preview deployment is READY.
 - Added the complete dashboard light-theme overrides; the dark theme remains the royal-blue variant.
 - Still pending: local Termux `git diff --check`/typecheck/build confirmation, Android visual and interaction testing, PDF/print verification, legal wording review, and remediation of the Supabase security findings. Production remains untouched.
+
+
+## 2026-12-06 — Consolidated brand, PWA and Card Studio performance pass
+Work was committed directly to the existing `app-signature-redesign` branch. No files were deleted and no production merge or deployment was triggered.
+
+Implemented:
+- Replaced the PWA install banner's inline cyan/purple styling with an accessible, branded install component. Added typed install-prompt handling, duplicate-install guard, install completion handling, and responsive actions.
+- Updated the root layout metadata, Arabic application naming, viewport theme color, body class and service-worker registration formatting. Preserved browser zoom and service-worker update behavior.
+- Added a shared JASSAS royal-blue/gold design token layer and aligned authentication, dashboard accents, informational pages, focus states, mobile interaction behavior and reduced-motion handling.
+- Added responsive styling for the PWA installation prompt and large-batch print progress.
+- Changed the card-count field to keep keystroke edits in a lightweight draft and commit the validated value on blur. This avoids rerendering the complete card preview/QR renderer for every digit typed.
+- Changed PDF card rendering to yield to the browser every 20 cards and show progress, reducing long uninterrupted main-thread work during large batches.
+- Preserved the existing batch snapshot, idempotency, save/charge and print retry pathways; no database/API or MikroTik behavior was changed in this pass.
+
+Verification and release state:
+- GitHub read-back confirms the updated files and commits are saved on `app-signature-redesign`.
+- Latest local Android TypeScript/build results supplied by the user were from before this pass; they do not validate these new commits.
+- Local `git diff --check`, `npx tsc --noEmit`, `npm run build`, Android keyboard/input tests, 1–10,000 card stress tests, PDF/print tests and visual review remain pending.
+- No production deployment, branch merge or Vercel release was performed. Existing Vercel Preview readiness for an older commit does not verify the current branch head.
+- MikroTik setup/reconfiguration remains a separate gated workstream. Do not enable destructive reconfiguration without explicit approval, verified backup, rollback path and a clear network-disruption warning.
