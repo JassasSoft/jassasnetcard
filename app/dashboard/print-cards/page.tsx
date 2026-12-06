@@ -190,6 +190,7 @@ export default function PrintCardsPage() {
   const [batchPreviewMarkup, setBatchPreviewMarkup] = useState<string[]>([])
   const [batchPreviewPage, setBatchPreviewPage] = useState(0)
   const [batchPreviewLoading, setBatchPreviewLoading] = useState(false)
+  const [printPreparationProgress, setPrintPreparationProgress] = useState<number | null>(null)
   const [isSaving, setIsSaving] = useState(false)
   const [printRetryAvailable, setPrintRetryAvailable] = useState(false)
   const [batchIdempotencyKey, setBatchIdempotencyKey] = useState<string | null>(null)
@@ -1047,14 +1048,23 @@ const fontFamilies: any = {
     }
 
     const cardsHTML: string[] = []
+    setPrintPreparationProgress(0)
     try {
-      for (const card of cardsToPrint) cardsHTML.push(await renderCardMarkup(card))
+      for (let index = 0; index < cardsToPrint.length; index += 1) {
+        cardsHTML.push(await renderCardMarkup(cardsToPrint[index]))
+        if ((index + 1) % 20 === 0 || index === cardsToPrint.length - 1) {
+          setPrintPreparationProgress(Math.round(((index + 1) / cardsToPrint.length) * 100))
+          await new Promise<void>((resolve) => window.setTimeout(resolve, 0))
+        }
+      }
     } catch (error) {
+      setPrintPreparationProgress(null)
       printWindow.close()
       console.error('Card render failed:', error)
       alert(error instanceof Error ? error.message : 'تعذر تجهيز البطاقة للطباعة.')
       return false
     }
+    setPrintPreparationProgress(null)
     printWindow.document.write(`<!DOCTYPE html><html dir="rtl"><head><meta charset="UTF-8"><title>عينة كرت - ${escapeHtml(printSettings.networkName)}</title><style>@page { size: A4; margin: 20mm; } body { font-family: Arial, Tahoma, sans-serif; background: #f5f5f5; padding: 20px; } .no-print { background: linear-gradient(135deg, #0f172a, #1e293b); color: #fff; padding: 20px; text-align: center; margin-bottom: 20px; border-radius: 12px; } .no-print button { padding: 12px 25px; margin: 5px; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; } @media print { body { padding: 0; background: #fff; } .no-print { display: none !important; } }</style></head><body><div class="no-print"><h2>🖨️ عينة الكرت - طباعة PDF</h2><p>اضغط Ctrl+P ثم اختر "حفظ كـ PDF"</p><button onclick="window.print()" style="background: linear-gradient(135deg, #2563eb, #7c3aed); color: #0f172a;">️ طباعة / حفظ PDF</button><button onclick="window.close()" style="background: #ef4444; color: #fff;">إغلاق</button></div><div class="cards-grid" style="display:grid;grid-template-columns:repeat(${batch ? Math.max(1, Math.min(6, Number(printSettings.colsCount) || 3)) : 1},minmax(0,1fr));gap:12px;align-items:start;">${cardsHTML.join('')}</div></body></html>`)
     printWindow.document.close()
     return true
@@ -1068,6 +1078,17 @@ const fontFamilies: any = {
 
   return (
     <div className="print-cards-shell" style={{ minHeight: '100vh', padding: '15px', fontFamily: 'Segoe UI, Tahoma' }}>
+      {printPreparationProgress !== null && (
+        <div className="studio-print-progress" role="status" aria-live="polite" aria-label="تجهيز ملف الطباعة">
+          <div className="studio-print-progress-card">
+            <strong>جارٍ تجهيز الكروت للطباعة</strong>
+            <span>تم تجهيز {printPreparationProgress}% — يمكنك ترك الصفحة تعمل حتى يكتمل الملف</span>
+            <div className="studio-print-progress-track" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={printPreparationProgress}>
+              <span style={{ width: `${printPreparationProgress}%` }} />
+            </div>
+          </div>
+        </div>
+      )}
       <div style={{ maxWidth: '1120px', width: '100%', margin: '0 auto' }}>
         
         <header className="print-cards-header">
