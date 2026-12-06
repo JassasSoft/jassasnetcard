@@ -6741,3 +6741,213 @@ html[data-auth-theme="dark"] .print-cards-shell .studio-card-type-switch > butto
 html[data-auth-theme="dark"] .print-cards-shell .print-cards-settings > .print-cards-row > div:last-child {
   color: #f0d58e !important;
 }
+
+
+/* JASSAS TEMPLATE ENGINE PRO — new categorized template library */
+.print-cards-shell .jassas-template-engine {
+  margin: 18px 0 22px;
+  padding: 16px;
+  border: 1px solid rgba(198, 156, 69, .34);
+  border-radius: 20px;
+  background: linear-gradient(155deg, rgba(12, 31, 56, .96), rgba(9, 22, 41, .94));
+  box-shadow: 0 18px 42px rgba(2, 8, 23, .22), inset 0 1px rgba(255,255,255,.05);
+  color: #f8fafc;
+}
+.jassas-template-heading, .jassas-custom-library-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+.jassas-template-kicker {
+  display: block;
+  color: #d9b96e;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .13em;
+  margin-bottom: 5px;
+}
+.jassas-template-heading h3 {
+  color: #f6e4b5;
+  font-size: 19px;
+  font-weight: 900;
+  margin: 0;
+}
+.jassas-template-heading p {
+  color: #b9c8dc;
+  font-size: 12px;
+  line-height: 1.8;
+  margin: 6px 0 0;
+}
+.jassas-template-count {
+  flex: 0 0 auto;
+  padding: 7px 10px;
+  border: 1px solid rgba(217,185,110,.35);
+  border-radius: 999px;
+  color: #f4d990;
+  background: rgba(217,185,110,.09);
+  font-size: 11px;
+  font-weight: 800;
+}
+.jassas-template-categories {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 8px;
+  margin: 16px 0 12px;
+}
+.jassas-template-categories button {
+  min-width: 0;
+  min-height: 76px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 3px;
+  padding: 9px;
+  border: 1px solid rgba(148,163,184,.2);
+  border-radius: 13px;
+  background: rgba(19,42,70,.76);
+  color: #dbe7f5;
+  text-align: right;
+  cursor: pointer;
+  transition: border-color .18s ease, transform .18s ease, background .18s ease;
+}
+.jassas-template-categories button > span { color: #e7c77e; font-size: 18px; line-height: 1; }
+.jassas-template-categories button strong { font-size: 11px; line-height: 1.4; }
+.jassas-template-categories button small { color: #9eb0c8; font-size: 9px; line-height: 1.4; }
+.jassas-template-categories button.is-active {
+  border-color: #d9b96e;
+  background: linear-gradient(145deg, rgba(43,83,128,.98), rgba(22,51,83,.98));
+  box-shadow: inset 0 0 0 1px rgba(217,185,110,.18), 0 8px 18px rgba(2,8,23,.2);
+  transform: translateY(-1px);
+}
+.jassas-template-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 10px;
+}
+.jassas-template-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid rgba(148,163,184,.2);
+  border-radius: 14px;
+  background: rgba(15,31,52,.88);
+  color: #f8fafc;
+  text-align: right;
+  cursor: pointer;
+  transition: border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+.jassas-template-card:hover { transform: translateY(-2px); border-color: rgba(217,185,110,.65); }
+.jassas-template-card.is-selected {
+  border-color: #e3c77f;
+  box-shadow: 0 0 0 1px rgba(227,199,127,.28), 0 10px 24px rgba(2,8,23,.28);
+}
+.jassas-template-art {
+  min-height: 88px;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.28);
+  border-radius: 9px;
+  box-shadow: inset 0 1px 12px rgba(0,0,0,.12);
+}
+.jassas-template-art-inner {
+  width: 76%;
+  min-height: 52px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 1px solid rgba(255,255,255,.62);
+  border-radius: 5px;
+  color: white;
+  text-shadow: 0 1px 4px rgba(0,0,0,.48);
+  box-shadow: 0 3px 10px rgba(0,0,0,.16);
+}
+.jassas-template-art-inner b { font-size: 8px; letter-spacing: .08em; }
+.jassas-template-art-inner strong { font-size: 13px; letter-spacing: .12em; }
+.jassas-template-art-inner small { font-size: 6px; letter-spacing: .1em; }
+.jassas-template-meta { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.jassas-template-meta strong { font-size: 12px; color: #f4e4bd; }
+.jassas-template-meta small { min-height: 28px; color: #aebed2; font-size: 9px; line-height: 1.55; }
+.jassas-template-check { color: #c6d7ea; font-size: 10px; font-weight: 800; }
+.jassas-template-card.is-selected .jassas-template-check { color: #9de6c0; }
+.jassas-custom-library {
+  margin-top: 16px;
+  padding: 13px;
+  border: 1px solid rgba(217,185,110,.23);
+  border-radius: 15px;
+  background: rgba(4,16,31,.55);
+}
+.jassas-custom-library-title { align-items: center; margin-bottom: 10px; }
+.jassas-custom-library-title > div { display: flex; flex-direction: column; gap: 4px; }
+.jassas-custom-library-title strong { color: #f3dca8; font-size: 14px; }
+.jassas-custom-library-title small { color: #9fb0c5; font-size: 10px; line-height: 1.5; }
+.jassas-custom-library-title > span { color: #d9b96e; font-size: 11px; font-weight: 900; }
+.jassas-save-template-row { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 8px; }
+.jassas-save-template-row input {
+  width: 100%; min-width: 0; box-sizing: border-box; min-height: 42px;
+  padding: 9px 11px; border: 1px solid rgba(148,163,184,.28); border-radius: 10px;
+  background: rgba(15,35,59,.9); color: #f8fafc; font: inherit; font-size: 12px;
+}
+.jassas-save-template-row button {
+  min-height: 42px; padding: 8px 12px; border: 1px solid rgba(217,185,110,.6);
+  border-radius: 10px; background: linear-gradient(135deg,#d9b96e,#a77b31);
+  color: #172033; font-size: 11px; font-weight: 900; cursor: pointer;
+}
+.jassas-save-template-row button:disabled { opacity: .45; cursor: not-allowed; }
+.jassas-empty-templates { margin: 12px 0 2px; color: #9fb0c5; font-size: 11px; line-height: 1.7; }
+.jassas-saved-template-list { display: grid; gap: 7px; margin-top: 10px; }
+.jassas-saved-template {
+  display: flex; align-items: center; gap: 6px; min-width: 0;
+  padding: 7px; border: 1px solid rgba(148,163,184,.16); border-radius: 10px;
+  background: rgba(19,42,70,.62);
+}
+.jassas-saved-template-apply {
+  display: flex; align-items: center; gap: 9px; flex: 1; min-width: 0;
+  border: 0; background: transparent; color: #f8fafc; text-align: right; cursor: pointer;
+}
+.jassas-saved-template-apply > span:nth-child(2) { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.jassas-saved-template-apply strong { font-size: 11px; overflow-wrap: anywhere; }
+.jassas-saved-template-apply small { color: #9fb0c5; font-size: 9px; }
+.jassas-saved-template-apply > b { margin-inline-start: auto; color: #e4c77d; font-size: 10px; white-space: nowrap; }
+.jassas-saved-template-icon {
+  display: grid; place-items: center; width: 31px; height: 31px; flex: 0 0 31px;
+  border-radius: 9px; background: linear-gradient(145deg,#244c78,#102b49); color: #e7c77e;
+}
+.jassas-saved-template > button:not(.jassas-saved-template-apply) {
+  width: 32px; height: 32px; flex: 0 0 32px; border: 1px solid rgba(148,163,184,.18);
+  border-radius: 8px; background: rgba(5,16,30,.72); color: #cbd5e1; font-size: 16px; cursor: pointer;
+}
+.jassas-design-mode-heading { margin: 22px 0 10px; color: #f3d58a; font-size: 15px; font-weight: 900; }
+.jassas-design-mode-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin-bottom: 14px; }
+.jassas-design-mode-grid button {
+  min-height: 68px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 5px;
+  padding: 10px; border: 1px solid rgba(148,163,184,.22); border-radius: 11px;
+  background: rgba(15,31,52,.75); color: #e5edf7; text-align: right; cursor: pointer;
+}
+.jassas-design-mode-grid button strong { font-size: 12px; }
+.jassas-design-mode-grid button small { color: #aebed2; font-size: 10px; }
+.jassas-design-mode-grid button.is-active {
+  border-color: #d9b96e; background: linear-gradient(145deg,rgba(37,78,122,.95),rgba(16,42,70,.98));
+  box-shadow: inset 0 0 0 1px rgba(217,185,110,.18);
+}
+@media (max-width: 640px) {
+  .print-cards-shell .jassas-template-engine { padding: 11px; border-radius: 16px; }
+  .jassas-template-heading h3 { font-size: 16px; }
+  .jassas-template-categories { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; }
+  .jassas-template-categories button { min-height: 65px; }
+  .jassas-template-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; }
+  .jassas-template-art { min-height: 76px; }
+  .jassas-save-template-row { grid-template-columns: 1fr; }
+  .jassas-save-template-row button { width: 100%; }
+}
+@media (max-width: 360px) {
+  .jassas-template-grid { grid-template-columns: 1fr 1fr; }
+  .jassas-template-art { min-height: 65px; }
+}
