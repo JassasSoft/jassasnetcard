@@ -6933,3 +6933,67 @@ html[data-auth-theme="dark"] .jassas-info-shell {
 @media (prefers-reduced-motion: reduce) {
   .jassas-install-prompt { animation: none; }
 }
+
+
+/* Card Studio input guidance and non-blocking large-batch preparation */
+.print-cards-shell .studio-field-help {
+  display: block;
+  flex: 1 0 100%;
+  margin-top: 5px;
+  color: #b9cce2;
+  font-size: 11px;
+  line-height: 1.7;
+  text-align: right;
+}
+
+.studio-print-progress {
+  position: fixed;
+  z-index: 10020;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(5, 17, 33, .58);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.studio-print-progress-card {
+  display: grid;
+  gap: 12px;
+  width: min(100%, 420px);
+  padding: 22px;
+  border: 1px solid rgba(243,213,138,.62);
+  border-radius: 20px;
+  color: #f5f8ff;
+  background: linear-gradient(145deg, #102a4c, #173b63);
+  box-shadow: 0 24px 70px rgba(0,0,0,.34), inset 0 1px rgba(255,255,255,.08);
+  text-align: center;
+}
+
+.studio-print-progress-card strong {
+  color: #ffe3a0;
+  font-size: 16px;
+}
+
+.studio-print-progress-card > span {
+  color: #d2e0ef;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.studio-print-progress-track {
+  height: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 999px;
+  background: rgba(3,14,28,.55);
+}
+
+.studio-print-progress-track > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #d6ad55, #f3d58a);
+  transition: width 160ms ease;
+}
