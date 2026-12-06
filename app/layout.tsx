@@ -2,70 +2,85 @@ import type { Metadata, Viewport } from "next"
 import "./globals.css"
 import InstallPrompt from "@/components/InstallPrompt"
 
+const brandColor = "#102a4c"
+
 export const metadata: Metadata = {
-  title: "Jassas Net Card | جساس نت كرت",
-  description: "منصة جساس نت كرت لتصميم وإدارة وطباعة كروت الإنترنت وربط شبكات MikroTik.",
+  title: {
+    default: "جساس نت كرت | JASSAS NET CARD",
+    template: "%s | JASSAS NET CARD",
+  },
+  applicationName: "Jassas Net Card",
+  description: "منصة جساس نت كرت لإدارة وتصميم وطباعة كروت الإنترنت وربط شبكات MikroTik باحتراف.",
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
-    title: "JassasNet"
+    title: "جساس نت كرت",
+  },
+  formatDetection: {
+    telephone: false,
+    email: false,
+    address: false,
+  },
+  icons: {
+    icon: "/icon-192.svg",
+    apple: "/icon-192.svg",
+  },
+  other: {
+    "mobile-web-app-capable": "yes",
   },
 }
-
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
   userScalable: true,
-  themeColor: "#eaf8ff",
+  themeColor: brandColor,
+  colorScheme: "light",
 }
 
 export default function RootLayout({
   children,
-}: {
+}: Readonly<{
   children: React.ReactNode
-}) {
+}>) {
   return (
     <html lang="ar" dir="rtl">
       <head>
         <link rel="manifest" href="/manifest.json" />
-        <link rel="apple-touch-icon" href="/icon-192.svg" />
-        <meta name="apple-mobile-web-app-capable" content="yes" />
-        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-        <meta name="theme-color" content="#eaf8ff" />
+        <meta name="theme-color" content={brandColor} />
       </head>
-      <body style={{ margin: 0, padding: 0, background: "#f5f7fc" }}>
+      <body className="jassas-app-body">
         {children}
         <InstallPrompt />
         <script
-        dangerouslySetInnerHTML={{
-          __html: `
-            if ('serviceWorker' in navigator) {
-              let refreshing = false;
+          dangerouslySetInnerHTML={{
+            __html: `
+              if ("serviceWorker" in navigator) {
+                let refreshing = false;
 
-              navigator.serviceWorker.addEventListener('controllerchange', () => {
-                if (!refreshing) {
-                  refreshing = true;
-                  window.location.reload();
-                }
-              });
+                navigator.serviceWorker.addEventListener("controllerchange", () => {
+                  if (!refreshing) {
+                    refreshing = true;
+                    window.location.reload();
+                  }
+                });
 
-              window.addEventListener('load', async () => {
-                try {
-                  const registration = await navigator.serviceWorker.register('/sw.js', {
-                    updateViaCache: 'none',
-                  });
-                  await registration.update();
-                } catch (error) {
-                  console.warn('Service worker update failed:', error);
-                }
-              }, { once: true });
-            }
-          `,
-        }}
-      />
+                window.addEventListener("load", async () => {
+                  try {
+                    const registration = await navigator.serviceWorker.register("/sw.js", {
+                      updateViaCache: "none",
+                    });
+                    await registration.update();
+                  } catch (error) {
+                    console.warn("Service worker update failed:", error);
+                  }
+                }, { once: true });
+              }
+            `,
+          }}
+        />
       </body>
     </html>
   )
