@@ -6726,3 +6726,18 @@ html[data-auth-theme="dark"] .print-cards-shell .studio-card-type-switch > butto
 @media (max-width: 350px) {
   .print-cards-shell .print-cards-settings { grid-template-columns: 1fr !important; }
 }
+
+
+/* Feature tile label hierarchy: title first, controls second. */
+.print-cards-shell .print-cards-settings > .print-cards-row > div:last-child {
+  order: -1;
+  justify-content: flex-start !important;
+  text-align: right;
+}
+.print-cards-shell .print-cards-settings > .print-cards-row > div:first-child {
+  order: 1;
+  width: 100%;
+}
+html[data-auth-theme="dark"] .print-cards-shell .print-cards-settings > .print-cards-row > div:last-child {
+  color: #f0d58e !important;
+}
