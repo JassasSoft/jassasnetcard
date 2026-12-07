@@ -101,8 +101,8 @@ Last updated: 2026-12-07
   8. Templates and design styles
   9. Card size, layout and printing
 - Card shapes: rectangle and square only. Do not reintroduce circle, rounded, or triangle shapes.
-- Four approved modes: كروت عادي، كروت عادي فاخر، كروت ملونه، كروت ملونه فخمه.
-- Plain mode stays neutral and undecorated; luxury mode uses restrained accents; color mode uses a coordinated 3–4 color gradient; full-color luxury mode supports optional compressed image backgrounds.
+- Four template categories: كروت عادي مبسط، كروت عادي فاخر، كروت ملونة مبسطة، كروت ملونة فاخرة. Both normal categories map to the monochrome `plain` rendering; legacy `luxury` remains accepted only for older snapshots.
+- Both normal-card categories (simple and luxury) are strictly white/black/greyscale. Luxury adds monochrome frames, ornaments and embossed/shadow effects only; no gold/blue or other colored accent. The separate colored categories use coordinated palettes, backgrounds, gradients and effects.
 - Keep persisted style IDs backward compatible: plain, luxury, three-color and colored.
 - Functional frames, borders, colors and typography.
 - Save designs, templates, reset section, undo and redo.
