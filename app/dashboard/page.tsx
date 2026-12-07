@@ -498,7 +498,7 @@ export default function DashboardPage() {
           onClick={() => router.push("/dashboard/print-cards")}
         >
           <DashboardIcon name="cards" size={21} />
-          <span>الكروت والطباعة</span>
+          <span>الطباعة</span>
         </button>
         <button
           type="button"
