@@ -8739,3 +8739,55 @@ html[data-auth-theme="dark"] .billing-transaction { border-top-color:#29415d; }
 html[data-auth-theme="dark"] .billing-transaction-icon,
 html[data-auth-theme="dark"] .billing-empty-icon { color:#e5c77f; background:rgba(199,160,82,.12); }
 html[data-auth-theme="dark"] .billing-updated { color:#8da2b9; }
+
+
+/* MikroTik — authenticated read-only device inventory until command authorization is ready */
+.mikrotik-shell { min-height:100svh; padding:max(12px,env(safe-area-inset-top)) 14px 34px; color:#17283e; background:var(--jassas-light-bg); font-family:var(--jassas-font); direction:rtl; }
+.mikrotik-topbar,.mikrotik-container { width:min(100%,1080px); margin-inline:auto; }
+.mikrotik-topbar { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 15px; border:1px solid #dce5ef; border-radius:17px; background:#fff; box-shadow:0 7px 22px rgba(21,53,88,.05); }
+.mikrotik-brand { display:flex; align-items:center; gap:10px; min-width:0; }
+.mikrotik-brand > div:last-child { display:grid; gap:2px; }
+.mikrotik-brand strong { color:#173653; font-size:13px; font-weight:900; }
+.mikrotik-brand small { color:#8292a5; font-size:8px; letter-spacing:1px; }
+.mikrotik-actions { display:flex; align-items:center; gap:8px; }
+.mikrotik-actions > button,.mikrotik-refresh { min-height:40px; padding:8px 12px; border:1px solid #dce5ef; border-radius:10px; color:#365572; background:#fff; font:inherit; font-size:11px; font-weight:850; cursor:pointer; }
+.mikrotik-heading { display:flex; align-items:flex-end; justify-content:space-between; gap:14px; margin:27px 0 17px; }
+.mikrotik-eyebrow { color:#92713a; font-size:9px; font-weight:900; letter-spacing:1px; }
+.mikrotik-heading h1 { margin:5px 0; color:#173653; font-size:clamp(23px,4vw,32px); font-weight:900; }
+.mikrotik-heading p { color:#64758b; font-size:12px; line-height:1.8; }
+.mikrotik-refresh { color:#fff; border-color:#174f86; background:#174f86; }
+.mikrotik-refresh:disabled { opacity:.6; cursor:wait; }
+.mikrotik-safety-note { display:flex; align-items:center; gap:12px; padding:15px; border:1px solid #eadfc8; border-radius:16px; background:#fbf7ed; }
+.mikrotik-safety-icon { display:grid; flex:0 0 42px; width:42px; height:42px; place-items:center; border-radius:12px; color:#174f86; background:#e7eef5; }
+.mikrotik-safety-note > div { flex:1; min-width:0; }
+.mikrotik-safety-note strong { color:#765b2b; font-size:12px; font-weight:900; }
+.mikrotik-safety-note p { margin-top:4px; color:#7b6d55; font-size:10px; line-height:1.8; }
+.mikrotik-paused { flex:0 0 auto; padding:6px 9px; border-radius:99px; color:#8a6421; background:#f4e8c9; font-size:9px; font-weight:900; }
+.mikrotik-device-list { display:grid; gap:9px; margin-top:15px; }
+.mikrotik-device-card { display:flex; align-items:center; gap:12px; min-width:0; padding:14px; border:1px solid #dce5ef; border-radius:15px; background:#fff; box-shadow:0 6px 18px rgba(21,53,88,.04); }
+.mikrotik-device-icon { display:grid; flex:0 0 42px; width:42px; height:42px; place-items:center; border-radius:12px; color:#174f86; background:#eaf1f8; }
+.mikrotik-device-main { display:grid; flex:1; min-width:0; gap:4px; }
+.mikrotik-device-main strong { color:#173653; font-size:13px; font-weight:900; }
+.mikrotik-device-main span,.mikrotik-device-main small { color:#71839a; font-size:10px; overflow-wrap:anywhere; }
+.mikrotik-device-status { flex:0 0 auto; padding:6px 9px; border-radius:99px; font-size:9px; font-weight:900; }
+.mikrotik-device-status.is-active { color:#176b4a; background:#e7f6ee; }
+.mikrotik-device-status.is-inactive { color:#8a6421; background:#f8f0dd; }
+.mikrotik-empty,.mikrotik-state,.mikrotik-error { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; margin-top:15px; padding:34px 18px; border:1px solid #dce5ef; border-radius:17px; background:#fff; text-align:center; }
+.mikrotik-empty-icon { display:grid; width:56px; height:56px; place-items:center; border-radius:16px; color:#174f86; background:#eaf1f8; }
+.mikrotik-empty h2 { color:#173653; font-size:16px; font-weight:900; }
+.mikrotik-empty p,.mikrotik-state p { max-width:460px; color:#71839a; font-size:11px; line-height:1.9; }
+.mikrotik-empty-foot { color:#92713a; font-size:10px; font-weight:850; }
+.mikrotik-spinner { width:25px; height:25px; border:3px solid #dce5ef; border-top-color:#174f86; border-radius:50%; animation:auth-spin .8s linear infinite; }
+.mikrotik-error { align-items:flex-start; border-color:#f0cccc; color:#8d3030; text-align:right; }
+.mikrotik-error p { font-size:11px; }
+.mikrotik-error button { min-height:38px; padding:7px 12px; border:0; border-radius:9px; color:#fff; background:#174f86; font:inherit; font-size:11px; font-weight:850; }
+@media(max-width:650px) { .mikrotik-shell { padding-inline:9px; } .mikrotik-heading { align-items:flex-start; flex-direction:column; } .mikrotik-safety-note { align-items:flex-start; flex-wrap:wrap; } .mikrotik-paused { margin-inline-start:54px; } }
+html[data-auth-theme="dark"] .mikrotik-shell { color:#edf3fa; background:#071629; }
+html[data-auth-theme="dark"] .mikrotik-topbar,html[data-auth-theme="dark"] .mikrotik-device-card,html[data-auth-theme="dark"] .mikrotik-empty,html[data-auth-theme="dark"] .mikrotik-state,html[data-auth-theme="dark"] .mikrotik-error { border-color:#29415d; background:#10243c; box-shadow:0 10px 25px rgba(0,0,0,.16); }
+html[data-auth-theme="dark"] .mikrotik-brand strong,html[data-auth-theme="dark"] .mikrotik-heading h1,html[data-auth-theme="dark"] .mikrotik-device-main strong,html[data-auth-theme="dark"] .mikrotik-empty h2 { color:#edf3fa; }
+html[data-auth-theme="dark"] .mikrotik-brand small,html[data-auth-theme="dark"] .mikrotik-heading p,html[data-auth-theme="dark"] .mikrotik-device-main span,html[data-auth-theme="dark"] .mikrotik-device-main small,html[data-auth-theme="dark"] .mikrotik-empty p,html[data-auth-theme="dark"] .mikrotik-state p { color:#a6b7ca; }
+html[data-auth-theme="dark"] .mikrotik-actions > button { color:#dce8f4; border-color:#304a65; background:#132b45; }
+html[data-auth-theme="dark"] .mikrotik-safety-note { border-color:rgba(199,160,82,.24); background:rgba(199,160,82,.08); }
+html[data-auth-theme="dark"] .mikrotik-safety-note strong,html[data-auth-theme="dark"] .mikrotik-empty-foot { color:#e2c27b; }
+html[data-auth-theme="dark"] .mikrotik-safety-note p { color:#c2b38f; }
+html[data-auth-theme="dark"] .mikrotik-safety-icon,html[data-auth-theme="dark"] .mikrotik-device-icon,html[data-auth-theme="dark"] .mikrotik-empty-icon { color:#e5c77f; background:rgba(199,160,82,.12); }
