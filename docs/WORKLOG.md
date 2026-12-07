@@ -81,22 +81,18 @@ GitHub is the source of truth for code. ChatGPT Project instructions and sources
 - Do not merge or deploy without explicit approval.
 - Report exactly what changed and what has or has not been tested.
 
-## Confirmed Card Studio design direction
-Mobile-first Arabic RTL Studio: compact back header, live card preview docked near the top, settings below, and section navigation that scrolls to the selected setting.
+## Current Card Studio design contract (supersedes earlier wording)
+Mobile-first Arabic RTL Studio: compact back header, live card preview at the top, horizontal workspace/section navigation, then the Jassas template library and grouped controls. The template library is placed directly beneath the preview/navigation, not buried at the bottom of the settings list.
 
-The four approved design modes, in this exact order and wording:
-1. **كروت عادي** — clean and practical; no ornamental decoration or design colors. Simple separators and neutral text containers are allowed.
-2. **كروت عادي فاخر** — premium frames, borders, shapes, separators and icons using restrained luxury colors, not a multicolor palette.
-3. **كروت ملونه** — coordinated 3–4 color gradient with the decorative capabilities of the luxury mode.
-4. **كروت ملونه فخمه** — full creative mode with selectable palettes, optional image background, frames, icons, shapes and effects.
+The four template categories:
+1. **كروت عادي — مبسط**: pure white/black/greyscale only, economical and readable.
+2. **كروت عادي — فاخر**: still strictly white/black/greyscale; premium frames, borders, Arabic ornaments and monochrome embossed/shadow effects. Gold, blue or any colored accent is not allowed in either normal-card category.
+3. **كروت ملونة — مبسط**: independent coordinated color palettes and practical layouts.
+4. **كروت ملونة — فاخر**: full color creative mode with selectable palettes, optional image background, frames and effects.
 
-Existing persisted style IDs remain backward compatible:
-- `plain` → كروت عادي
-- `luxury` → كروت عادي فاخر
-- `three-color` → كروت ملونه
-- `colored` → كروت ملونه فخمه
+New template categories are persisted as `plain-simple`, `plain-luxury`, `color-simple`, and `color-luxury`. Both normal categories map to `cardStyle: plain`; color-simple maps to `three-color`; color-luxury maps to `colored`. The legacy `luxury` style remains accepted for older version-1 snapshots and must not be removed without a migration.
 
-Do not rename persisted IDs without a migration. Existing print snapshots use version 1 and must continue to restore.
+Do not break saved template records, the 12-template limit, version-1 print snapshots, idempotency, batch restore or no-second-charge reprint behavior.
 
 ## Verified GitHub workflow
 - ChatGPT GitHub connection is installed for `JassasSoft/jassasnetcard`.
@@ -104,15 +100,15 @@ Do not rename persisted IDs without a migration. Existing print snapshots use ve
 - Repository default branch may still be `main`; do not switch the GitHub default branch or alter Vercel branch settings without explicit approval.
 - Routine page updates are committed directly to `production` after complete-file inspection.
 
-## Latest implementation on production
+## Previous Studio implementation baseline (superseded by 2026-12-07 redesign wave)
 Updated `app/dashboard/print-cards/page.tsx`:
 - Replaced the old ambiguous style buttons with four clearly named mode cards and descriptions.
-- Plain mode now uses neutral colors and readable dark text, a flat frame, no watermark, and no decorative effects or focus glow.
-- The full-color luxury mode now offers a local image background upload, with the same background helper used by live preview and PDF.
-- Uploaded images are validated, resized/compressed to JPEG, and capped at 135 KB before being included in a saved batch template.
-- Image data is stored once in the version-1 snapshot template (not duplicated in settings), restored with strict data-URL validation and a 200,000-character ceiling, and used by both live preview and PDF.
+- Historical note: the earlier plain mode was neutral/flat. The 2026-12-07 redesign now enforces pure monochrome across both simple and luxury normal-card categories.
+- Full-color mode retains optional local image-background support through the existing shared background helper; the new category selection does not add image backgrounds to normal cards.
+- Uploaded images are validated and compressed for card rendering. The custom template JSON snapshot does not currently persist the uploaded image field; do not claim image assets are included in saved personal templates.
+- Print batch snapshots and custom saved-template JSON have different size/shape constraints; confirm the exact image field on restore/reprint before modifying the snapshot contract.
 - Existing persisted style identifiers, QR generation, server card creation, idempotency, batch restore and reprint flows remain in place.
-- No database schema or API route was changed.
+- This historical baseline did not change schema/API. The 2026-12-07 wave later added account/admin APIs while preserving the print-card RPC contract.
 
 Current source blob SHA:
 - `app/dashboard/print-cards/page.tsx`: `143503e3341492a3fb3d1df8ce922487e7e90eab`
@@ -138,7 +134,7 @@ Verification performed through GitHub read-back:
 - Live preview and PDF still have separate markup trees. Palette, text styling and background-image logic are shared, but full single-source rendering is not yet complete.
 - Only rectangle and square card shapes are supported; circle, rounded and triangle are retired.
 - The new image background path has not yet been exercised in a real mobile browser or print dialog.
-- The complete Card Studio page and its supporting typography/layout styles are now being consolidated on `production`.
+- The Card Studio remains a large monolithic client page with inline styles; modular component extraction and a single normalized preview/PDF renderer are still pending.
 - The server API route remains unchanged.
 - Old version-1 snapshots without a background image remain valid; image is optional.
 - Do not claim TypeScript, build, visual, or print tests have passed until run locally.
@@ -146,9 +142,9 @@ Verification performed through GitHub read-back:
 ## Current status
 - GitHub connector: **DONE — repository access verified**.
 - Canonical production workflow: **APPROVED — direct page replacements, no side branch**.
-- Four-mode selector: **IMPLEMENTED — pending local verification**.
-- Plain-mode neutral rendering and contrast fixes for both light modes: **IMPLEMENTED — pending visual verification**.
-- Full-color image background upload and snapshot restore: **IMPLEMENTED — pending mobile/PDF verification**.
+- Four-category template selector and top-positioned library: **IMPLEMENTED — pending Android verification**.
+- Strict black-and-white rendering for both normal-card categories: **IMPLEMENTED — pending Android/PDF verification**.
+- Full-color image background in live preview/PDF: **existing behavior retained — custom-template image persistence remains pending**.
 - Preview/PDF single-source rendering: **PENDING**.
 - Rectangle and square shape support: **IMPLEMENTED — pending visual verification**.
 - TypeScript/build/mobile/print verification: **PENDING**.
