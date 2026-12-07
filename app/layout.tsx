@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next"
 import "./globals.css"
+import "./styles/design-system.css"
 import InstallPrompt from "@/components/InstallPrompt"
 
 export const metadata: Metadata = {
