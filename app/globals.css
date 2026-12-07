@@ -8791,3 +8791,17 @@ html[data-auth-theme="dark"] .mikrotik-safety-note { border-color:rgba(199,160,8
 html[data-auth-theme="dark"] .mikrotik-safety-note strong,html[data-auth-theme="dark"] .mikrotik-empty-foot { color:#e2c27b; }
 html[data-auth-theme="dark"] .mikrotik-safety-note p { color:#c2b38f; }
 html[data-auth-theme="dark"] .mikrotik-safety-icon,html[data-auth-theme="dark"] .mikrotik-device-icon,html[data-auth-theme="dark"] .mikrotik-empty-icon { color:#e5c77f; background:rgba(199,160,82,.12); }
+
+
+/* Dashboard navigation — five thumb-friendly destinations on mobile */
+.dashboard-bottom-nav { gap:5px !important; padding-inline:max(8px,env(safe-area-inset-left)) !important; }
+.dashboard-nav-item { flex:1 1 0 !important; min-width:0 !important; padding-inline:4px !important; }
+.dashboard-nav-item span { white-space:nowrap; font-size:9px !important; }
+.dashboard-router-card { cursor:pointer; }
+button.dashboard-router-card:hover { border-color:rgba(199,160,82,.45) !important; }
+html[data-auth-theme="dark"] .dashboard-nav-item.is-active { color:#f0d99e !important; border-color:rgba(199,160,82,.2) !important; background:rgba(199,160,82,.09) !important; }
+@media(max-width:370px) {
+  .dashboard-bottom-nav { gap:2px !important; padding-inline:4px !important; }
+  .dashboard-nav-item span { font-size:8px !important; }
+  .dashboard-nav-item { padding-inline:2px !important; }
+}
