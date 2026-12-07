@@ -1,15 +1,15 @@
 # Jassas Net Card — Engineering Work Log
 
-Last updated: 2026-12-07 (initial full-product UX and architecture audit)
+Last updated: 2026-12-07 (first substantial redesign wave)
 
 ## 2026-12-07 — Initial full-product audit
-- Audited the GitHub repository tree on the canonical `production` branch at commit `e70fc64f734288fd775cbad35940c7fdce135cc8`.
-- Verified the current route inventory: authentication/recovery, Dashboard, Card Studio, Card Vault, Admin, account summary, card-vault API, print-cards API, MikroTik API and auth callback.
+- Audited the GitHub repository tree on the canonical `production` branch; latest implementation commit at this update: `05d960208ad1812313c5950a729a3dac29272c8b`.
+- Expanded the route inventory from the original 9 user-facing pages to 15: added customer billing, MikroTik inventory, account settings, Help Center, Admin customer/agent directory and Admin finance ledger, with matching authenticated APIs.
 - Inspected Supabase authentication flows and request proxy. The proxy has a server-side admin UUID allowlist; the Admin page's localStorage check is redundant, not the authoritative security boundary.
 - Inspected Card Vault ownership scoping and the print batch API's RPC response checks, including replay/no-second-charge semantics.
 - Confirmed MikroTik API is intentionally fail-closed with HTTP 503. Do not re-enable commands until secure server-side credentials, authorization, validation and audit logging are implemented.
 - Found misleading hard-coded Admin metrics, placeholder subscriptions/devices/support tabs and unverified support contact details.
-- Confirmed Dashboard navigation currently exposes only Home, Card Studio, Card Vault and Logout. Customer, agent, subscription, activity, help, academy, settings and router-management screens are not present in the current route tree.
+- Dashboard now links to Card Studio, Card Vault, billing, MikroTik inventory, settings and Help Center. Admin now links to customer/agent directory and finance ledger. Rewards, Academy and activity/audit logs remain unimplemented.
 - Recorded the complete findings, target information architecture, design-system specification, implementation phases and release gates in `docs/PRODUCT_UX_AUDIT_2026-12-07.md`.
 - Reviewed Vercel deployment records: recent Git deployments from `production` used `target: null` and the `git-production` preview alias. No manual production deployment or promotion was initiated.
 
@@ -25,16 +25,21 @@ Last updated: 2026-12-07 (initial full-product UX and architecture audit)
 
 ### Current execution status
 - [x] Repository and route inventory.
-- [x] Initial product UX/architecture audit.
-- [x] Authentication, admin authorization, Card Vault and card-batch API source review.
-- [x] MikroTik fail-closed behavior confirmed.
-- [x] Audit and phased redesign plan committed to GitHub.
-- [x] Shared design tokens, global Cairo typography, focus-visible baseline and mobile zoom support.
-- [x] First visual rollout to authentication, Dashboard, Card Vault and Admin (pending Android visual approval).
-- [x] Replace Admin demo metrics/placeholders with a server-authorized aggregate API (pending authenticated runtime verification).
-- [ ] Missing business modules and their schema/RLS contracts.
-- [ ] Card Studio componentization and preview/PDF parity.
-- [ ] TypeScript, lint, production build and Android visual verification.
+- [x] Initial product UX/architecture audit and Supabase schema/RLS review.
+- [x] Shared design tokens, Cairo typography, auth visual refresh, focus-visible baseline and mobile zoom support.
+- [x] Dashboard, Card Vault and Admin visual system rollout.
+- [x] Card Studio category correction: normal cards strictly black-and-white; color cards have an independent system; template library moved directly below preview; duplicate mode controls removed.
+- [x] New real customer pages: billing/transactions, read-only MikroTik inventory, profile settings and Help Center.
+- [x] New real Admin pages: customer/agent directory and read-only finance ledger.
+- [x] Server APIs use authenticated ownership scoping or admin allowlist; password hashes are not returned.
+- [x] Currency labels in the translation dictionary corrected from EGP to SDG.
+- [ ] Complete English translations and actual LTR runtime switching.
+- [ ] Agent create/edit and role mutation (no separate agent table exists).
+- [ ] Admin payment approval/subscription mutation workflows.
+- [ ] Secure MikroTik device onboarding and RouterOS operations; POST intentionally remains 503.
+- [ ] Rewards, Academy/onboarding and audit/activity logs.
+- [ ] Card Studio componentization and single-source preview/PDF renderer.
+- [ ] Authenticated runtime, Android visual, print/PDF, accessibility and security regression checks.
 
 ### Verification limitations
 - GitHub source inspection is not a substitute for running the app.
@@ -156,3 +161,17 @@ Verification performed through GitHub read-back:
 4. Test the two category entry screen, four design modes, rectangle and square, preview, image background and PDF on Android.
 5. Verify batch save, balance charging, idempotent retry, history, restore and reprint using safe test conditions; never use real customer balance without approval.
 6. Keep all future page work on `production`; no side branch, merge or manual deployment.
+
+
+## 2026-12-07 — Full-product redesign wave 1
+- Directly updated the real application on `production`; no side branch and no demo/test route was created.
+- Corrected Card Studio's normal-card contract: both simple and luxury normal templates now render strictly white/black/greyscale; color templates remain separate. Luxury monochrome effects use black/grey 3D and shadow treatments.
+- Moved the existing database-backed template library directly below the preview/workspace navigation and removed the duplicate design-mode selector. Saved templates still use the existing `card_design_templates` table and 12-template cap.
+- Refreshed authentication pages and the shared app shell with royal blue/gold styling, Cairo and matching light/dark surfaces.
+- Added authenticated owner-scoped APIs and pages for billing, profile settings and MikroTik device inventory. MikroTik read-only GET is available; POST still fails closed with 503.
+- Added Admin allowlisted APIs/pages for customer/agent directory and subscription/payment ledger. Both are read-only. `users.role` is the only current role source; there is no dedicated agents table.
+- Added Help Center and Dashboard navigation links to all new real pages.
+- Corrected English/Arabic translation dictionary currency labels to SDG.
+- Vercel preview build for commit `fc81103f1af5accd857355582749e2f69242e307` compiled and passed TypeScript, page data collection and static generation. A later translation-only commit `05d960208ad1812313c5950a729a3dac29272c8b` still needs its own final build result.
+- No manual production promotion, customer data mutation, card charge, device command or database schema migration was performed.
+- Android visual review and authenticated runtime/print tests remain pending.
