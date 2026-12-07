@@ -119,6 +119,10 @@ export default function AdminPage() {
         <div className="admin-brand"><BrandLogo compact /></div>
         <div className="admin-top-actions">
           <AuthThemeToggle />
+          <button type="button" className="admin-quiet-button" onClick={() => router.push("/admin/customers")}>
+            <AdminIcon name="users" size={17} />
+            <span>العملاء والوكلاء</span>
+          </button>
           <button type="button" className="admin-quiet-button" onClick={() => router.push("/dashboard")}>
             <AdminIcon name="arrow" size={17} />
             <span>لوحة العميل</span>
