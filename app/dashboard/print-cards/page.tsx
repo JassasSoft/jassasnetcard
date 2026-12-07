@@ -1482,8 +1482,93 @@ const fontFamilies: any = {
           </div>
         </div>
 
-
-
+        {studioTask === 'design' && (
+          <div className="studio-template-area">
+          <section id="studio-section-templates" className="jassas-template-engine" aria-label="محرك قوالب جساس">
+            <div className="jassas-template-heading">
+              <div>
+                <span className="jassas-template-kicker">JASSAS TEMPLATE ENGINE PRO</span>
+                <h3>مكتبة التصميم الاحترافية</h3>
+                <p>اختر نظام التصميم أولاً، ثم طبّق قالباً جاهزاً أو احفظ إعداداتك في مكتبتك الخاصة.</p>
+              </div>
+              <span className="jassas-template-count">{customTemplates.length}/12 قوالبك</span>
+            </div>
+            <div className="jassas-template-categories" role="tablist" aria-label="تصنيف القوالب">
+              {([
+                { id: 'plain-simple', title: 'عادي مبسط', sub: 'نظيف واقتصادي', icon: '▤' },
+                { id: 'plain-luxury', title: 'عادي فاخر', sub: 'زخارف أحادية', icon: '♛' },
+                { id: 'color-simple', title: 'ملون مبسط', sub: 'ألوان متوازنة', icon: '◈' },
+                { id: 'color-luxury', title: 'ملون فاخر', sub: 'تأثيرات ملكية', icon: '✦' },
+              ]).map((category) => (
+                <button key={category.id} type="button" role="tab" aria-selected={templateCategory === category.id}
+                  className={templateCategory === category.id ? 'is-active' : ''}
+                  onClick={() => { setTemplateCategory(category.id); setFormData((current) => ({ ...current, cardStyle: category.id.startsWith('plain-') ? 'plain' : category.id === 'color-simple' ? 'three-color' : 'colored', cardEffect: category.id === 'plain-simple' ? 'plain' : category.id === 'plain-luxury' ? (current.cardEffect === 'plain' ? '3d' : current.cardEffect) : category.id === 'color-simple' ? 'gradient' : (current.cardEffect === 'plain' ? '3d' : current.cardEffect) })) }}>
+                  <span><StudioIcon name={STUDIO_ICON_BY_GLYPH[category.icon] || 'sparkles'} size={18} /></span><strong>{category.title}</strong><small>{category.sub}</small>
+                </button>
+              ))}
+            </div>
+            <div className="jassas-template-grid">
+              {CARD_DESIGN_TEMPLATES.filter((template) => template.category === templateCategory).map((template) => {
+                const selected = activeDesignTemplate === template.id
+                const swatches: Record<string,string> = {
+                  'plain-paper': 'linear-gradient(145deg,#ffffff 0%,#f8fafc 72%,#e5e7eb 100%)',
+                  'plain-ink': 'linear-gradient(145deg,#ffffff 0%,#e5e7eb 52%,#111827 53%,#111827 56%,#ffffff 57%)',
+                  'plain-blueprint': 'linear-gradient(90deg,transparent 48%,#9ca3af 49%,#9ca3af 51%,transparent 52%),linear-gradient(0deg,#fff,#f3f4f6)',
+                  'plain-gold-frame': 'linear-gradient(145deg,#ffffff 0%,#f9fafb 100%)',
+                  'plain-noir': 'linear-gradient(145deg,#ffffff 0%,#d1d5db 100%)',
+                  'plain-heritage': 'linear-gradient(145deg,#ffffff 0%,#f3f4f6 100%)',
+                  'color-ocean': 'linear-gradient(135deg,#075985,#0891b2,#67e8f9)',
+                  'color-sky': 'linear-gradient(135deg,#fff,#bfdbfe,#2563eb)',
+                  'color-emerald': 'linear-gradient(135deg,#064e3b,#65a30d,#d9f99d)',
+                  'color-royal': 'linear-gradient(135deg,#071b3a,#2457a6,#d6ad55)',
+                  'color-midnight': 'linear-gradient(135deg,#020617,#111827,#facc15)',
+                  'color-amethyst': 'linear-gradient(135deg,#312e81,#8b5cf6,#e9d5ff)',
+                }
+                return (
+                  <button key={template.id} type="button" aria-pressed={selected}
+                    className={'jassas-template-card' + (selected ? ' is-selected' : '')}
+                    onClick={() => applyDesignSnapshot(template, template.id, template.category)}>
+                    <span className="jassas-template-art" style={{ background: swatches[template.id] }}>
+                      <span className="jassas-template-art-inner"><b>JASSAS NET</b><strong>86 123456</strong><small>INTERNET CARD</small></span>
+                    </span>
+                    <span className="jassas-template-meta"><strong>{template.name}</strong><small>{template.note}</small></span>
+                    <span className="jassas-template-check">{selected ? '✓ مطبق' : 'تطبيق القالب'}</span>
+                  </button>
+                )
+              })}
+            </div>
+            <div className="jassas-custom-library">
+              <div className="jassas-custom-library-title">
+                <div><strong>قوالبي المحفوظة</strong><small>تُحفظ في حسابك وتظهر عند تسجيل الدخول من أي جهاز.</small></div>
+                <span>{customTemplates.length} من 12</span>
+              </div>
+              <div className="jassas-save-template-row">
+                <input value={customTemplateName} maxLength={48} onChange={(event) => setCustomTemplateName(event.target.value)}
+                  placeholder="اسم القالب الذي تريد حفظه" aria-label="اسم القالب المخصص" />
+                <button type="button" onClick={() => void saveCustomTemplate()} disabled={customTemplates.length >= 12}>＋ حفظ التصميم الحالي</button>
+              </div>
+              {customTemplates.length === 0 ? (
+                <p className="jassas-empty-templates">لم تحفظ قوالب بعد. اضبط التصميم ثم احفظه هنا لتستخدمه لاحقاً.</p>
+              ) : (
+                <div className="jassas-saved-template-list">
+                  {customTemplates.map((template) => (
+                    <div className="jassas-saved-template" key={template.id}>
+                      <button type="button" className="jassas-saved-template-apply"
+                        onClick={() => applyDesignSnapshot(template.design, 'saved:' + template.id, template.category)}>
+                        <span className="jassas-saved-template-icon">✦</span>
+                        <span><strong>{template.name}</strong><small>{template.category === 'plain-simple' ? 'عادي مبسط' : template.category === 'plain-luxury' ? 'عادي فاخر' : template.category === 'color-simple' ? 'ملون مبسط' : 'ملون فاخر'}</small></span>
+                        <b>تطبيق</b>
+                      </button>
+                      <button type="button" aria-label={'تعديل اسم ' + template.name} title="تعديل الاسم" onClick={() => void renameCustomTemplate(template)}>✎</button>
+                      <button type="button" aria-label={'حذف ' + template.name} title="حذف القالب" onClick={() => void deleteCustomTemplate(template)}>×</button>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </section>
+          </div>
+        )}
 
         <section aria-labelledby="batch-history-heading" data-active-step={activeStudioSection} style={{ marginBottom: '20px', padding: '20px', borderRadius: '18px', background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(214,173,85,0.45)', boxShadow: '0 8px 28px rgba(0,0,0,0.18)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', flexWrap: 'wrap', marginBottom: '14px' }}>
@@ -1687,106 +1772,10 @@ const fontFamilies: any = {
             }} aria-label="عدد الأعمدة من 1 إلى 6" style={{ flex: 1, padding: '12px', background: 'rgba(0,0,0,0.5)', border: '2px solid rgba(124,58,237,0.45)', borderRadius: '10px', color: '#fff', fontSize: '16px', textAlign: 'center', minWidth: 0 }} />
           </InputRow>
 
-          <section id="studio-section-templates" className="jassas-template-engine" aria-label="محرك قوالب جساس">
-            <div className="jassas-template-heading">
-              <div>
-                <span className="jassas-template-kicker">JASSAS TEMPLATE ENGINE PRO</span>
-                <h3>مكتبة التصميم الاحترافية</h3>
-                <p>اختر نظام التصميم أولاً، ثم طبّق قالباً جاهزاً أو احفظ إعداداتك في مكتبتك الخاصة.</p>
-              </div>
-              <span className="jassas-template-count">{customTemplates.length}/12 قوالبك</span>
-            </div>
-            <div className="jassas-template-categories" role="tablist" aria-label="تصنيف القوالب">
-              {([
-                { id: 'plain-simple', title: 'عادي مبسط', sub: 'نظيف واقتصادي', icon: '▤' },
-                { id: 'plain-luxury', title: 'عادي فاخر', sub: 'زخارف أحادية', icon: '♛' },
-                { id: 'color-simple', title: 'ملون مبسط', sub: 'ألوان متوازنة', icon: '◈' },
-                { id: 'color-luxury', title: 'ملون فاخر', sub: 'تأثيرات ملكية', icon: '✦' },
-              ]).map((category) => (
-                <button key={category.id} type="button" role="tab" aria-selected={templateCategory === category.id}
-                  className={templateCategory === category.id ? 'is-active' : ''}
-                  onClick={() => { setTemplateCategory(category.id); setFormData((current) => ({ ...current, cardStyle: category.id.startsWith('plain-') ? 'plain' : category.id === 'color-simple' ? 'three-color' : 'colored', cardEffect: category.id === 'plain-simple' ? 'plain' : category.id === 'plain-luxury' ? (current.cardEffect === 'plain' ? '3d' : current.cardEffect) : category.id === 'color-simple' ? 'gradient' : (current.cardEffect === 'plain' ? '3d' : current.cardEffect) })) }}>
-                  <span><StudioIcon name={STUDIO_ICON_BY_GLYPH[category.icon] || 'sparkles'} size={18} /></span><strong>{category.title}</strong><small>{category.sub}</small>
-                </button>
-              ))}
-            </div>
-            <div className="jassas-template-grid">
-              {CARD_DESIGN_TEMPLATES.filter((template) => template.category === templateCategory).map((template) => {
-                const selected = activeDesignTemplate === template.id
-                const swatches: Record<string,string> = {
-                  'plain-paper': 'linear-gradient(145deg,#ffffff 0%,#f8fafc 72%,#e5e7eb 100%)',
-                  'plain-ink': 'linear-gradient(145deg,#ffffff 0%,#e5e7eb 52%,#111827 53%,#111827 56%,#ffffff 57%)',
-                  'plain-blueprint': 'linear-gradient(90deg,transparent 48%,#9ca3af 49%,#9ca3af 51%,transparent 52%),linear-gradient(0deg,#fff,#f3f4f6)',
-                  'plain-gold-frame': 'linear-gradient(145deg,#ffffff 0%,#f9fafb 100%)',
-                  'plain-noir': 'linear-gradient(145deg,#ffffff 0%,#d1d5db 100%)',
-                  'plain-heritage': 'linear-gradient(145deg,#ffffff 0%,#f3f4f6 100%)',
-                  'color-ocean': 'linear-gradient(135deg,#075985,#0891b2,#67e8f9)',
-                  'color-sky': 'linear-gradient(135deg,#fff,#bfdbfe,#2563eb)',
-                  'color-emerald': 'linear-gradient(135deg,#064e3b,#65a30d,#d9f99d)',
-                  'color-royal': 'linear-gradient(135deg,#071b3a,#2457a6,#d6ad55)',
-                  'color-midnight': 'linear-gradient(135deg,#020617,#111827,#facc15)',
-                  'color-amethyst': 'linear-gradient(135deg,#312e81,#8b5cf6,#e9d5ff)',
-                }
-                return (
-                  <button key={template.id} type="button" aria-pressed={selected}
-                    className={'jassas-template-card' + (selected ? ' is-selected' : '')}
-                    onClick={() => applyDesignSnapshot(template, template.id, template.category)}>
-                    <span className="jassas-template-art" style={{ background: swatches[template.id] }}>
-                      <span className="jassas-template-art-inner"><b>JASSAS NET</b><strong>86 123456</strong><small>INTERNET CARD</small></span>
-                    </span>
-                    <span className="jassas-template-meta"><strong>{template.name}</strong><small>{template.note}</small></span>
-                    <span className="jassas-template-check">{selected ? '✓ مطبق' : 'تطبيق القالب'}</span>
-                  </button>
-                )
-              })}
-            </div>
-            <div className="jassas-custom-library">
-              <div className="jassas-custom-library-title">
-                <div><strong>قوالبي المحفوظة</strong><small>تُحفظ في حسابك وتظهر عند تسجيل الدخول من أي جهاز.</small></div>
-                <span>{customTemplates.length} من 12</span>
-              </div>
-              <div className="jassas-save-template-row">
-                <input value={customTemplateName} maxLength={48} onChange={(event) => setCustomTemplateName(event.target.value)}
-                  placeholder="اسم القالب الذي تريد حفظه" aria-label="اسم القالب المخصص" />
-                <button type="button" onClick={() => void saveCustomTemplate()} disabled={customTemplates.length >= 12}>＋ حفظ التصميم الحالي</button>
-              </div>
-              {customTemplates.length === 0 ? (
-                <p className="jassas-empty-templates">لم تحفظ قوالب بعد. اضبط التصميم ثم احفظه هنا لتستخدمه لاحقاً.</p>
-              ) : (
-                <div className="jassas-saved-template-list">
-                  {customTemplates.map((template) => (
-                    <div className="jassas-saved-template" key={template.id}>
-                      <button type="button" className="jassas-saved-template-apply"
-                        onClick={() => applyDesignSnapshot(template.design, 'saved:' + template.id, template.category)}>
-                        <span className="jassas-saved-template-icon">✦</span>
-                        <span><strong>{template.name}</strong><small>{template.category === 'plain-simple' ? 'عادي مبسط' : template.category === 'plain-luxury' ? 'عادي فاخر' : template.category === 'color-simple' ? 'ملون مبسط' : 'ملون فاخر'}</small></span>
-                        <b>تطبيق</b>
-                      </button>
-                      <button type="button" aria-label={'تعديل اسم ' + template.name} title="تعديل الاسم" onClick={() => void renameCustomTemplate(template)}>✎</button>
-                      <button type="button" aria-label={'حذف ' + template.name} title="حذف القالب" onClick={() => void deleteCustomTemplate(template)}>×</button>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-          </section>
 
-          {/* نمط التصميم التفصيلي — مرتبط بتصنيفات مكتبة القوالب */}
-          <h3 id="studio-section-design" className="jassas-design-mode-heading">نمط التصميم</h3>
-          <div className="jassas-design-mode-grid">
-            {([
-              { category: 'plain-simple', cardStyle: 'plain', effect: 'plain', title: 'عادي مبسط', description: 'أبيض وأسود · واضح واقتصادي' },
-              { category: 'plain-luxury', cardStyle: 'plain', effect: '3d', title: 'عادي فاخر', description: 'أبيض وأسود · إطارات وزخارف بارزة' },
-              { category: 'color-simple', cardStyle: 'three-color', effect: 'gradient', title: 'ملون مبسط', description: 'ألوان متناسقة · طباعة عملية' },
-              { category: 'color-luxury', cardStyle: 'colored', effect: '3d', title: 'ملون فاخر', description: 'تدرجات وخلفيات وتأثيرات كاملة' },
-            ] as const).map((mode) => (
-              <button key={mode.category} type="button" aria-pressed={templateCategory === mode.category}
-                className={templateCategory === mode.category ? 'is-active' : ''}
-                onClick={() => { setFormData((current) => ({ ...current, cardStyle: mode.cardStyle, cardEffect: mode.effect })); setTemplateCategory(mode.category); setActiveField('cardStyle') }}>
-                <strong>{mode.title}</strong><small>{mode.description}</small>
-              </button>
-            ))}
-          </div>
+
+          <h3 id="studio-section-design" className="jassas-design-mode-heading">ضبط تفاصيل التصميم</h3>
+          <p className="studio-design-guidance">تم اختيار نظام التصميم من مكتبة القوالب أعلاه. الخيارات التالية تضبط تفاصيل القالب دون تغيير فئته.</p>
 
           {['colored', 'three-color'].includes(formData.cardStyle) && (
             <InputRow activeField={activeField} label="نظام الألوان" icon="◒" fieldId="colorScheme">
