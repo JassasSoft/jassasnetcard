@@ -81,6 +81,15 @@ The visual system should be a restrained royal-blue and gold identity, not a col
 - Mobile CSS forces large input/button font sizes globally with `!important`; controls should instead use component-level sizing and consistent touch targets.
 - Shared focus states, contrast, reduced-motion behavior, semantic landmarks, form errors and screen-reader labels need a page-by-page audit.
 
+### Supabase schema and policy review (2026-12-07)
+- Connected project: `jassas-net-card` (`kxjmzluxsmbyvjlvznwd`), PostgreSQL 17.11.0.002, status `ACTIVE_HEALTHY`.
+- Current public tables: `users`, `subscriptions`, `mikrotik_devices`, `printed_cards`, `transactions`, `printed_card_batches`, `card_design_templates`. RLS is enabled on all seven tables.
+- The current `pg_policies` inspection returned four owner-scoped policies for `card_design_templates`; it returned no public-schema policies for the other six tables. Those tables therefore remain inaccessible through ordinary authenticated Data API requests under RLS. Existing server routes use the server-only Supabase secret client and must explicitly scope every query to the authenticated user's UUID.
+- The Card Studio template policies use `auth.uid() = user_id` for SELECT/INSERT/DELETE and both `USING` and `WITH CHECK` for UPDATE.
+- The five-argument `create_printed_cards_batch` RPC is SECURITY DEFINER, uses a restricted search_path, validates the version-1 snapshot, card count, username correspondence and snapshot size, delegates to the idempotent charge/save function, locks the batch row, and prevents changing a saved snapshot. EXECUTE is not granted to anon or authenticated roles. Keep this RPC behind the authenticated server route; never call it from the browser.
+- Supabase Security Advisor currently reports one warning: leaked-password protection is disabled. This is an Auth configuration item, not a code patch; it remains pending an explicit settings change.
+- At audit time the database reported one user and one subscription; the other listed operational tables were empty. These are point-in-time counts, not fixed product assumptions.
+
 ## 4. Target information architecture
 
 ### Public/authentication
