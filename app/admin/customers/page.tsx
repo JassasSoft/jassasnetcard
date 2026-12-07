@@ -83,9 +83,9 @@ export default function AdminCustomersPage() {
         </section>
 
         {data && <section className="admin-directory-stats">
-          <article><span>كل الحسابات</span><strong>{numberFormat.format(data.counts.total)}</strong></article>
-          <article><span>العملاء</span><strong>{numberFormat.format(data.counts.customers)}</strong></article>
-          <article><span>الوكلاء</span><strong>{numberFormat.format(data.counts.agents)}</strong></article>
+          <article><span>الحسابات المعروضة</span><strong>{numberFormat.format(data.counts.total)}</strong></article>
+          <article><span>عملاء ضمن المعروض</span><strong>{numberFormat.format(data.counts.customers)}</strong></article>
+          <article><span>وكلاء ضمن المعروض</span><strong>{numberFormat.format(data.counts.agents)}</strong></article>
           <article><span>أدوار أخرى</span><strong>{numberFormat.format(data.counts.otherRoles)}</strong></article>
         </section>}
 
@@ -105,7 +105,7 @@ export default function AdminCustomersPage() {
             </div>
           )}
         </section>
-        <p className="admin-directory-note">هذه المرحلة تعرض بيانات الحسابات الحقيقية فقط. إنشاء الوكلاء وتغيير الأدوار يحتاجان سياسة صلاحيات وتدقيق عمليات قبل تفعيلهما.</p>
+        <p className="admin-directory-note">تعرض هذه القائمة أحدث 250 حساباً كحد أقصى من البيانات الحقيقية. إنشاء الوكلاء وتغيير الأدوار يحتاجان سياسة صلاحيات وتدقيق عمليات قبل تفعيلهما.</p>
       </div>
     </main>
   )
