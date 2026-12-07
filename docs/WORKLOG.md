@@ -1,6 +1,45 @@
 # Jassas Net Card — Engineering Work Log
 
-Last updated: 2026-11-28 (canonical production workflow and complete Studio page replacement)
+Last updated: 2026-12-07 (initial full-product UX and architecture audit)
+
+## 2026-12-07 — Initial full-product audit
+- Audited the GitHub repository tree on the canonical `production` branch at commit `e70fc64f734288fd775cbad35940c7fdce135cc8`.
+- Verified the current route inventory: authentication/recovery, Dashboard, Card Studio, Card Vault, Admin, account summary, card-vault API, print-cards API, MikroTik API and auth callback.
+- Inspected Supabase authentication flows and request proxy. The proxy has a server-side admin UUID allowlist; the Admin page's localStorage check is redundant, not the authoritative security boundary.
+- Inspected Card Vault ownership scoping and the print batch API's RPC response checks, including replay/no-second-charge semantics.
+- Confirmed MikroTik API is intentionally fail-closed with HTTP 503. Do not re-enable commands until secure server-side credentials, authorization, validation and audit logging are implemented.
+- Found misleading hard-coded Admin metrics, placeholder subscriptions/devices/support tabs and unverified support contact details.
+- Confirmed Dashboard navigation currently exposes only Home, Card Studio, Card Vault and Logout. Customer, agent, subscription, activity, help, academy, settings and router-management screens are not present in the current route tree.
+- Recorded the complete findings, target information architecture, design-system specification, implementation phases and release gates in `docs/PRODUCT_UX_AUDIT_2026-12-07.md`.
+- Reviewed Vercel deployment records: recent Git deployments from `production` used `target: null` and the `git-production` preview alias. No manual production deployment or promotion was initiated.
+
+### Current execution status
+- [x] Repository and route inventory.
+- [x] Initial product UX/architecture audit.
+- [x] Authentication, admin authorization, Card Vault and card-batch API source review.
+- [x] MikroTik fail-closed behavior confirmed.
+- [x] Audit and phased redesign plan committed to GitHub.
+- [ ] Shared design-system implementation.
+- [ ] Auth and Dashboard redesign.
+- [ ] Admin data-source and role-aware redesign.
+- [ ] Missing business modules and their schema/RLS contracts.
+- [ ] Card Studio componentization and preview/PDF parity.
+- [ ] TypeScript, lint, production build and Android visual verification.
+
+### Verification limitations
+- GitHub source inspection is not a substitute for running the app.
+- No TypeScript, ESLint, production build, real-device, browser accessibility or print-dialog test was run in this audit session.
+- No live database mutations, card generation, balance deductions, MikroTik commands or production promotions were performed.
+
+### Exact next tasks
+1. Establish shared design tokens, typography, icon primitives and theme behavior.
+2. Apply the foundation to auth and Dashboard while preserving Supabase behavior.
+3. Replace misleading Admin metrics/placeholders with server-backed states; retain server-side admin allowlist and fail-closed MikroTik API.
+4. Inspect database schema and RLS before creating new customer, agent, subscription, activity, help and settings modules.
+5. Refactor Card Studio in testable sections without changing its RPC/snapshot contract.
+6. Run all local checks from Android Termux and visually verify preview deployments before any public production promotion.
+
+---
 
 ## Canonical project identity
 - Product: Jassas Net Card / جساس نت كرت
@@ -56,7 +95,7 @@ Updated `app/dashboard/print-cards/page.tsx`:
 - Plain mode now uses neutral colors and readable dark text, a flat frame, no watermark, and no decorative effects or focus glow.
 - The full-color luxury mode now offers a local image background upload, with the same background helper used by live preview and PDF.
 - Uploaded images are validated, resized/compressed to JPEG, and capped at 135 KB before being included in a saved batch template.
-- Image data is stored once in the version-1 snapshot template (not duplicated in settings), restored with strict data-URL validation and a 200,000-character ceiling, and used by both live preview and PDF rendering.
+- Image data is stored once in the version-1 snapshot template (not duplicated in settings), restored with strict data-URL validation and a 200,000-character ceiling, and used by both live preview and PDF.
 - Existing persisted style identifiers, QR generation, server card creation, idempotency, batch restore and reprint flows remain in place.
 - No database schema or API route was changed.
 
@@ -91,7 +130,7 @@ Verification performed through GitHub read-back:
 
 ## Current status
 - GitHub connector: **DONE — repository access verified**.
-- Canonical production workflow: **APPROVED — direct page replacements, no side branches**.
+- Canonical production workflow: **APPROVED — direct page replacements, no side branch**.
 - Four-mode selector: **IMPLEMENTED — pending local verification**.
 - Plain-mode neutral rendering and contrast fixes for both light modes: **IMPLEMENTED — pending visual verification**.
 - Full-color image background upload and snapshot restore: **IMPLEMENTED — pending mobile/PDF verification**.
