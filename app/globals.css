@@ -7900,3 +7900,98 @@ html[data-auth-theme="dark"] .dashboard-nav-item.is-active {
     padding-bottom: max(8px, env(safe-area-inset-bottom));
   }
 }
+
+
+/* Card Vault — same brand system, compact mobile-first data workspace */
+.vault-shell {
+  color: var(--jassas-light-text);
+  background:
+    radial-gradient(ellipse at 88% 5%, rgba(199,160,82,.08), transparent 30%),
+    radial-gradient(ellipse at 8% 12%, rgba(23,79,134,.07), transparent 34%),
+    var(--jassas-light-bg);
+  font-family: var(--jassas-font);
+}
+.vault-header,
+.vault-panel {
+  border-color: var(--jassas-light-border);
+  border-radius: 18px;
+  background: rgba(255,255,255,.94);
+  box-shadow: var(--jassas-shadow-soft);
+}
+.vault-brand h1,
+.vault-panel-heading h2 { color: #173653; }
+.vault-eyebrow,
+.vault-kicker { color: #8a6b32; }
+.vault-back,
+.vault-refresh,
+.vault-search button,
+.vault-empty button,
+.vault-pagination button,
+.vault-copy {
+  border-color: rgba(23,79,134,.18);
+  border-radius: 11px;
+  background: linear-gradient(112deg,#123e6b,#1c5b91);
+  box-shadow: 0 6px 16px rgba(18,62,107,.12);
+}
+.vault-summary {
+  border-color: rgba(231,204,145,.24);
+  background: linear-gradient(125deg,#103b69,#174f86 62%,#286b9d);
+  box-shadow: 0 16px 34px rgba(16,59,105,.17);
+}
+.vault-card-item {
+  border-color: #dce5ef;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 5px 16px rgba(21,53,88,.04);
+}
+.vault-card-number strong { color: #174f86; }
+.vault-search input {
+  border-color: #dce5ef;
+  border-radius: 11px;
+  background: #f8fafc;
+}
+.vault-search input:focus-visible {
+  outline: 2px solid #174f86;
+  outline-offset: 2px;
+}
+.vault-footer { color: #8292a5; }
+
+html[data-auth-theme="dark"] .vault-shell {
+  color: var(--jassas-dark-text);
+  background:
+    radial-gradient(ellipse at 88% 5%, rgba(199,160,82,.07), transparent 30%),
+    radial-gradient(ellipse at 8% 12%, rgba(45,103,158,.15), transparent 34%),
+    var(--jassas-dark-bg);
+}
+html[data-auth-theme="dark"] .vault-header,
+html[data-auth-theme="dark"] .vault-panel {
+  border-color: var(--jassas-dark-border);
+  background: #10243c;
+  box-shadow: 0 10px 28px rgba(0,0,0,.17);
+}
+html[data-auth-theme="dark"] .vault-brand h1,
+html[data-auth-theme="dark"] .vault-panel-heading h2 { color: #edf3fa; }
+html[data-auth-theme="dark"] .vault-eyebrow,
+html[data-auth-theme="dark"] .vault-kicker { color: #e2c27b; }
+html[data-auth-theme="dark"] .vault-card-item {
+  border-color: #29415d;
+  background: #0d2036;
+}
+html[data-auth-theme="dark"] .vault-card-number strong,
+html[data-auth-theme="dark"] .vault-card-details strong { color: #e6eef7; }
+html[data-auth-theme="dark"] .vault-search input {
+  border-color: #304a65;
+  background: #0b1d31;
+  color: #edf3fa;
+}
+html[data-auth-theme="dark"] .vault-search label,
+html[data-auth-theme="dark"] .vault-card-number span,
+html[data-auth-theme="dark"] .vault-card-details span,
+html[data-auth-theme="dark"] .vault-pagination span { color: #a6b7ca; }
+html[data-auth-theme="dark"] .vault-footer { color: #8da2b9; }
+@media (max-width: 620px) {
+  .vault-shell { padding-inline: 10px; }
+  .vault-header { padding: 12px; gap: 8px; }
+  .vault-panel { padding: 14px; }
+  .vault-card-item { gap: 10px; padding: 11px; }
+}
