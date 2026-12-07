@@ -166,7 +166,7 @@ export default function BillingPage() {
             )}
 
             <section className="billing-transactions">
-              <div className="billing-section-heading"><div><span>PAYMENT HISTORY</span><h2>سجل المعاملات</h2></div><span>{numberFormat.format(data.transactions.length)} عملية</span></div>
+              <div className="billing-section-heading"><div><span>PAYMENT HISTORY</span><h2>سجل المعاملات</h2></div><span>آخر {numberFormat.format(data.transactions.length)} عملية</span></div>
               {data.transactions.length === 0 ? (
                 <div className="billing-empty-transactions"><span className="billing-empty-icon"><BillingIcon name="receipt" size={24} /></span><strong>لا توجد معاملات مسجلة</strong><p>ستظهر هنا عمليات الدفع التي يتم تسجيلها على حسابك.</p></div>
               ) : (
