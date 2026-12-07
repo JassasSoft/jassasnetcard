@@ -3,7 +3,7 @@
 **Audit date:** 2026-12-07  
 **Repository:** `JassasSoft/jassasnetcard`  
 **Audited ref:** `production`  
-**Audited commit:** `05d960208ad1812313c5950a729a3dac29272c8b`  
+**Audited commit:** `474ac58598715158fac3cef7f02385d18a7533d2`  
 **Scope:** Existing repository routes, page source, shared styling, Supabase integration, protected API handlers, and Vercel deployment metadata.  
 **Status:** Source audit and first implementation wave complete; authenticated runtime, Android visual, accessibility, print-output and full bilingual verification remain pending.
 
@@ -232,3 +232,9 @@ Every navigation destination must resolve to a real page or be explicitly marked
 - All changes were committed directly to `production`; no side branch was created.
 - Vercel builds are generated as preview deployments from the production branch because the connected Vercel project currently labels these Git deployments as preview. They are not manual production promotions.
 - No production promotion or public deployment was initiated.
+
+
+### Maintainability update
+- Moved the newly established shared component/page overrides out of the legacy `app/globals.css` into `app/styles/design-system.css`, loaded after the base stylesheet from `app/layout.tsx`. This separates the active brand layer from the older legacy rules while preserving cascade order.
+- Admin finance user lookup is now scoped to user IDs present in the latest 200 subscription/transaction rows rather than scanning an arbitrary first 500 users.
+- Template-category changes reset stale selected-template state and apply deterministic effects for each of the four categories.
