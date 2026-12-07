@@ -24,15 +24,31 @@ export async function GET() {
 
     const supabaseServer = getSupabaseServer()
 
-    const { data: subscriptions, error: subscriptionError } =
-      await supabaseServer
+    const [subscriptionResult, profileResult] = await Promise.all([
+      supabaseServer
         .from('subscriptions')
-        .select(
-          'plan_type,status,cards_remaining,total_cards_printed,start_date,end_date,created_at'
-        )
+        .select('plan_type,status,cards_remaining,total_cards_printed,start_date,end_date,created_at')
         .eq('user_id', user.id)
         .order('created_at', { ascending: false })
-        .limit(1)
+        .limit(1),
+      supabaseServer
+        .from('users')
+        .select('full_name,phone,role')
+        .eq('id', user.id)
+        .maybeSingle(),
+    ])
+
+    const subscriptions = subscriptionResult.data
+    const subscriptionError = subscriptionResult.error
+    const profileError = profileResult.error
+
+    if (profileError) {
+      console.error('Account summary profile query failed:', profileError.code)
+      return NextResponse.json(
+        { success: false, message: 'تعذر تحميل بيانات الملف الشخصي.' },
+        { status: 500, headers: { 'Cache-Control': 'private, no-store' } }
+      )
+    }
 
     if (subscriptionError) {
       console.error(
@@ -68,9 +84,12 @@ export async function GET() {
           id: user.id,
           email: user.email ?? '',
           fullName:
+            profileResult.data?.full_name ||
             user.user_metadata?.full_name ||
             user.email?.split('@')[0] ||
             'المستخدم',
+          phone: profileResult.data?.phone || '',
+          role: profileResult.data?.role || 'customer',
         },
         subscription,
       },
