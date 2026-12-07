@@ -123,6 +123,10 @@ export default function AdminPage() {
             <AdminIcon name="users" size={17} />
             <span>العملاء والوكلاء</span>
           </button>
+          <button type="button" className="admin-quiet-button" onClick={() => router.push("/admin/finance")}>
+            <AdminIcon name="wallet" size={17} />
+            <span>الاشتراكات والمعاملات</span>
+          </button>
           <button type="button" className="admin-quiet-button" onClick={() => router.push("/dashboard")}>
             <AdminIcon name="arrow" size={17} />
             <span>لوحة العميل</span>
