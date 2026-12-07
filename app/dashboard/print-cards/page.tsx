@@ -1502,7 +1502,7 @@ const fontFamilies: any = {
               ]).map((category) => (
                 <button key={category.id} type="button" role="tab" aria-selected={templateCategory === category.id}
                   className={templateCategory === category.id ? 'is-active' : ''}
-                  onClick={() => { setTemplateCategory(category.id); setFormData((current) => ({ ...current, cardStyle: category.id.startsWith('plain-') ? 'plain' : category.id === 'color-simple' ? 'three-color' : 'colored', cardEffect: category.id === 'plain-simple' ? 'plain' : category.id === 'plain-luxury' ? (current.cardEffect === 'plain' ? '3d' : current.cardEffect) : category.id === 'color-simple' ? 'gradient' : (current.cardEffect === 'plain' ? '3d' : current.cardEffect) })) }}>
+                  onClick={() => { setTemplateCategory(category.id); setFormData((current) => ({ ...current, cardStyle: category.id.startsWith('plain-') ? 'plain' : category.id === 'color-simple' ? 'three-color' : 'colored', cardEffect: category.id === 'plain-simple' ? 'plain' : category.id === 'plain-luxury' ? '3d' : category.id === 'color-simple' ? 'gradient' : '3d' })) }}>
                   <span><StudioIcon name={STUDIO_ICON_BY_GLYPH[category.icon] || 'sparkles'} size={18} /></span><strong>{category.title}</strong><small>{category.sub}</small>
                 </button>
               ))}
