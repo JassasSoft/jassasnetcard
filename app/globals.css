@@ -7624,3 +7624,31 @@ html[data-auth-theme="dark"] .print-cards-shell .print-cards-settings #studio-fi
   .print-cards-shell button { font-size: 12px !important; }
   .print-cards-shell .studio-preview-card { grid-template-columns: minmax(0,.88fr) minmax(0,1.12fr) !important; }
 }
+
+
+/* SVG icon system: consistent 24px line icons, no emoji fallback in controls. */
+.print-cards-shell .studio-row-icon,
+.print-cards-shell .studio-section-icon,
+.print-cards-shell .studio-workspace-tabs > button > span,
+.print-cards-shell .studio-card-type-switch > button > span,
+.print-cards-shell .studio-entry-art > span {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 auto;
+}
+.print-cards-shell .studio-row-icon svg,
+.print-cards-shell .studio-section-icon svg,
+.print-cards-shell .studio-workspace-tabs svg,
+.print-cards-shell .studio-card-type-switch svg,
+.print-cards-shell .studio-entry-art svg {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  flex: 0 0 auto;
+}
+.print-cards-shell .studio-entry-art > span {
+  color: #f0d58e !important;
+  filter: drop-shadow(0 3px 6px rgba(0,0,0,.22));
+}
