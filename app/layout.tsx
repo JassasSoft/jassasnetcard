@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#eaf8ff",
+  themeColor: "#103b69",
 }
 
 export default function RootLayout({
@@ -35,7 +35,7 @@ export default function RootLayout({
         <link rel="apple-touch-icon" href="/icon-192.svg" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-        <meta name="theme-color" content="#eaf8ff" />
+        <meta name="theme-color" content="#103b69" />
       </head>
       <body className="jassas-app-body" style={{ margin: 0, padding: 0 }}>
         {children}
