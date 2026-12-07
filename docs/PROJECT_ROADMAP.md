@@ -1,6 +1,13 @@
 # Jassas Net Card — Project Roadmap
 
-Last updated: 2026-11-28
+Last updated: 2026-12-07
+
+## Current product audit
+- Full initial repository and UX audit: [docs/PRODUCT_UX_AUDIT_2026-12-07.md](./PRODUCT_UX_AUDIT_2026-12-07.md)
+- Audit commit: `35f4803599263ce7600d3c87031e2d8aa54b7b83`
+- Current phase: Phase 0 audit and guardrails completed; shared design foundation is next.
+- Important verified gaps: Admin displays hard-coded metrics and placeholder modules; MikroTik API intentionally fails closed with 503; core customer/agent/subscription/help/settings/activity routes are not present in the current route tree.
+- Do not mark unimplemented roadmap modules as done.
 
 ## Project identity
 - Product: Jassas Net Card / جساس نت كرت
@@ -134,6 +141,7 @@ Last updated: 2026-11-28
 - Keep the working tree synchronized with `git switch production` and `git pull --ff-only origin production`.
 - Preserve server APIs, Supabase transactions, balance charging, idempotency, QR, PDF, batch history, restore and reprint behavior.
 - Do not create side branches for routine page updates.
+- Linked Vercel deployment records inspected on 2026-12-07 were Git-sourced from `production`, had `target: null`, and used a `git-production` preview alias. Continue to avoid manual production promotion and verify each preview before release.
 
 ## Status convention
 - APPROVED: product direction confirmed.
