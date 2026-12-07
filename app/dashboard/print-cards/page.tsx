@@ -1328,14 +1328,14 @@ const fontFamilies: any = {
               <button type="button" className="studio-entry-card studio-entry-plain" onClick={() => { setFormData(current => ({ ...current, cardStyle: 'plain', cardEffect: 'plain' })); setTemplateCategory('plain-simple'); setStudioTask('design'); setStudioEntry('workspace') }}>
                 <span className="studio-entry-art"><span><StudioIcon name="file" size={25} /></span><i>JASSAS NET</i><small>HOTSPOT VOUCHER</small></span>
                 <strong>الكروت العادية</strong>
-                <small>تصميم عملي واقتصادي، واضح وسهل القراءة</small>
-                <span className="studio-entry-features">قوالب بسيطة · خطوط واضحة · طباعة اقتصادية</span>
+                <small>أسود وأبيض فقط؛ واضح واقتصادي للطباعة</small>
+                <span className="studio-entry-features">حبر أسود · ورق أبيض · إطارات وزخارف أحادية</span>
                 <b>اختيار الكروت العادية ←</b>
               </button>
               <button type="button" className="studio-entry-card studio-entry-color" onClick={() => { setFormData(current => ({ ...current, cardStyle: 'three-color' })); setTemplateCategory('color-simple'); setStudioTask('design'); setStudioEntry('workspace') }}>
                 <span className="studio-entry-art"><span><StudioIcon name="palette" size={25} /></span><i>JASSAS NET</i><small>PREMIUM HOTSPOT</small></span>
                 <strong>الكروت الملونة</strong>
-                <small>ألوان متناسقة وإطارات وتأثيرات فاخرة</small>
+                <small>ألوان كاملة وخلفيات وتدرجات وتأثيرات متنوعة</small>
                 <span className="studio-entry-features">تدرجات · زخارف · قوالب ملونة</span>
                 <b>اختيار الكروت الملونة ←</b>
               </button>
@@ -1346,10 +1346,10 @@ const fontFamilies: any = {
             <div className="studio-workspace-topline studio-card-type-switch" role="group" aria-label="اختيار فئة الكروت">
               <span className="studio-type-switch-label">فئة الكروت</span>
               <button type="button" className={['plain','luxury'].includes(formData.cardStyle) ? 'is-active' : ''} aria-pressed={['plain','luxury'].includes(formData.cardStyle)} onClick={() => { setFormData(current => ({ ...current, cardStyle: 'plain', cardEffect: 'plain' })); setTemplateCategory('plain-simple') }}>
-                <span aria-hidden="true"><StudioIcon name="file" size={20} /></span><strong>الكروت العادية</strong><small>بسيطة وفاخرة</small>
+                <span aria-hidden="true"><StudioIcon name="file" size={20} /></span><strong>الكروت العادية</strong><small>أسود وأبيض</small>
               </button>
               <button type="button" className={['three-color','colored'].includes(formData.cardStyle) ? 'is-active' : ''} aria-pressed={['three-color','colored'].includes(formData.cardStyle)} onClick={() => { setFormData(current => ({ ...current, cardStyle: 'three-color', cardEffect: 'gradient' })); setTemplateCategory('color-simple') }}>
-                <span aria-hidden="true"><StudioIcon name="palette" size={20} /></span><strong>الكروت الملونة</strong><small>مبسطة وفاخرة</small>
+                <span aria-hidden="true"><StudioIcon name="palette" size={20} /></span><strong>الكروت الملونة</strong><small>ألوان كاملة</small>
               </button>
             </div>
                     {studioTask === 'design' && <>
@@ -1489,7 +1489,7 @@ const fontFamilies: any = {
               <div>
                 <span className="jassas-template-kicker">JASSAS TEMPLATE ENGINE PRO</span>
                 <h3>مكتبة التصميم الاحترافية</h3>
-                <p>اختر نظام التصميم أولاً، ثم طبّق قالباً جاهزاً أو احفظ إعداداتك في مكتبتك الخاصة.</p>
+                <p>العادي أبيض وأسود حصراً، والملون بنظام ألوان مستقل. اختر المبسط أو الفاخر ثم طبّق القالب أو احفظ تصميمك.</p>
               </div>
               <span className="jassas-template-count">{customTemplates.length}/12 قوالبك</span>
             </div>
