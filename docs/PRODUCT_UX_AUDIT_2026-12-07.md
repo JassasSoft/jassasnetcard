@@ -3,9 +3,9 @@
 **Audit date:** 2026-12-07  
 **Repository:** `JassasSoft/jassasnetcard`  
 **Audited ref:** `production`  
-**Audited commit:** `e70fc64f734288fd775cbad35940c7fdce135cc8`  
+**Audited commit:** `05d960208ad1812313c5950a729a3dac29272c8b`  
 **Scope:** Existing repository routes, page source, shared styling, Supabase integration, protected API handlers, and Vercel deployment metadata.  
-**Status:** Initial source audit complete; runtime/mobile/accessibility/security verification remains pending.
+**Status:** Source audit and first implementation wave complete; authenticated runtime, Android visual, accessibility, print-output and full bilingual verification remain pending.
 
 ## 1. Product direction
 
@@ -22,20 +22,18 @@ The visual system should be a restrained royal-blue and gold identity, not a col
 
 ## 2. Current repository inventory
 
-### Existing user-facing routes
+### Existing user-facing routes (15)
 - `/` redirects to `/login`.
-- `/login`, `/register`, `/forgot-password`, `/reset-password`.
-- `/dashboard`.
-- `/dashboard/print-cards`.
-- `/dashboard/card-vault`.
-- `/admin`.
+- Authentication: `/login`, `/register`, `/forgot-password`, `/reset-password`.
+- Customer workspace: `/dashboard`, `/dashboard/print-cards`, `/dashboard/card-vault`, `/dashboard/billing`, `/dashboard/mikrotik`, `/dashboard/settings`, `/dashboard/help`.
+- Administration: `/admin`, `/admin/customers`, `/admin/finance`.
 
 ### Existing server/API routes
-- `/api/account/summary`.
-- `/api/card-vault`.
-- `/api/print-cards`.
-- `/api/mikrotik`.
-- `/auth/callback`.
+- Account: `/api/account/summary`, `/api/account/profile`, `/api/account/billing`.
+- Card operations: `/api/card-vault`, `/api/print-cards`.
+- MikroTik: `/api/mikrotik` (authenticated read-only GET; POST remains fail-closed).
+- Administration: `/api/admin/summary`, `/api/admin/users`, `/api/admin/finance`.
+- Auth callback: `/auth/callback`.
 
 ### Shared infrastructure
 - Next.js 16 App Router, React 19, TypeScript.
@@ -56,20 +54,21 @@ The visual system should be a restrained royal-blue and gold identity, not a col
 
 ### P1 — Navigation and product coverage
 - The current Dashboard bottom navigation exposes only Home, Card Design/Printing, Card Vault and Logout.
-- There are no current route files for customer management, agent management, subscription/billing management, rewards, router/device management screens, help center, academy/onboarding, settings, or operational activity logs.
-- The Admin page presents tabs for subscriptions, devices and support, but the source renders placeholders for those areas.
-- The product roadmap names several of these modules, but they must remain marked pending until actual routes, server behavior and tests exist.
+- First real pages now exist for subscription/balance history, MikroTik device inventory, profile settings, Help Center, Admin customer/agent directory and Admin finance ledger.
+- The account directory reads the existing `users.role` field; there is no separate agent table and no agent create/edit workflow yet.
+- Customer and Admin finance pages are read-only. Payment approval, subscription editing, role changes and device credential changes remain pending secure mutation workflows.
+- Rewards, Academy/onboarding and operational activity/audit logs still have no implemented route/data workflow.
 
 ### P1 — Admin trust and operational clarity
-- Admin overview cards currently render hard-coded figures (150 users, 89 active, 234 devices); these are not live metrics and must not be presented as real business data.
-- The Admin subscriptions and devices tabs are placeholders.
-- The support panel includes an unverified email and a placeholder phone number. Do not expose these as real support channels.
-- The client-side Admin `localStorage` redirect is redundant with the server-side proxy and should be removed when the page is rebuilt.
+- The Admin overview now reads live counts from the server-only Supabase client and is protected by the `ADMIN_USER_IDS` allowlist.
+- Admin customer/agent directory and finance ledger pages now read actual `users`, `subscriptions` and `transactions` records. They are deliberately read-only pending audited write workflows.
+- The previous placeholder support contacts are not exposed as verified contact channels.
+- The MikroTik admin state remains explicitly paused; no browser-side RouterOS commands were reintroduced.
 
 ### P1 — Card Studio complexity
 - `app/dashboard/print-cards/page.tsx` is approximately 135 KB and contains a large amount of page logic and inline presentation.
 - The existing feature set must be decomposed into clear stages without losing behavior: card category/mode, network and profile, number generation, validity/capacity, time/expiry, optional copy, typography/colors, shape/frame/decor, template library, card/paper dimensions, batch save and print.
-- The agreed four persisted modes must remain backward compatible: `plain`, `luxury`, `three-color`, `colored`.
+- The visual system now separates four template categories: `plain-simple`, `plain-luxury`, `color-simple`, `color-luxury`. Both plain categories are strictly black-and-white. The older `luxury` cardStyle remains accepted only for backward-compatible restoration; new monochrome luxury templates use `cardStyle: plain` with monochrome effects.
 - Only rectangle and square card geometries are approved. Circle, triangle and rounded-only shape options must not return.
 - Live preview, QR, PDF, saved snapshots, retry/replay, batch history and reprint must remain consistent. The known gap between separate preview and PDF markup trees requires a later single-renderer refactor and regression coverage.
 
@@ -158,7 +157,8 @@ Every navigation destination must resolve to a real page or be explicitly marked
 - [x] Inventory routes and primary server APIs.
 - [x] Inspect authentication, Admin authorization, card batch RPC path and MikroTik fail-closed behavior.
 - [x] Record initial UX and architecture audit.
-- [ ] Run full local TypeScript/build/lint and Android visual checks; these cannot be inferred from GitHub source inspection.
+- [x] Vercel preview build completed for the first implementation wave (see work log); the later translation-label commit is awaiting its own build.
+- [ ] Android visual checks, authenticated runtime checks, print-dialog/PDF parity and accessibility verification.
 
 ### Phase 1 — Shared foundation
 - Establish one token system, typography, icon primitives, buttons, fields, cards, navigation and light/dark theme.
@@ -203,3 +203,32 @@ Every navigation destination must resolve to a real page or be explicitly marked
 2. Replace the Admin page's misleading static UI with a server-sourced, role-aware experience; retain the existing proxy allowlist and keep MikroTik fail-closed.
 3. Map and implement missing product routes only after checking existing database schema and RLS; do not invent schema or fake data.
 4. Break the Studio redesign into testable modules while retaining its current API and snapshot contract.
+
+
+## 7. Execution update — 2026-12-07 (first substantial redesign wave)
+
+### Implemented on the canonical `production` branch
+- Shared visual foundation: royal-blue/gold semantic tokens, Cairo typography, consistent light/dark surfaces, focus-visible baseline, reduced-motion handling, and restored mobile pinch zoom.
+- Authentication: redesigned login/register/recovery visual shell and form surfaces, with a matching blue/gold hero panel and readable light/dark states.
+- Application shell: refreshed Dashboard, Card Vault, Admin, and PWA browser/install colors.
+- Card Studio: the two primary categories are now explicit. Normal cards are strictly black-and-white; their simple and luxury template families use grayscale/black/white only. The color family uses its own palettes and backgrounds. Monochrome luxury receives 3D/shadow styling without adding color.
+- Card Studio template library was moved directly below the preview/navigation area; the duplicate second set of four mode buttons was removed. The category selection now controls the actual card style/effect. The library remains backed by `card_design_templates` and preserves its 12-template limit.
+- Customer pages added: live subscription/balance/transaction history, read-only MikroTik device inventory, editable profile name/phone, and an in-app Help Center.
+- Admin pages added: live customer/agent directory and subscription/payment ledger. The directory is sourced from `users.role`; no separate agent table exists.
+- New server APIs authenticate each request, scope customer reads/writes to the authenticated UUID, use the server-only Supabase client, exclude password hashes, and return private/no-store responses.
+- Dashboard shortcuts now point to the real billing, device, settings and help pages.
+- Currency labels in the translation dictionary now use SDG rather than EGP.
+
+### Explicitly not implemented yet
+- Complete English translation and runtime LTR direction switch. `lib/translations.ts` is still a partial dictionary and is not an application-wide locale provider.
+- Agent creation/editing and role mutation; the current schema has a `users.role` column but no separate agent model.
+- Payment approval, subscription mutation, and write-enabled Admin finance controls.
+- Secure MikroTik credential onboarding, connect/test, RouterOS command execution and audit logging. The API POST remains HTTP 503.
+- Rewards ledger, Academy/onboarding, and activity/audit log pages.
+- Card Studio decomposition into reusable modules and a single renderer shared by live preview/PDF. Existing batch save, idempotency, snapshot, history, restore and reprint paths were preserved but require end-to-end regression tests.
+- Android visual inspection, authenticated runtime testing, actual print/PDF dialog verification and accessibility audit.
+
+### Deployment and release guardrails
+- All changes were committed directly to `production`; no side branch was created.
+- Vercel builds are generated as preview deployments from the production branch because the connected Vercel project currently labels these Git deployments as preview. They are not manual production promotions.
+- No production promotion or public deployment was initiated.
