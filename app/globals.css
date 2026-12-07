@@ -1,26 +1,33 @@
-/* JASSAS NET CARD — Shared Design Tokens */
+/* JASSAS NET CARD — Unified royal-blue / gold design tokens */
 :root {
-  --jassas-blue: #3978f6;
-  --jassas-purple: #7957e8;
-  --jassas-gold: #d6ad55;
+  color-scheme: light;
+  --jassas-blue: #174f86;
+  --jassas-blue-strong: #103b69;
+  --jassas-blue-soft: #e7f0f9;
+  --jassas-purple: #526d99;
+  --jassas-gold: #c7a052;
+  --jassas-gold-soft: #f5eddc;
   --jassas-silver: #c6cfdd;
 
-  --jassas-light-bg: #f5f7fc;
+  --jassas-light-bg: #f2f6fb;
   --jassas-light-surface: #ffffff;
-  --jassas-light-text: #172033;
-  --jassas-light-muted: #68748a;
-  --jassas-light-border: #e3e8f2;
+  --jassas-light-text: #17283e;
+  --jassas-light-muted: #64758b;
+  --jassas-light-border: #dce5ef;
 
-  --jassas-dark-bg: #0a1020;
-  --jassas-dark-surface: #121b2e;
-  --jassas-dark-text: #edf2ff;
-  --jassas-dark-muted: #9ba9c2;
-  --jassas-dark-border: #26334b;
+  --jassas-dark-bg: #071629;
+  --jassas-dark-surface: #10243c;
+  --jassas-dark-text: #edf3fa;
+  --jassas-dark-muted: #a6b7ca;
+  --jassas-dark-border: #29415d;
 
-  --jassas-font: "Noto Sans Arabic", "Noto Kufi Arabic", Tahoma, Arial, sans-serif;
+  --jassas-font: "Cairo", Tahoma, Arial, sans-serif;
   --jassas-radius-sm: 10px;
   --jassas-radius-md: 16px;
-  --jassas-radius-lg: 24px;
+  --jassas-radius-lg: 22px;
+  --jassas-shadow-soft: 0 8px 24px rgba(21, 53, 88, .07);
+  --jassas-shadow-raised: 0 16px 38px rgba(21, 53, 88, .11);
+  --jassas-focus: 0 0 0 3px rgba(23, 79, 134, .2);
 }
 
 * {
@@ -33,43 +40,44 @@ html,
 body {
   max-width: 100vw;
   overflow-x: hidden;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  font-family: var(--jassas-font);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-size: 16px;
 }
 
-/* تحسينات للموبايل */
-@media (max-width: 768px) {
-  input, button {
-    font-size: 18px !important;
-  }
-  
-  body {
-    font-size: 16px;
-  }
+body {
+  background: var(--jassas-light-bg);
+  color: var(--jassas-light-text);
 }
 
-/* تحسينات للتابلت */
-@media (min-width: 769px) and (max-width: 1024px) {
-  body {
-    font-size: 18px;
-  }
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
 }
 
-/* تحسينات للديسكتوب */
-@media (min-width: 1025px) {
-  body {
-    font-size: 18px;
-  }
+:where(button, input, select, textarea, a, [tabindex]):focus-visible {
+  outline: 2px solid var(--jassas-blue);
+  outline-offset: 3px;
 }
 
-/* منع التكبير على الموبايل */
-@media (max-width: 768px) {
-  input:focus {
-    font-size: 18px !important;
+html[data-auth-theme="dark"] {
+  color-scheme: dark;
+}
+
+html[data-auth-theme="dark"] body {
+  background: var(--jassas-dark-bg);
+  color: var(--jassas-dark-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:focus-within { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
   }
 }
 
