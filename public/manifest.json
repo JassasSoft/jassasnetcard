@@ -4,8 +4,8 @@
   "description": "نظام إدارة شبكات المايكروتك وطباعة كروت الإنترنت",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#eaf8ff",
-  "theme_color": "#2563eb",
+  "background_color": "#f2f6fb",
+  "theme_color": "#103b69",
   "orientation": "any",
   "icons": [
     {
