@@ -4,9 +4,9 @@ Last updated: 2026-12-07
 
 ## Current product audit
 - Full initial repository and UX audit: [docs/PRODUCT_UX_AUDIT_2026-12-07.md](./PRODUCT_UX_AUDIT_2026-12-07.md)
-- Audit commit: `35f4803599263ce7600d3c87031e2d8aa54b7b83`
-- Current phase: Phase 0 audit and guardrails completed; shared design foundation is next.
-- Important verified gaps: Admin displays hard-coded metrics and placeholder modules; MikroTik API intentionally fails closed with 503; core customer/agent/subscription/help/settings/activity routes are not present in the current route tree.
+- Latest source update: `05d960208ad1812313c5950a729a3dac29272c8b`
+- Current phase: Phase 0 audit completed; first shared-design and real-module implementation wave is in place. Visual/runtime verification and several business modules remain pending.
+- Verified current state: Admin overview is server-backed; customer/agent directory and finance ledger are read-only; billing, profile settings, Help Center and read-only MikroTik inventory routes now exist. MikroTik command POST remains fail-closed with 503. There is no separate agent table.
 - Do not mark unimplemented roadmap modules as done.
 
 ## Project identity
@@ -148,3 +148,12 @@ Last updated: 2026-12-07
 - PROPOSED: details still need approval.
 - PENDING: not implemented or not verified.
 - DONE: implemented and tested.
+
+
+## Implementation update — 2026-12-07
+- Shared design system applied to authentication, Dashboard, Card Vault, Card Studio and Admin: royal blue/gold, Cairo, light/dark surfaces, focus states and mobile zoom support.
+- Card Studio now has two true systems: normal cards are black-and-white only (simple/luxury), colored cards use separate color palettes/backgrounds/effects. Template library moved beneath the preview and duplicate mode selector removed.
+- Added real data-backed customer billing, profile settings, Help Center and read-only MikroTik inventory.
+- Added allowlisted Admin customer/agent directory and subscription/payment ledger. These are read-only until secure mutation and audit workflows are designed.
+- Remaining: complete English LTR integration, agent CRUD/role governance, payment approvals, secure RouterOS connection/command workflow, Rewards, Academy, activity logs, Studio renderer refactor, and full Android/print/runtime regression.
+- No public production promotion was initiated.
