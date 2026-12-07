@@ -13,6 +13,16 @@ Last updated: 2026-12-07 (initial full-product UX and architecture audit)
 - Recorded the complete findings, target information architecture, design-system specification, implementation phases and release gates in `docs/PRODUCT_UX_AUDIT_2026-12-07.md`.
 - Reviewed Vercel deployment records: recent Git deployments from `production` used `target: null` and the `git-production` preview alias. No manual production deployment or promotion was initiated.
 
+### Additional Supabase audit and first implementation pass
+- Inspected the connected Supabase project schema, RLS flags, public policies, migrations and Security Advisor.
+- Confirmed seven public tables have RLS enabled. The policy listing showed owner policies only on `card_design_templates`; all other table access must remain through server-only routes with explicit authenticated-user scoping.
+- Confirmed the five-argument card-batch RPC validates the version-1 snapshot and card/usernames, delegates idempotent charging, locks the saved batch, and rejects snapshot replacement. Its execute privilege is not granted to anon/authenticated roles.
+- Recorded one Supabase Auth warning: leaked-password protection is disabled. No Auth settings were changed.
+- Updated shared design tokens to a royal-blue/gold palette, made Cairo the global typeface, removed the global 18px mobile form override, and restored browser pinch-zoom by removing the viewport scale lock.
+- Applied the shared visual skin to authentication, customer Dashboard, Card Vault and Admin while preserving their existing data flows.
+- Replaced the Admin demo metrics and placeholder panels with a server-authorized aggregate endpoint and a live dashboard. The endpoint checks the authenticated user's UUID against `ADMIN_USER_IDS`, uses the server-only Supabase client, and returns counts only (no customer PII). The MikroTik integration remains explicitly marked paused.
+- Preview build for the current Admin skin commit is queued; TypeScript/build and Android visual verification are not yet confirmed.
+
 ### Current execution status
 - [x] Repository and route inventory.
 - [x] Initial product UX/architecture audit.
