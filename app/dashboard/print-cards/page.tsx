@@ -97,12 +97,12 @@ const DEFAULT_TEXT_STYLES = {
 };
 
 const CARD_DESIGN_TEMPLATES = [
-  { id: 'plain-paper', name: 'ورق نقي', note: 'عادي مبسط · أبيض ومساحات واضحة', category: 'plain-simple', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: 'plain', cardShape: 'rectangle', borderWidth: 1, borderColor: '#cbd5e1', accent: '#1e3a8a', textColor: '#172033', fontFamily: 'naskh' },
-  { id: 'plain-ink', name: 'حبر كلاسيكي', note: 'عادي مبسط · تباين أسود للطباعة', category: 'plain-simple', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: 'plain', cardShape: 'rectangle', borderWidth: 1, borderColor: '#64748b', accent: '#111827', textColor: '#111827', fontFamily: 'system' },
-  { id: 'plain-blueprint', name: 'مخطط أزرق', note: 'عادي مبسط · خطوط هندسية هادئة', category: 'plain-simple', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: 'plain', cardShape: 'square', borderWidth: 2, borderColor: '#2563eb', accent: '#1d4ed8', textColor: '#172554', fontFamily: 'sans' },
-  { id: 'plain-gold-frame', name: 'إطار ذهبي', note: 'عادي فاخر · إطار زخرفي ذهبي', category: 'plain-luxury', cardStyle: 'luxury', colorScheme: 'white-blue', cardEffect: '3d', cardShape: 'rectangle', borderWidth: 3, borderColor: '#c69c45', accent: '#b8892e', textColor: '#332817', fontFamily: 'kufi' },
-  { id: 'plain-noir', name: 'أسود ملكي', note: 'عادي فاخر · زخرفة أحادية راقية', category: 'plain-luxury', cardStyle: 'luxury', colorScheme: 'black-gold', cardEffect: 'shadow', cardShape: 'square', borderWidth: 2, borderColor: '#b9a16a', accent: '#b9a16a', textColor: '#fff8e7', fontFamily: 'serif' },
-  { id: 'plain-heritage', name: 'تراث أنيق', note: 'عادي فاخر · طابع عربي كلاسيكي', category: 'plain-luxury', cardStyle: 'luxury', colorScheme: 'white-blue', cardEffect: '3d', cardShape: 'rectangle', borderWidth: 3, borderColor: '#8b6b3e', accent: '#8b6b3e', textColor: '#382b1b', fontFamily: 'naskh' },
+  { id: 'plain-paper', name: 'ورق نقي', note: 'عادي مبسط · أبيض نقي وحبر أسود', category: 'plain-simple', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: 'plain', cardShape: 'rectangle', borderWidth: 1, borderColor: '#d1d5db', accent: '#111827', textColor: '#111827', fontFamily: 'naskh' },
+  { id: 'plain-ink', name: 'حبر كلاسيكي', note: 'عادي مبسط · تباين أحادي للطباعة', category: 'plain-simple', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: 'plain', cardShape: 'rectangle', borderWidth: 1, borderColor: '#111827', accent: '#111827', textColor: '#111827', fontFamily: 'system' },
+  { id: 'plain-blueprint', name: 'شبكة هندسية', note: 'عادي مبسط · تقسيمات وخطوط سوداء', category: 'plain-simple', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: 'plain', cardShape: 'square', borderWidth: 2, borderColor: '#111827', accent: '#111827', textColor: '#111827', fontFamily: 'sans' },
+  { id: 'plain-gold-frame', name: 'الإطار الملكي', note: 'عادي فاخر · إطار وزخرفة بالأبيض والأسود', category: 'plain-luxury', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: '3d', cardShape: 'rectangle', borderWidth: 3, borderColor: '#111827', accent: '#111827', textColor: '#111827', fontFamily: 'kufi' },
+  { id: 'plain-noir', name: 'أسود ملكي', note: 'عادي فاخر · حبر أسود على ورق أبيض', category: 'plain-luxury', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: 'shadow', cardShape: 'square', borderWidth: 2, borderColor: '#111827', accent: '#111827', textColor: '#111827', fontFamily: 'serif' },
+  { id: 'plain-heritage', name: 'تراث عربي', note: 'عادي فاخر · زخارف عربية أحادية اللون', category: 'plain-luxury', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: '3d', cardShape: 'rectangle', borderWidth: 3, borderColor: '#4b5563', accent: '#111827', textColor: '#111827', fontFamily: 'naskh' },
   { id: 'color-ocean', name: 'محيط هادئ', note: 'ملون مبسط · أزرق وتركواز', category: 'color-simple', cardStyle: 'three-color', colorScheme: 'blue-green', cardEffect: 'gradient', cardShape: 'rectangle', borderWidth: 1, borderColor: '#67e8f9', accent: '#67e8f9', textColor: '#ffffff', fontFamily: 'sans' },
   { id: 'color-sky', name: 'سماء صافية', note: 'ملون مبسط · أبيض وأزرق', category: 'color-simple', cardStyle: 'three-color', colorScheme: 'white-blue', cardEffect: 'gradient', cardShape: 'square', borderWidth: 1, borderColor: '#60a5fa', accent: '#2563eb', textColor: '#172033', fontFamily: 'system' },
   { id: 'color-emerald', name: 'زمرد منعش', note: 'ملون مبسط · أخضر متوازن', category: 'color-simple', cardStyle: 'three-color', colorScheme: 'green-gold', cardEffect: 'gradient', cardShape: 'rectangle', borderWidth: 2, borderColor: '#a3e635', accent: '#d9f99d', textColor: '#ffffff', fontFamily: 'arabic' },
@@ -465,10 +465,7 @@ export default function PrintCardsPage() {
   }, [user])
 
 
-  const currentTemplateCategory =
-    formData.cardStyle === 'plain' ? 'plain-simple' :
-    formData.cardStyle === 'luxury' ? 'plain-luxury' :
-    formData.cardStyle === 'three-color' ? 'color-simple' : 'color-luxury'
+  const currentTemplateCategory = templateCategory
 
   const createDesignSnapshot = (source: typeof formData) => ({
     cardStyle: source.cardStyle,
@@ -491,16 +488,25 @@ export default function PrintCardsPage() {
     textStyles: source.textStyles,
   })
 
-  const applyDesignSnapshot = (design: any, templateId: string) => {
+  const applyDesignSnapshot = (design: any, templateId: string, categoryOverride?: string) => {
     if (!design || typeof design !== 'object' || Array.isArray(design)) return
     const allowedStyles = ['plain', 'luxury', 'three-color', 'colored']
+    const resolvedCategory = categoryOverride || templateCategory
+    const isMonochromeCategory = resolvedCategory.startsWith('plain-')
+    const resolvedCardStyle = isMonochromeCategory
+      ? 'plain'
+      : resolvedCategory === 'color-simple'
+        ? 'three-color'
+        : resolvedCategory === 'color-luxury'
+          ? 'colored'
+          : (allowedStyles.includes(design.cardStyle) ? design.cardStyle : 'colored')
     const allowedSchemes = Object.keys(colorSchemes)
     const allowedEffects = ['plain', 'gradient', '3d', 'shadow', 'glow']
     const allowedShapes = ['rectangle', 'square']
     const allowedFonts = Object.keys(fontFamilies)
     setFormData((current) => ({
       ...current,
-      cardStyle: allowedStyles.includes(design.cardStyle) ? design.cardStyle : current.cardStyle,
+      cardStyle: resolvedCardStyle,
       colorScheme: allowedSchemes.includes(design.colorScheme) ? design.colorScheme : current.colorScheme,
       cardEffect: allowedEffects.includes(design.cardEffect) ? design.cardEffect : current.cardEffect,
       cardShape: allowedShapes.includes(design.cardShape) ? design.cardShape : current.cardShape,
@@ -520,6 +526,7 @@ export default function PrintCardsPage() {
       textStyles: sanitizeTextStyles(design.textStyles),
       cardBackgroundImage: current.cardBackgroundImage,
     }))
+    setTemplateCategory(resolvedCategory)
     setActiveDesignTemplate(templateId)
     setActiveField('cardStyle')
   }
@@ -605,7 +612,7 @@ export default function PrintCardsPage() {
   const getCardColors = (style: string, scheme: string) => {
   const base =
     style === "plain"
-      ? { bg: "#ffffff", accent: "#374151", text: "#111827", border: "#9ca3af" }
+      ? { bg: "#ffffff", accent: "#111827", text: "#111827", border: "#111827" }
       : style === "luxury"
       ? {
           bg: "linear-gradient(135deg, #071b3a 0%, #123f78 48%, #172b4d 75%, #8b6a28 100%)",
@@ -682,7 +689,7 @@ const fontFamilies: any = {
 
   const getCardBackgroundImage = (card: any) => {
     const layers: string[] = []
-    if (card.cardStyle === 'colored' && typeof card.cardBackgroundImage === 'string' &&
+    if (['colored', 'three-color'].includes(card.cardStyle) && typeof card.cardBackgroundImage === 'string' &&
       /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(card.cardBackgroundImage) &&
       card.cardBackgroundImage.length <= 200000) {
       layers.push('linear-gradient(rgba(7,17,38,0.38), rgba(7,17,38,0.38))')
@@ -966,21 +973,28 @@ const fontFamilies: any = {
     const c = card.colors
     let bg = c.bg
     const shapeStyle = getCardShapeStyle(card.cardShape)
-    let shadow = card.cardStyle === 'plain' ? 'none' : '0 10px 30px rgba(0,0,0,0.3)'
-    let border = card.cardStyle === 'plain' ? '1px solid #d1d5db' : card.borderWidth + 'px ' + card.borderStyle + ' ' + c.border
+    const monochrome = card.cardStyle === 'plain'
+    let shadow = monochrome ? 'none' : '0 10px 30px rgba(0,0,0,0.3)'
+    let border = monochrome ? '1px solid #111827' : card.borderWidth + 'px ' + card.borderStyle + ' ' + c.border
     let extraStyle: any = {}
-    if (card.cardStyle !== 'plain' && card.cardEffect === '3d') {
-      shadow = '0 20px 50px rgba(0,0,0,0.5), inset 0 2px 10px rgba(255,255,255,0.3), inset 0 -2px 10px rgba(0,0,0,0.2)'
-      border = (card.borderWidth + 2) + 'px ' + card.borderStyle + ' ' + c.accent
-    } else if (card.cardStyle !== 'plain' && card.cardEffect === 'shadow') {
-      shadow = '0 25px 60px rgba(0,0,0,0.6), 0 15px 40px rgba(0,0,0,0.4)'
-    } else if (card.cardStyle !== 'plain' && card.cardEffect === 'glow') {
+    if (card.cardEffect === '3d') {
+      shadow = monochrome
+        ? '0 5px 0 rgba(17,24,39,.14), inset 0 1px 0 #ffffff, inset 0 -2px 0 rgba(17,24,39,.12)'
+        : '0 20px 50px rgba(0,0,0,0.5), inset 0 2px 10px rgba(255,255,255,0.3), inset 0 -2px 10px rgba(0,0,0,0.2)'
+      border = (card.borderWidth + 2) + 'px ' + card.borderStyle + ' ' + (monochrome ? '#111827' : c.accent)
+    } else if (card.cardEffect === 'shadow') {
+      shadow = monochrome
+        ? '0 12px 28px rgba(17,24,39,.16), 0 3px 7px rgba(17,24,39,.08)'
+        : '0 25px 60px rgba(0,0,0,0.6), 0 15px 40px rgba(0,0,0,0.4)'
+    } else if (!monochrome && card.cardEffect === 'glow') {
       shadow = '0 0 30px ' + c.accent + ', 0 0 60px ' + c.accent + '88'
       border = (card.borderWidth + 2) + 'px ' + card.borderStyle + ' ' + c.accent
     }
-    if (isActive && card.cardStyle !== 'plain') {
-      shadow = '0 0 0 4px rgba(124,58,237,0.45), ' + shadow
-      extraStyle.transform = 'scale(1.02)'
+    if (isActive) {
+      shadow = monochrome
+        ? '0 0 0 3px rgba(17,24,39,.14), ' + shadow
+        : '0 0 0 4px rgba(23,79,134,.24), ' + shadow
+      extraStyle.transform = 'scale(1.01)'
     }
     const uploadedBackground = getCardBackgroundImage(card)
     const backgroundLayers = [uploadedBackground, bg].filter(
@@ -991,7 +1005,7 @@ const fontFamilies: any = {
       // Keep the solid fallback separate from layered gradients/images.
       // React warns when the background shorthand and backgroundImage are
       // updated together on the same element.
-      backgroundColor: card.cardStyle === 'plain' ? bg : '#1e3c72',
+      backgroundColor: monochrome ? '#ffffff' : '#1e3c72',
       backgroundImage: backgroundLayers.length ? backgroundLayers.join(', ') : undefined,
       backgroundSize: uploadedBackground ? 'cover, cover, 100% 100%' : undefined,
       backgroundPosition: uploadedBackground ? 'center, center, center' : undefined,
@@ -1311,14 +1325,14 @@ const fontFamilies: any = {
               <p>اختر نوع الكروت، ثم انتقل إلى التصميم أو تجهيز الطباعة.</p>
             </div>
             <div className="studio-entry-grid">
-              <button type="button" className="studio-entry-card studio-entry-plain" onClick={() => { setFormData(current => ({ ...current, cardStyle: 'plain' })); setStudioTask('design'); setStudioEntry('workspace') }}>
+              <button type="button" className="studio-entry-card studio-entry-plain" onClick={() => { setFormData(current => ({ ...current, cardStyle: 'plain', cardEffect: 'plain' })); setTemplateCategory('plain-simple'); setStudioTask('design'); setStudioEntry('workspace') }}>
                 <span className="studio-entry-art"><span><StudioIcon name="file" size={25} /></span><i>JASSAS NET</i><small>HOTSPOT VOUCHER</small></span>
                 <strong>الكروت العادية</strong>
                 <small>تصميم عملي واقتصادي، واضح وسهل القراءة</small>
                 <span className="studio-entry-features">قوالب بسيطة · خطوط واضحة · طباعة اقتصادية</span>
                 <b>اختيار الكروت العادية ←</b>
               </button>
-              <button type="button" className="studio-entry-card studio-entry-color" onClick={() => { setFormData(current => ({ ...current, cardStyle: 'colored' })); setStudioTask('design'); setStudioEntry('workspace') }}>
+              <button type="button" className="studio-entry-card studio-entry-color" onClick={() => { setFormData(current => ({ ...current, cardStyle: 'three-color' })); setTemplateCategory('color-simple'); setStudioTask('design'); setStudioEntry('workspace') }}>
                 <span className="studio-entry-art"><span><StudioIcon name="palette" size={25} /></span><i>JASSAS NET</i><small>PREMIUM HOTSPOT</small></span>
                 <strong>الكروت الملونة</strong>
                 <small>ألوان متناسقة وإطارات وتأثيرات فاخرة</small>
@@ -1331,10 +1345,10 @@ const fontFamilies: any = {
           <>
             <div className="studio-workspace-topline studio-card-type-switch" role="group" aria-label="اختيار فئة الكروت">
               <span className="studio-type-switch-label">فئة الكروت</span>
-              <button type="button" className={['plain','luxury'].includes(formData.cardStyle) ? 'is-active' : ''} aria-pressed={['plain','luxury'].includes(formData.cardStyle)} onClick={() => { setFormData(current => ({ ...current, cardStyle: 'plain' })); setTemplateCategory('plain-simple') }}>
+              <button type="button" className={['plain','luxury'].includes(formData.cardStyle) ? 'is-active' : ''} aria-pressed={['plain','luxury'].includes(formData.cardStyle)} onClick={() => { setFormData(current => ({ ...current, cardStyle: 'plain', cardEffect: 'plain' })); setTemplateCategory('plain-simple') }}>
                 <span aria-hidden="true"><StudioIcon name="file" size={20} /></span><strong>الكروت العادية</strong><small>بسيطة وفاخرة</small>
               </button>
-              <button type="button" className={['three-color','colored'].includes(formData.cardStyle) ? 'is-active' : ''} aria-pressed={['three-color','colored'].includes(formData.cardStyle)} onClick={() => { setFormData(current => ({ ...current, cardStyle: 'three-color' })); setTemplateCategory('color-simple') }}>
+              <button type="button" className={['three-color','colored'].includes(formData.cardStyle) ? 'is-active' : ''} aria-pressed={['three-color','colored'].includes(formData.cardStyle)} onClick={() => { setFormData(current => ({ ...current, cardStyle: 'three-color', cardEffect: 'gradient' })); setTemplateCategory('color-simple') }}>
                 <span aria-hidden="true"><StudioIcon name="palette" size={20} /></span><strong>الكروت الملونة</strong><small>مبسطة وفاخرة</small>
               </button>
             </div>
@@ -1691,7 +1705,7 @@ const fontFamilies: any = {
               ]).map((category) => (
                 <button key={category.id} type="button" role="tab" aria-selected={templateCategory === category.id}
                   className={templateCategory === category.id ? 'is-active' : ''}
-                  onClick={() => setTemplateCategory(category.id)}>
+                  onClick={() => { setTemplateCategory(category.id); setFormData((current) => ({ ...current, cardStyle: category.id.startsWith('plain-') ? 'plain' : category.id === 'color-simple' ? 'three-color' : 'colored', cardEffect: category.id === 'plain-simple' ? 'plain' : category.id === 'plain-luxury' ? (current.cardEffect === 'plain' ? '3d' : current.cardEffect) : category.id === 'color-simple' ? 'gradient' : (current.cardEffect === 'plain' ? '3d' : current.cardEffect) })) }}>
                   <span><StudioIcon name={STUDIO_ICON_BY_GLYPH[category.icon] || 'sparkles'} size={18} /></span><strong>{category.title}</strong><small>{category.sub}</small>
                 </button>
               ))}
@@ -1700,12 +1714,12 @@ const fontFamilies: any = {
               {CARD_DESIGN_TEMPLATES.filter((template) => template.category === templateCategory).map((template) => {
                 const selected = activeDesignTemplate === template.id
                 const swatches: Record<string,string> = {
-                  'plain-paper': 'linear-gradient(145deg,#fff 0 68%,#dbeafe)',
-                  'plain-ink': 'linear-gradient(145deg,#f8fafc,#cbd5e1 55%,#111827)',
-                  'plain-blueprint': 'linear-gradient(145deg,#eff6ff,#93c5fd 60%,#1d4ed8)',
-                  'plain-gold-frame': 'linear-gradient(145deg,#f8f4e8,#dfc58d 55%,#8b6b3e)',
-                  'plain-noir': 'linear-gradient(145deg,#020617,#1e293b 60%,#c6a65b)',
-                  'plain-heritage': 'linear-gradient(145deg,#f7f0df,#d7c29a 60%,#785a36)',
+                  'plain-paper': 'linear-gradient(145deg,#ffffff 0%,#f8fafc 72%,#e5e7eb 100%)',
+                  'plain-ink': 'linear-gradient(145deg,#ffffff 0%,#e5e7eb 52%,#111827 53%,#111827 56%,#ffffff 57%)',
+                  'plain-blueprint': 'linear-gradient(90deg,transparent 48%,#9ca3af 49%,#9ca3af 51%,transparent 52%),linear-gradient(0deg,#fff,#f3f4f6)',
+                  'plain-gold-frame': 'linear-gradient(145deg,#ffffff 0%,#f9fafb 100%)',
+                  'plain-noir': 'linear-gradient(145deg,#ffffff 0%,#d1d5db 100%)',
+                  'plain-heritage': 'linear-gradient(145deg,#ffffff 0%,#f3f4f6 100%)',
                   'color-ocean': 'linear-gradient(135deg,#075985,#0891b2,#67e8f9)',
                   'color-sky': 'linear-gradient(135deg,#fff,#bfdbfe,#2563eb)',
                   'color-emerald': 'linear-gradient(135deg,#064e3b,#65a30d,#d9f99d)',
@@ -1716,7 +1730,7 @@ const fontFamilies: any = {
                 return (
                   <button key={template.id} type="button" aria-pressed={selected}
                     className={'jassas-template-card' + (selected ? ' is-selected' : '')}
-                    onClick={() => applyDesignSnapshot(template, template.id)}>
+                    onClick={() => applyDesignSnapshot(template, template.id, template.category)}>
                     <span className="jassas-template-art" style={{ background: swatches[template.id] }}>
                       <span className="jassas-template-art-inner"><b>JASSAS NET</b><strong>86 123456</strong><small>INTERNET CARD</small></span>
                     </span>
@@ -1743,7 +1757,7 @@ const fontFamilies: any = {
                   {customTemplates.map((template) => (
                     <div className="jassas-saved-template" key={template.id}>
                       <button type="button" className="jassas-saved-template-apply"
-                        onClick={() => { applyDesignSnapshot(template.design, 'saved:' + template.id); setTemplateCategory(template.category) }}>
+                        onClick={() => applyDesignSnapshot(template.design, 'saved:' + template.id, template.category)}>
                         <span className="jassas-saved-template-icon">✦</span>
                         <span><strong>{template.name}</strong><small>{template.category === 'plain-simple' ? 'عادي مبسط' : template.category === 'plain-luxury' ? 'عادي فاخر' : template.category === 'color-simple' ? 'ملون مبسط' : 'ملون فاخر'}</small></span>
                         <b>تطبيق</b>
@@ -1761,14 +1775,14 @@ const fontFamilies: any = {
           <h3 id="studio-section-design" className="jassas-design-mode-heading">نمط التصميم</h3>
           <div className="jassas-design-mode-grid">
             {([
-              { value: 'plain', title: 'عادي مبسط', category: 'plain-simple', description: 'واضح واقتصادي للطباعة' },
-              { value: 'luxury', title: 'عادي فاخر', category: 'plain-luxury', description: 'إطارات وزخارف أحادية' },
-              { value: 'three-color', title: 'ملون مبسط', category: 'color-simple', description: 'ألوان قليلة ومتناسقة' },
-              { value: 'colored', title: 'ملون فاخر', category: 'color-luxury', description: 'تدرجات وتأثيرات كاملة' },
+              { category: 'plain-simple', cardStyle: 'plain', effect: 'plain', title: 'عادي مبسط', description: 'أبيض وأسود · واضح واقتصادي' },
+              { category: 'plain-luxury', cardStyle: 'plain', effect: '3d', title: 'عادي فاخر', description: 'أبيض وأسود · إطارات وزخارف بارزة' },
+              { category: 'color-simple', cardStyle: 'three-color', effect: 'gradient', title: 'ملون مبسط', description: 'ألوان متناسقة · طباعة عملية' },
+              { category: 'color-luxury', cardStyle: 'colored', effect: '3d', title: 'ملون فاخر', description: 'تدرجات وخلفيات وتأثيرات كاملة' },
             ] as const).map((mode) => (
-              <button key={mode.value} type="button" aria-pressed={formData.cardStyle === mode.value}
-                className={formData.cardStyle === mode.value ? 'is-active' : ''}
-                onClick={() => { setFormData((current) => ({ ...current, cardStyle: mode.value })); setTemplateCategory(mode.category); setActiveField('cardStyle') }}>
+              <button key={mode.category} type="button" aria-pressed={templateCategory === mode.category}
+                className={templateCategory === mode.category ? 'is-active' : ''}
+                onClick={() => { setFormData((current) => ({ ...current, cardStyle: mode.cardStyle, cardEffect: mode.effect })); setTemplateCategory(mode.category); setActiveField('cardStyle') }}>
                 <strong>{mode.title}</strong><small>{mode.description}</small>
               </button>
             ))}
@@ -1824,17 +1838,24 @@ const fontFamilies: any = {
             </InputRow>
           )}
 
-          {formData.cardStyle !== 'plain' && (
-          <InputRow activeField={activeField} label="التأثير" icon="✧" fieldId="cardEffect">
+          <InputRow activeField={activeField} label="تأثير الكرت" icon="✧" fieldId="cardEffect">
             <select value={formData.cardEffect} onChange={(e) => { setFormData({...formData, cardEffect: e.target.value}); setActiveField('cardEffect') }} style={{ flex: 1, padding: '10px', background: 'rgba(0,0,0,0.5)', border: '2px solid rgba(124,58,237,0.45)', borderRadius: '8px', color: '#fff', fontSize: '14px', textAlign: 'center' }}>
-              <option value="plain">عادي</option>
-              <option value="gradient">مدرج</option>
-              <option value="3d">3D</option>
-              <option value="shadow">مظل</option>
-              <option value="glow">موهج</option>
+              <option value="plain">بدون تأثير</option>
+              {formData.cardStyle === 'plain' ? (
+                <>
+                  <option value="3d">نقش بارز أحادي</option>
+                  <option value="shadow">ظل طباعي ناعم</option>
+                </>
+              ) : (
+                <>
+                  <option value="gradient">تدرج لوني</option>
+                  <option value="3d">عمق ثلاثي الأبعاد</option>
+                  <option value="shadow">ظل احترافي</option>
+                  <option value="glow">توهج لوني</option>
+                </>
+              )}
             </select>
           </InputRow>
-          )}
 
           <InputRow activeField={activeField} label="شكل الكرت" icon="▭" fieldId="cardShape">
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2,minmax(0,1fr))', gap: '8px', flex: 1 }}>
