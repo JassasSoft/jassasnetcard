@@ -17,8 +17,6 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
   themeColor: "#eaf8ff",
 }
 
@@ -39,7 +37,7 @@ export default function RootLayout({
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
         <meta name="theme-color" content="#eaf8ff" />
       </head>
-      <body style={{ margin: 0, padding: 0, background: "#f5f7fc" }}>
+      <body className="jassas-app-body" style={{ margin: 0, padding: 0 }}>
         {children}
         <InstallPrompt />
         <script
