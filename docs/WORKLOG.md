@@ -21,7 +21,7 @@ Last updated: 2026-12-07 (initial full-product UX and architecture audit)
 - Updated shared design tokens to a royal-blue/gold palette, made Cairo the global typeface, removed the global 18px mobile form override, and restored browser pinch-zoom by removing the viewport scale lock.
 - Applied the shared visual skin to authentication, customer Dashboard, Card Vault and Admin while preserving their existing data flows.
 - Replaced the Admin demo metrics and placeholder panels with a server-authorized aggregate endpoint and a live dashboard. The endpoint checks the authenticated user's UUID against `ADMIN_USER_IDS`, uses the server-only Supabase client, and returns counts only (no customer PII). The MikroTik integration remains explicitly marked paused.
-- Preview build for the current Admin skin commit is queued; TypeScript/build and Android visual verification are not yet confirmed.
+- Vercel preview build for Admin skin commit `958e2f661f898d1c207423c10ccfb2a5e0265fad` completed with state `READY` at `https://jassasnetcard-6p37ztlig-jassas-soft-pro.vercel.app` (preview target, not public production). Build logs confirmed optimized compilation, TypeScript, static page generation and build tracing. Android visual verification and authenticated Admin API runtime verification remain pending.
 
 ### Current execution status
 - [x] Repository and route inventory.
@@ -29,9 +29,9 @@ Last updated: 2026-12-07 (initial full-product UX and architecture audit)
 - [x] Authentication, admin authorization, Card Vault and card-batch API source review.
 - [x] MikroTik fail-closed behavior confirmed.
 - [x] Audit and phased redesign plan committed to GitHub.
-- [ ] Shared design-system implementation.
-- [ ] Auth and Dashboard redesign.
-- [ ] Admin data-source and role-aware redesign.
+- [x] Shared design tokens, global Cairo typography, focus-visible baseline and mobile zoom support.
+- [x] First visual rollout to authentication, Dashboard, Card Vault and Admin (pending Android visual approval).
+- [x] Replace Admin demo metrics/placeholders with a server-authorized aggregate API (pending authenticated runtime verification).
 - [ ] Missing business modules and their schema/RLS contracts.
 - [ ] Card Studio componentization and preview/PDF parity.
 - [ ] TypeScript, lint, production build and Android visual verification.
