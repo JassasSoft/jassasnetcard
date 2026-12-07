@@ -50,6 +50,11 @@ function DashboardIcon({
       "M8 20h8",
       "M12 16v4",
     ],
+    wallet: [
+      "M4 6.5A2.5 2.5 0 0 1 6.5 4H20v16H6.5A2.5 2.5 0 0 1 4 17.5Z",
+      "M4 8h16",
+      "M16 13h.01",
+    ],
     arrow: ["M5 12h14", "m12 5 7 7-7 7"],
     logout: ["M10 17l5-5-5-5", "M15 12H3", "M12 3h6a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3h-6"],
     clock: ["M12 8v4l3 2", "M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0Z"],
@@ -423,19 +428,39 @@ export default function DashboardPage() {
               </span>
             </button>
 
-            <article className="dashboard-action-card dashboard-router-card">
+            <button
+              type="button"
+              className="dashboard-action-card"
+              onClick={() => router.push("/dashboard/billing")}
+            >
+              <span className="dashboard-action-icon stat-icon-gold">
+                <DashboardIcon name="wallet" size={25} />
+              </span>
+              <span className="dashboard-action-copy">
+                <strong>الاشتراك والرصيد</strong>
+                <small>تابع رصيد الكروت وخطة الاشتراك وسجل المعاملات</small>
+              </span>
+              <span className="dashboard-action-arrow"><DashboardIcon name="arrow" size={19} /></span>
+            </button>
+
+            <button
+              type="button"
+              className="dashboard-action-card dashboard-router-card"
+              onClick={() => router.push("/dashboard/mikrotik")}
+            >
               <span className="dashboard-action-icon router-action-icon">
                 <DashboardIcon name="router" size={25} />
               </span>
               <span className="dashboard-action-copy">
-                <strong>تكامل MikroTik</strong>
-                <small>تحقق من إعداد الراوتر وربطه قبل اعتماد التوليد المباشر</small>
+                <strong>أجهزة MikroTik</strong>
+                <small>اعرض الأجهزة المحفوظة وحالة الاتصال الحالية</small>
                 <span className="dashboard-integration-status">
                   <DashboardIcon name="alert" size={14} />
-                  يحتاج إلى التحقق من الاتصال
+                  أوامر الربط متوقفة لحين اكتمال التفويض الآمن
                 </span>
               </span>
-            </article>
+              <span className="dashboard-action-arrow"><DashboardIcon name="arrow" size={19} /></span>
+            </button>
           </div>
         </section>
 
@@ -482,6 +507,14 @@ export default function DashboardPage() {
         >
           <DashboardIcon name="package" size={21} />
           <span>الخزنة</span>
+        </button>
+        <button
+          type="button"
+          className="dashboard-nav-item"
+          onClick={() => router.push("/dashboard/billing")}
+        >
+          <DashboardIcon name="wallet" size={21} />
+          <span>الاشتراك</span>
         </button>
         <button
           type="button"
