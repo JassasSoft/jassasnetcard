@@ -1325,14 +1325,14 @@ const fontFamilies: any = {
               <p>اختر نوع الكروت، ثم انتقل إلى التصميم أو تجهيز الطباعة.</p>
             </div>
             <div className="studio-entry-grid">
-              <button type="button" className="studio-entry-card studio-entry-plain" onClick={() => { setFormData(current => ({ ...current, cardStyle: 'plain', cardEffect: 'plain' })); setTemplateCategory('plain-simple'); setStudioTask('design'); setStudioEntry('workspace') }}>
+              <button type="button" className="studio-entry-card studio-entry-plain" onClick={() => { setFormData(current => ({ ...current, cardStyle: 'plain', cardEffect: 'plain' })); setTemplateCategory('plain-simple'); setActiveDesignTemplate(''); setStudioTask('design'); setStudioEntry('workspace') }}>
                 <span className="studio-entry-art"><span><StudioIcon name="file" size={25} /></span><i>JASSAS NET</i><small>HOTSPOT VOUCHER</small></span>
                 <strong>الكروت العادية</strong>
                 <small>أسود وأبيض فقط؛ واضح واقتصادي للطباعة</small>
                 <span className="studio-entry-features">حبر أسود · ورق أبيض · إطارات وزخارف أحادية</span>
                 <b>اختيار الكروت العادية ←</b>
               </button>
-              <button type="button" className="studio-entry-card studio-entry-color" onClick={() => { setFormData(current => ({ ...current, cardStyle: 'three-color' })); setTemplateCategory('color-simple'); setStudioTask('design'); setStudioEntry('workspace') }}>
+              <button type="button" className="studio-entry-card studio-entry-color" onClick={() => { setFormData(current => ({ ...current, cardStyle: 'three-color' })); setTemplateCategory('color-simple'); setActiveDesignTemplate(''); setStudioTask('design'); setStudioEntry('workspace') }}>
                 <span className="studio-entry-art"><span><StudioIcon name="palette" size={25} /></span><i>JASSAS NET</i><small>PREMIUM HOTSPOT</small></span>
                 <strong>الكروت الملونة</strong>
                 <small>ألوان كاملة وخلفيات وتدرجات وتأثيرات متنوعة</small>
@@ -1345,10 +1345,10 @@ const fontFamilies: any = {
           <>
             <div className="studio-workspace-topline studio-card-type-switch" role="group" aria-label="اختيار فئة الكروت">
               <span className="studio-type-switch-label">فئة الكروت</span>
-              <button type="button" className={['plain','luxury'].includes(formData.cardStyle) ? 'is-active' : ''} aria-pressed={['plain','luxury'].includes(formData.cardStyle)} onClick={() => { setFormData(current => ({ ...current, cardStyle: 'plain', cardEffect: 'plain' })); setTemplateCategory('plain-simple') }}>
+              <button type="button" className={['plain','luxury'].includes(formData.cardStyle) ? 'is-active' : ''} aria-pressed={['plain','luxury'].includes(formData.cardStyle)} onClick={() => { setFormData(current => ({ ...current, cardStyle: 'plain', cardEffect: 'plain' })); setTemplateCategory('plain-simple'); setActiveDesignTemplate('') }}>
                 <span aria-hidden="true"><StudioIcon name="file" size={20} /></span><strong>الكروت العادية</strong><small>أسود وأبيض</small>
               </button>
-              <button type="button" className={['three-color','colored'].includes(formData.cardStyle) ? 'is-active' : ''} aria-pressed={['three-color','colored'].includes(formData.cardStyle)} onClick={() => { setFormData(current => ({ ...current, cardStyle: 'three-color', cardEffect: 'gradient' })); setTemplateCategory('color-simple') }}>
+              <button type="button" className={['three-color','colored'].includes(formData.cardStyle) ? 'is-active' : ''} aria-pressed={['three-color','colored'].includes(formData.cardStyle)} onClick={() => { setFormData(current => ({ ...current, cardStyle: 'three-color', cardEffect: 'gradient' })); setTemplateCategory('color-simple'); setActiveDesignTemplate('') }}>
                 <span aria-hidden="true"><StudioIcon name="palette" size={20} /></span><strong>الكروت الملونة</strong><small>ألوان كاملة</small>
               </button>
             </div>
@@ -1502,7 +1502,7 @@ const fontFamilies: any = {
               ]).map((category) => (
                 <button key={category.id} type="button" role="tab" aria-selected={templateCategory === category.id}
                   className={templateCategory === category.id ? 'is-active' : ''}
-                  onClick={() => { setTemplateCategory(category.id); setFormData((current) => ({ ...current, cardStyle: category.id.startsWith('plain-') ? 'plain' : category.id === 'color-simple' ? 'three-color' : 'colored', cardEffect: category.id === 'plain-simple' ? 'plain' : category.id === 'plain-luxury' ? '3d' : category.id === 'color-simple' ? 'gradient' : '3d' })) }}>
+                  onClick={() => { setTemplateCategory(category.id); setActiveDesignTemplate(''); setFormData((current) => ({ ...current, cardStyle: category.id.startsWith('plain-') ? 'plain' : category.id === 'color-simple' ? 'three-color' : 'colored', cardEffect: category.id === 'plain-simple' ? 'plain' : category.id === 'plain-luxury' ? '3d' : category.id === 'color-simple' ? 'gradient' : '3d' })) }}>
                   <span><StudioIcon name={STUDIO_ICON_BY_GLYPH[category.icon] || 'sparkles'} size={18} /></span><strong>{category.title}</strong><small>{category.sub}</small>
                 </button>
               ))}
