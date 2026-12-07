@@ -396,6 +396,36 @@ export default function DashboardPage() {
           <div className="dashboard-action-grid">
             <button
               type="button"
+              className="dashboard-action-card"
+              onClick={() => router.push("/dashboard/settings")}
+            >
+              <span className="dashboard-action-icon">
+                <DashboardIcon name="shield" size={25} />
+              </span>
+              <span className="dashboard-action-copy">
+                <strong>إعدادات الحساب</strong>
+                <small>حدّث الاسم ورقم الهاتف وراجع بيانات حسابك</small>
+              </span>
+              <span className="dashboard-action-arrow"><DashboardIcon name="arrow" size={19} /></span>
+            </button>
+
+            <button
+              type="button"
+              className="dashboard-action-card"
+              onClick={() => router.push("/dashboard/help")}
+            >
+              <span className="dashboard-action-icon stat-icon-gold">
+                <DashboardIcon name="spark" size={25} />
+              </span>
+              <span className="dashboard-action-copy">
+                <strong>مركز المساعدة</strong>
+                <small>إرشادات التصميم والطباعة والرصيد والاتصال</small>
+              </span>
+              <span className="dashboard-action-arrow"><DashboardIcon name="arrow" size={19} /></span>
+            </button>
+
+            <button
+              type="button"
               className="dashboard-action-card dashboard-action-primary"
               onClick={() => router.push("/dashboard/print-cards")}
             >
