@@ -4,7 +4,7 @@ Last updated: 2026-12-07
 
 ## Current product audit
 - Full initial repository and UX audit: [docs/PRODUCT_UX_AUDIT_2026-12-07.md](./PRODUCT_UX_AUDIT_2026-12-07.md)
-- Latest source update: `05d960208ad1812313c5950a729a3dac29272c8b`
+- Latest source update: `474ac58598715158fac3cef7f02385d18a7533d2`
 - Current phase: Phase 0 audit completed; first shared-design and real-module implementation wave is in place. Visual/runtime verification and several business modules remain pending.
 - Verified current state: Admin overview is server-backed; customer/agent directory and finance ledger are read-only; billing, profile settings, Help Center and read-only MikroTik inventory routes now exist. MikroTik command POST remains fail-closed with 503. There is no separate agent table.
 - Do not mark unimplemented roadmap modules as done.
@@ -157,3 +157,6 @@ Last updated: 2026-12-07
 - Added allowlisted Admin customer/agent directory and subscription/payment ledger. These are read-only until secure mutation and audit workflows are designed.
 - Remaining: complete English LTR integration, agent CRUD/role governance, payment approvals, secure RouterOS connection/command workflow, Rewards, Academy, activity logs, Studio renderer refactor, and full Android/print/runtime regression.
 - No public production promotion was initiated.
+
+- Shared brand layer is now isolated in `app/styles/design-system.css`, imported after legacy base styles.
+- Latest verified Vercel preview for implementation commit `474ac58598715158fac3cef7f02385d18a7533d2` reached READY; public production was not promoted.
