@@ -66,7 +66,7 @@ export default function AdminFinancePage() {
           <article><span>الاشتراكات</span><strong>{nf.format(data.subscriptions.length)}</strong></article>
           <article><span>المعاملات</span><strong>{nf.format(data.transactions.length)}</strong></article>
           <article><span>المعاملات المعلقة</span><strong>{nf.format(pending)}</strong></article>
-          <article><span>إجمالي المبالغ المسجلة</span><strong>{money.format(totalAmount)} <small>SDG</small></strong></article>
+          <article><span>إجمالي آخر 200 معاملة</span><strong>{money.format(totalAmount)} <small>SDG</small></strong></article>
         </section>}
         <section className="admin-finance-panel">
           <div className="admin-finance-tabs" role="tablist" aria-label="السجلات المالية">
@@ -89,7 +89,7 @@ export default function AdminFinancePage() {
             </article>})}</div>
           )}
         </section>
-        <p className="admin-finance-note">هذه الشاشة للعرض والمراجعة فقط. اعتماد الدفعات أو تعديل الاشتراكات لن يُفعّل قبل إضافة مسار موافقات وتدقيق مالي آمن.</p>
+        <p className="admin-finance-note">تعرض هذه الشاشة أحدث 200 اشتراك و200 معاملة كحد أقصى. إجمالي المبالغ محسوب من المعاملات المعروضة فقط. اعتماد الدفعات أو تعديل الاشتراكات لن يُفعّل قبل إضافة مسار موافقات وتدقيق مالي آمن.</p>
       </div>
     </main>
   )
