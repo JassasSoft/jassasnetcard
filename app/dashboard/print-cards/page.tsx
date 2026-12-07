@@ -155,6 +155,63 @@ const sanitizeTextStyles = (value: unknown) => {
   ) as typeof DEFAULT_TEXT_STYLES;
 };
 
+type StudioIconName =
+  | 'network' | 'number' | 'clock' | 'wallet' | 'text' | 'palette' | 'type'
+  | 'printer' | 'history' | 'user' | 'check' | 'data' | 'coin' | 'package'
+  | 'image' | 'sparkles' | 'phone' | 'frame' | 'ruler' | 'zap' | 'file' | 'layers'
+
+const STUDIO_ICON_BY_GLYPH: Record<string, StudioIconName> = {
+  '◎': 'network', '№': 'number', '◷': 'clock', '◴': 'clock', '▤': 'wallet',
+  'Aa': 'text', '◈': 'palette', 'T': 'type', '▣': 'printer', '◫': 'history',
+  '◉': 'user', '✓': 'check', '▦': 'data', '¤': 'coin', '▧': 'image',
+  '✧': 'sparkles', '▭': 'phone', '⌁': 'ruler', 'ϟ': 'zap', '♛': 'layers',
+  '✦': 'sparkles',
+}
+
+const STUDIO_ICON_PATHS: Record<StudioIconName, string> = {
+  network: 'M12 2a10 10 0 1 0 0 20a10 10 0 0 0 0-20 M2 12h20 M12 2a15 15 0 0 1 0 20 M12 2a15 15 0 0 0 0 20',
+  number: 'M10 3L8 21 M16 3l-2 18 M4 9h16 M3 15h16',
+  clock: 'M12 8v4l3 2 M22 12a10 10 0 1 1-20 0a10 10 0 0 1 20 0',
+  wallet: 'M3 6.5A2.5 2.5 0 0 1 5.5 4H20v16H5.5A2.5 2.5 0 0 1 3 17.5z M3 8h17 M16 13h4',
+  text: 'M4 7V4h16v3 M12 4v16 M8 20h8',
+  palette: 'M12 3a9 9 0 1 0 0 18h1.2a2 2 0 0 0 1.5-3.3a1.8 1.8 0 0 1 1.4-3h1A4.9 4.9 0 0 0 12 3z M7.5 10h.01 M10 7.5h.01 M14 7.5h.01 M16.5 10h.01',
+  type: 'M4 20L12 4l8 16 M7 14h10',
+  printer: 'M6 9V3h12v6 M6 18H4V9h16v9h-2 M8 14h8v7H8z',
+  history: 'M3 12a9 9 0 1 0 2.6-6.4L3 8 M3 3v5h5 M12 7v5l3 2',
+  user: 'M12 12a4 4 0 1 0 0-8a4 4 0 0 0 0 8 M4 21c.8-4 3.5-6 8-6s7.2 2 8 6',
+  check: 'M5 12l4 4L19 6',
+  data: 'M4 5c0-3 16-3 16 0v14c0 3-16 3-16 0z M4 5c0 3 16 3 16 0 M4 12c0 3 16 3 16 0',
+  coin: 'M12 2v20 M17 5H9a3 3 0 0 0 0 6h6a3 3 0 0 1 0 6H6',
+  package: 'M3 7l9-4 9 4-9 4z M3 7v10l9 4 9-4V7 M12 11v10',
+  image: 'M4 4h16v16H4z M8 10a2 2 0 1 0 0-4a2 2 0 0 0 0 4 M4 16l5-5 4 4 3-3 4 4',
+  sparkles: 'M12 3l1.5 5.5L19 10l-5.5 1.5L12 17l-1.5-5.5L5 10l5.5-1.5z M19 15l.7 2.3L22 18l-2.3.7L19 21l-.7-2.3L16 18l2.3-.7z',
+  phone: 'M7 2h10v20H7z M10 18h4',
+  frame: 'M4 4h16v16H4z M8 8h8v8H8z',
+  ruler: 'M3 7l4-4 14 14-4 4z M7 7l2 2 M11 11l2 2 M15 15l2 2',
+  zap: 'M13 2L4 13h7l-1 9 10-12h-7z',
+  file: 'M6 3h9l5 5v13H6z M14 3v6h6',
+  layers: 'M12 3l9 5-9 5-9-5z M3 12l9 5 9-5 M3 16l9 5 9-5',
+}
+
+function StudioIcon({ name, size = 18 }: { name: StudioIconName; size?: number }) {
+  return (
+    <svg
+      aria-hidden="true"
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      focusable="false"
+    >
+      <path d={STUDIO_ICON_PATHS[name]} />
+    </svg>
+  )
+}
+
 type InputRowProps = { label: string; children: ReactNode; icon?: string; fieldId?: string; activeField: string }
 
 function InputRow({ label, children, icon = '', fieldId = '', activeField }: InputRowProps) {
@@ -180,7 +237,7 @@ function InputRow({ label, children, icon = '', fieldId = '', activeField }: Inp
         {children}
       </div>
       <div style={{ color: activeField === fieldId ? '#FFD700' : '#e2e8f0', fontWeight: 'bold', fontSize: '14px', whiteSpace: 'nowrap', display: 'flex', alignItems: 'center', gap: '6px', minWidth: '120px', justifyContent: 'flex-end' }}>
-        {icon && <span style={{ fontSize: '16px' }}>{icon}</span>}
+        {icon && <span className="studio-row-icon"><StudioIcon name={STUDIO_ICON_BY_GLYPH[icon] || 'sparkles'} size={16} /></span>}
         {label}
       </div>
     </div>
@@ -1255,14 +1312,14 @@ const fontFamilies: any = {
             </div>
             <div className="studio-entry-grid">
               <button type="button" className="studio-entry-card studio-entry-plain" onClick={() => { setFormData(current => ({ ...current, cardStyle: 'plain' })); setStudioTask('design'); setStudioEntry('workspace') }}>
-                <span className="studio-entry-art"><span>▤</span><i>JASSAS NET</i><small>HOTSPOT VOUCHER</small></span>
+                <span className="studio-entry-art"><span><StudioIcon name="file" size={25} /></span><i>JASSAS NET</i><small>HOTSPOT VOUCHER</small></span>
                 <strong>الكروت العادية</strong>
                 <small>تصميم عملي واقتصادي، واضح وسهل القراءة</small>
                 <span className="studio-entry-features">قوالب بسيطة · خطوط واضحة · طباعة اقتصادية</span>
                 <b>اختيار الكروت العادية ←</b>
               </button>
               <button type="button" className="studio-entry-card studio-entry-color" onClick={() => { setFormData(current => ({ ...current, cardStyle: 'colored' })); setStudioTask('design'); setStudioEntry('workspace') }}>
-                <span className="studio-entry-art"><span>✦</span><i>JASSAS NET</i><small>PREMIUM HOTSPOT</small></span>
+                <span className="studio-entry-art"><span><StudioIcon name="palette" size={25} /></span><i>JASSAS NET</i><small>PREMIUM HOTSPOT</small></span>
                 <strong>الكروت الملونة</strong>
                 <small>ألوان متناسقة وإطارات وتأثيرات فاخرة</small>
                 <span className="studio-entry-features">تدرجات · زخارف · قوالب ملونة</span>
@@ -1275,10 +1332,10 @@ const fontFamilies: any = {
             <div className="studio-workspace-topline studio-card-type-switch" role="group" aria-label="اختيار فئة الكروت">
               <span className="studio-type-switch-label">فئة الكروت</span>
               <button type="button" className={['plain','luxury'].includes(formData.cardStyle) ? 'is-active' : ''} aria-pressed={['plain','luxury'].includes(formData.cardStyle)} onClick={() => { setFormData(current => ({ ...current, cardStyle: 'plain' })); setTemplateCategory('plain-simple') }}>
-                <span aria-hidden="true">▤</span><strong>الكروت العادية</strong><small>بسيطة وفاخرة</small>
+                <span aria-hidden="true"><StudioIcon name="file" size={20} /></span><strong>الكروت العادية</strong><small>بسيطة وفاخرة</small>
               </button>
               <button type="button" className={['three-color','colored'].includes(formData.cardStyle) ? 'is-active' : ''} aria-pressed={['three-color','colored'].includes(formData.cardStyle)} onClick={() => { setFormData(current => ({ ...current, cardStyle: 'three-color' })); setTemplateCategory('color-simple') }}>
-                <span aria-hidden="true">✦</span><strong>الكروت الملونة</strong><small>مبسطة وفاخرة</small>
+                <span aria-hidden="true"><StudioIcon name="palette" size={20} /></span><strong>الكروت الملونة</strong><small>مبسطة وفاخرة</small>
               </button>
             </div>
                     {studioTask === 'design' && <>
@@ -1393,7 +1450,7 @@ const fontFamilies: any = {
               aria-current={activeStudioSection === section.id ? 'location' : undefined}
               onClick={() => goToStudioStep(section.id)}
             >
-              <span aria-hidden="true">{section.icon}</span>
+              <span className="studio-section-icon" aria-hidden="true"><StudioIcon name={STUDIO_ICON_BY_GLYPH[section.icon] || 'sparkles'} size={15} /></span>
               <span>{section.label}</span>
             </button>
           ))}
@@ -1635,7 +1692,7 @@ const fontFamilies: any = {
                 <button key={category.id} type="button" role="tab" aria-selected={templateCategory === category.id}
                   className={templateCategory === category.id ? 'is-active' : ''}
                   onClick={() => setTemplateCategory(category.id)}>
-                  <span>{category.icon}</span><strong>{category.title}</strong><small>{category.sub}</small>
+                  <span><StudioIcon name={STUDIO_ICON_BY_GLYPH[category.icon] || 'sparkles'} size={18} /></span><strong>{category.title}</strong><small>{category.sub}</small>
                 </button>
               ))}
             </div>
