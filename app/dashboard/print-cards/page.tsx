@@ -162,6 +162,7 @@ function InputRow({ label, children, icon = '', fieldId = '', activeField }: Inp
     <div
       id={fieldId ? `studio-field-${fieldId}` : undefined}
       className="print-cards-row"
+      data-field={fieldId || undefined}
       style={{
         display: 'flex',
         alignItems: 'center',
@@ -261,15 +262,15 @@ export default function PrintCardsPage() {
     (DEFAULT_TEXT_STYLES as any)[selectedTextStyleKey]
 
   const studioSectionSteps = [
-    { id: 'identity', label: 'الهوية', icon: '🌐', target: 'studio-field-profile' },
-    { id: 'numbers', label: 'الأرقام', icon: '🔢', target: 'studio-field-prefix' },
-    { id: 'duration', label: 'الصلاحية', icon: '⏱️', target: 'studio-field-validity' },
-    { id: 'time', label: 'الوقت والسعر', icon: '💳', target: 'studio-field-cardTime' },
-    { id: 'content', label: 'النصوص', icon: '✍️', target: 'studio-field-customMessage' },
-    { id: 'design', label: 'التصميم', icon: '🎨', target: 'studio-section-design' },
-    { id: 'typography', label: 'الخطوط', icon: '🔤', target: 'studio-section-typography' },
-    { id: 'print', label: 'الطباعة', icon: '🖨️', target: 'studio-field-count' },
-    { id: 'history', label: 'السجل', icon: '🗂️', target: 'batch-history-heading' },
+    { id: 'identity', label: 'الهوية', icon: '◎', target: 'studio-field-profile' },
+    { id: 'numbers', label: 'الأرقام', icon: '№', target: 'studio-field-prefix' },
+    { id: 'duration', label: 'الصلاحية', icon: '◷', target: 'studio-field-validity' },
+    { id: 'time', label: 'الوقت والسعر', icon: '▤', target: 'studio-field-cardTime' },
+    { id: 'content', label: 'النصوص', icon: 'Aa', target: 'studio-field-customMessage' },
+    { id: 'design', label: 'التصميم', icon: '◈', target: 'studio-section-design' },
+    { id: 'typography', label: 'الخطوط', icon: 'T', target: 'studio-section-typography' },
+    { id: 'print', label: 'الطباعة', icon: '▣', target: 'studio-field-count' },
+    { id: 'history', label: 'السجل', icon: '◫', target: 'batch-history-heading' },
   ] as const
 
   const goToStudioStep = (stepId: string) => {
@@ -1168,7 +1169,7 @@ const fontFamilies: any = {
             ${card.cardStyle !== 'plain' ? `<div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%) rotate(-25deg); width:95%; text-align:center; font-size:16px; line-height:1.8; font-weight:900; color:${c.accent}; opacity:0.12; pointer-events:none; z-index:0;">جساس نت كرت<br>JASSAS NET CARD</div>` : ''}
         <div style="grid-area:header; display:flex; justify-content:space-between; align-items:center; position:relative; z-index:1; min-width:0; margin-bottom:0;">
           <div style="flex:1; background:${c.panelAlt}; border-radius:12px; padding:10px 15px; text-align:center; border:${card.cardStyle === 'plain' ? '0' : card.borderWidth + 'px ' + card.borderStyle + ' ' + card.borderColor}; margin-right:${card.qrEnabled || card.rechargeText ? '10px' : '0'}; box-shadow:${card.cardStyle === 'plain' ? 'none' : 'inset 0 2px 10px rgba(0,0,0,0.2)'};">
-            <div style="font-size:${card.labelFontSize}px; color:${card.labelColor}; opacity:0.9; margin-bottom:4px;">${card.cardStyle === 'plain' ? 'الشبكة' : '🌐 الشبكة'}</div>
+            <div style="font-size:${card.labelFontSize}px; color:${card.labelColor}; opacity:0.9; margin-bottom:4px;">${card.cardStyle === 'plain' ? 'الشبكة' : '◎ الشبكة'}</div>
             ${card.textStyles?.network?.show !== false ? `<div style="${getCardTextCss(card, 'network')}font-weight:bold;line-height:1.2;text-shadow:0 3px 10px rgba(0,0,0,0.4);">${escapeHtml(card.network)}</div>` : ''}
           </div>
           ${(card.qrEnabled || card.rechargeText) ? `<div style="display:flex; flex-direction:column; gap:6px; flex-shrink:0;">
@@ -1186,19 +1187,19 @@ const fontFamilies: any = {
         </div>
         <div style="grid-area:info; min-width:0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: ${card.infoFontSize}px;">
           <div style="background: ${c.panel}; padding: 8px; border-radius: 10px; text-align: center; border: 1px solid ${c.accent};">
-            <div style="font-size: ${card.labelFontSize}px; color: ${card.labelColor}; margin-bottom: 3px;">⏱️ الصلاحية</div>
+            <div style="font-size: ${card.labelFontSize}px; color: ${card.labelColor}; margin-bottom: 3px;">◷ الصلاحية</div>
             ${card.textStyles?.validity?.show !== false ? `<div style="${getCardTextCss(card, 'validity')}font-weight:bold;">${escapeHtml(card.validity)}</div>` : ''}
           </div>
           <div style="background: ${c.panel}; padding: 8px; border-radius: 10px; text-align: center; border: 1px solid ${c.accent};">
-            <div style="font-size: ${card.labelFontSize}px; color: ${card.labelColor}; margin-bottom: 3px;">⏰ الوقت</div>
+            <div style="font-size: ${card.labelFontSize}px; color: ${card.labelColor}; margin-bottom: 3px;">◴ الوقت</div>
             ${card.textStyles?.time?.show !== false ? `<div style="${getCardTextCss(card, 'time')}font-weight:bold;">${escapeHtml(card.cardTime)}</div>` : ''}
           </div>
           <div style="background: ${c.panel}; padding: 8px; border-radius: 10px; text-align: center; border: 1px solid ${c.accent};">
-            <div style="font-size: ${card.labelFontSize}px; color: ${card.labelColor}; margin-bottom: 3px;">💾 البيانات</div>
+            <div style="font-size: ${card.labelFontSize}px; color: ${card.labelColor}; margin-bottom: 3px;">▦ البيانات</div>
             ${card.textStyles?.data?.show !== false ? `<div style="${getCardTextCss(card, 'data')}font-weight:bold;">${escapeHtml(card.dataPackage)}</div>` : ''}
           </div>
           <div style="background: ${c.panel}; padding: 8px; border-radius: 10px; text-align: center; border: 1px solid ${c.accent};">
-            <div style="font-size: ${card.labelFontSize}px; color: ${card.labelColor}; margin-bottom: 3px;">💰 السعر</div>
+            <div style="font-size: ${card.labelFontSize}px; color: ${card.labelColor}; margin-bottom: 3px;">¤ السعر</div>
             ${card.textStyles?.price?.show !== false ? `<div style="${getCardTextCss(card, 'price')}font-weight:bold;">${escapeHtml(card.price)}</div>` : ''}
           </div>
         </div>
@@ -1280,39 +1281,6 @@ const fontFamilies: any = {
                 <span aria-hidden="true">✦</span><strong>الكروت الملونة</strong><small>مبسطة وفاخرة</small>
               </button>
             </div>
-        <nav className="studio-workspace-tabs" aria-label="مساحة العمل">
-          <button type="button" className={studioTask === 'design' ? 'is-active' : ''} onClick={() => { setStudioTask('design'); goToStudioStep('identity') }}><span>🎨</span><strong>التصميم</strong><small>القوالب والألوان والخطوط</small></button>
-          <button type="button" className={studioTask === 'print' ? 'is-active' : ''} onClick={() => { setStudioTask('print'); goToStudioStep('print') }}><span>🖨️</span><strong>الطباعة</strong><small>المقاسات والتوزيع وملف PDF</small></button>
-        </nav>
-
-        <div className="studio-stepper-wrap" hidden={studioTask === 'print'}>
-          <nav className="studio-section-nav" aria-label="خطوات إعداد تصميم الكرت">
-          {studioSectionSteps.map((section) => (
-            <button
-              key={section.id}
-              type="button"
-              className={`studio-section-tab${activeStudioSection === section.id ? ' is-active' : ''}`}
-              aria-current={activeStudioSection === section.id ? 'location' : undefined}
-              onClick={() => goToStudioStep(section.id)}
-            >
-              <span aria-hidden="true">{section.icon}</span>
-              <span>{section.label}</span>
-            </button>
-          ))}
-          </nav>
-          <div className="studio-step-controls">
-            <button type="button" onClick={() => {
-              const index = studioSectionSteps.findIndex((item) => item.id === activeStudioSection)
-              goToStudioStep(studioSectionSteps[Math.max(0, index - 1)].id)
-            }} disabled={activeStudioSection === studioSectionSteps[0].id}>السابق</button>
-            <span>{Math.max(1, studioSectionSteps.findIndex((item) => item.id === activeStudioSection) + 1)} / {studioSectionSteps.length}</span>
-            <button type="button" onClick={() => {
-              const index = studioSectionSteps.findIndex((item) => item.id === activeStudioSection)
-              goToStudioStep(studioSectionSteps[Math.min(studioSectionSteps.length - 1, index + 1)].id)
-            }} disabled={activeStudioSection === studioSectionSteps[studioSectionSteps.length - 1].id}>التالي ←</button>
-          </div>
-        </div>
-
                     {studioTask === 'design' && <>
         {/* المعاينة الديناميكية - تظهر في وضع التصميم فقط */}
         <div ref={previewRef} className="print-cards-preview studio-preview-dock" style={{
@@ -1325,7 +1293,7 @@ const fontFamilies: any = {
           <div className="studio-preview-toolbar" style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', marginBottom: '6px' }}>
             <div style={{ display: 'flex', gap: '8px' }}>
               <button onClick={() => { void exportSamplePDF() }} style={{ padding: '8px 15px', background: 'linear-gradient(135deg, #2563eb, #7c3aed)', color: '#0f172a', border: 'none', borderRadius: '8px', fontSize: '13px', fontWeight: 'bold', cursor: 'pointer', boxShadow: '0 4px 15px rgba(37,99,235,0.30)' }}>
-                📄 عينة PDF
+                ▤ عينة PDF
               </button>
             </div>
           </div>
@@ -1334,7 +1302,7 @@ const fontFamilies: any = {
               {previewCard.cardStyle !== 'plain' && <div aria-hidden="true" style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%) rotate(-25deg)', width: '95%', textAlign: 'center', fontSize: '16px', opacity: 0.12, fontWeight: 900, whiteSpace: 'normal', lineHeight: 1.8, pointerEvents: 'none', zIndex: 0, color: previewCard.colors.accent }}>جساس نت كرت<br />JASSAS NET CARD</div>}
               <div style={{ gridArea: 'header', minWidth: 0, display: 'flex', justifyContent: 'space-between', alignItems: 'center', position: 'relative', zIndex: 1, marginBottom: 0 }}>
                 <div style={{ flex: 1, background: previewCard.colors.panelAlt, backdropFilter: 'blur(10px)', borderRadius: '12px', padding: '10px 15px', textAlign: 'center', border: previewCard.cardStyle === 'plain' ? '0' : previewCard.borderWidth + 'px ' + previewCard.borderStyle + ' ' + previewCard.borderColor, marginRight: (previewCard.qrEnabled || previewCard.rechargeText) ? '10px' : '0', boxShadow: previewCard.cardStyle === 'plain' ? 'none' : 'inset 0 2px 10px rgba(0,0,0,0.2)' }}>
-                  <div style={{ fontSize: previewCard.labelFontSize + 'px', color: previewCard.labelColor, opacity: 0.9, marginBottom: '4px' }}>{previewCard.cardStyle === 'plain' ? 'الشبكة' : '🌐 الشبكة'}</div>
+                  <div style={{ fontSize: previewCard.labelFontSize + 'px', color: previewCard.labelColor, opacity: 0.9, marginBottom: '4px' }}>{previewCard.cardStyle === 'plain' ? 'الشبكة' : '◎ الشبكة'}</div>
                   {previewCard.textStyles?.network?.show !== false && <h3 style={{ margin: 0, fontWeight: 'bold', lineHeight: 1.2, textShadow: '0 3px 10px rgba(0,0,0,0.4)', ...getCardTextStyle(previewCard, 'network') }}>{previewCard.network}</h3>}
                 </div>
                 {(previewCard.qrEnabled || previewCard.rechargeText) && (
@@ -1353,24 +1321,24 @@ const fontFamilies: any = {
                 )}
               </div>
               <div style={{ gridArea: 'username', minWidth: 0, alignSelf: 'stretch', background: previewCard.colors.panel, backdropFilter: 'blur(10px)', borderRadius: '12px', padding: '10px 8px', position: 'relative', zIndex: 1, border: previewCard.cardStyle === 'plain' ? '1px solid #d1d5db' : '2px dashed ' + previewCard.colors.accent, marginBottom: 0, boxShadow: previewCard.cardStyle === 'plain' ? 'none' : 'inset 0 3px 10px rgba(0,0,0,0.3)' }}>
-                <div style={{ fontSize: previewCard.labelFontSize + 'px', color: previewCard.labelColor, opacity: 0.9, textAlign: 'center', marginBottom: '5px' }}>{previewCard.cardStyle === 'plain' ? 'رقم الكرت / اسم المستخدم' : '🔢 رقم الكرت / اسم المستخدم'}</div>
+                <div style={{ fontSize: previewCard.labelFontSize + 'px', color: previewCard.labelColor, opacity: 0.9, textAlign: 'center', marginBottom: '5px' }}>{previewCard.cardStyle === 'plain' ? 'رقم الكرت / اسم المستخدم' : '№ رقم الكرت / اسم المستخدم'}</div>
                 {previewCard.textStyles?.username?.show !== false && <div style={{ ...getCardTextStyle(previewCard, 'username'), fontWeight: 'bold', letterSpacing: '3px', textShadow: '0 3px 10px rgba(0,0,0,0.5)' }}>{previewCard.username}</div>}
               </div>
               <div style={{ gridArea: 'info', minWidth: 0, fontSize: previewCard.infoFontSize + 'px', position: 'relative', zIndex: 1, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px' }}>
                 <div style={{ background: previewCard.colors.panel, padding: '8px', borderRadius: '10px', textAlign: 'center', border: '1px solid ' + previewCard.colors.accent, boxShadow: previewCard.cardStyle === 'plain' ? 'none' : 'inset 0 2px 8px rgba(0,0,0,0.2)' }}>
-                  <div style={{ fontSize: previewCard.labelFontSize + 'px', color: previewCard.labelColor, opacity: 0.8, marginBottom: '3px' }}>⏱️ الصلاحية</div>
+                  <div style={{ fontSize: previewCard.labelFontSize + 'px', color: previewCard.labelColor, opacity: 0.8, marginBottom: '3px' }}>◷ الصلاحية</div>
                   {previewCard.textStyles?.validity?.show !== false && <div style={{ fontWeight: 'bold', ...getCardTextStyle(previewCard, 'validity') }}>{previewCard.validity}</div>}
                 </div>
                 <div style={{ background: previewCard.colors.panel, padding: '8px', borderRadius: '10px', textAlign: 'center', border: '1px solid ' + previewCard.colors.accent, boxShadow: previewCard.cardStyle === 'plain' ? 'none' : 'inset 0 2px 8px rgba(0,0,0,0.2)' }}>
-                  <div style={{ fontSize: previewCard.labelFontSize + 'px', color: previewCard.labelColor, opacity: 0.8, marginBottom: '3px' }}>⏰ الوقت</div>
+                  <div style={{ fontSize: previewCard.labelFontSize + 'px', color: previewCard.labelColor, opacity: 0.8, marginBottom: '3px' }}>◴ الوقت</div>
                   {previewCard.textStyles?.time?.show !== false && <div style={{ fontWeight: 'bold', ...getCardTextStyle(previewCard, 'time') }}>{previewCard.cardTime}</div>}
                 </div>
                 <div style={{ background: previewCard.colors.panel, padding: '8px', borderRadius: '10px', textAlign: 'center', border: '1px solid ' + previewCard.colors.accent, boxShadow: previewCard.cardStyle === 'plain' ? 'none' : 'inset 0 2px 8px rgba(0,0,0,0.2)' }}>
-                  <div style={{ fontSize: previewCard.labelFontSize + 'px', color: previewCard.labelColor, opacity: 0.8, marginBottom: '3px' }}>💾 البيانات</div>
+                  <div style={{ fontSize: previewCard.labelFontSize + 'px', color: previewCard.labelColor, opacity: 0.8, marginBottom: '3px' }}>▦ البيانات</div>
                   {previewCard.textStyles?.data?.show !== false && <div style={{ fontWeight: 'bold', ...getCardTextStyle(previewCard, 'data') }}>{previewCard.dataPackage}</div>}
                 </div>
                 <div style={{ background: previewCard.colors.panel, padding: '8px', borderRadius: '10px', textAlign: 'center', border: '1px solid ' + previewCard.colors.accent, boxShadow: previewCard.cardStyle === 'plain' ? 'none' : 'inset 0 2px 8px rgba(0,0,0,0.2)' }}>
-                  <div style={{ fontSize: previewCard.labelFontSize + 'px', color: previewCard.labelColor, opacity: 0.8, marginBottom: '3px' }}>💰 السعر</div>
+                  <div style={{ fontSize: previewCard.labelFontSize + 'px', color: previewCard.labelColor, opacity: 0.8, marginBottom: '3px' }}>¤ السعر</div>
                   {previewCard.textStyles?.price?.show !== false && <div style={{ fontWeight: 'bold', ...getCardTextStyle(previewCard, 'price') }}>{previewCard.price}</div>}
                 </div>
               </div>
@@ -1410,12 +1378,46 @@ const fontFamilies: any = {
 
         </>}
 
+        <nav className="studio-workspace-tabs" aria-label="مساحة العمل">
+          <button type="button" className={studioTask === 'design' ? 'is-active' : ''} onClick={() => { setStudioTask('design'); goToStudioStep('identity') }}><span>◈</span><strong>التصميم</strong><small>القوالب والألوان والخطوط</small></button>
+          <button type="button" className={studioTask === 'print' ? 'is-active' : ''} onClick={() => { setStudioTask('print'); goToStudioStep('print') }}><span>▣</span><strong>الطباعة</strong><small>المقاسات والتوزيع وملف PDF</small></button>
+        </nav>
+
+        <div className="studio-stepper-wrap" hidden={studioTask === 'print'}>
+          <nav className="studio-section-nav" aria-label="خطوات إعداد تصميم الكرت">
+          {studioSectionSteps.map((section) => (
+            <button
+              key={section.id}
+              type="button"
+              className={`studio-section-tab${activeStudioSection === section.id ? ' is-active' : ''}`}
+              aria-current={activeStudioSection === section.id ? 'location' : undefined}
+              onClick={() => goToStudioStep(section.id)}
+            >
+              <span aria-hidden="true">{section.icon}</span>
+              <span>{section.label}</span>
+            </button>
+          ))}
+          </nav>
+          <div className="studio-step-controls">
+            <button type="button" onClick={() => {
+              const index = studioSectionSteps.findIndex((item) => item.id === activeStudioSection)
+              goToStudioStep(studioSectionSteps[Math.max(0, index - 1)].id)
+            }} disabled={activeStudioSection === studioSectionSteps[0].id}>السابق</button>
+            <span>{Math.max(1, studioSectionSteps.findIndex((item) => item.id === activeStudioSection) + 1)} / {studioSectionSteps.length}</span>
+            <button type="button" onClick={() => {
+              const index = studioSectionSteps.findIndex((item) => item.id === activeStudioSection)
+              goToStudioStep(studioSectionSteps[Math.min(studioSectionSteps.length - 1, index + 1)].id)
+            }} disabled={activeStudioSection === studioSectionSteps[studioSectionSteps.length - 1].id}>التالي ←</button>
+          </div>
+        </div>
+
+
 
 
         <section aria-labelledby="batch-history-heading" data-active-step={activeStudioSection} style={{ marginBottom: '20px', padding: '20px', borderRadius: '18px', background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(214,173,85,0.45)', boxShadow: '0 8px 28px rgba(0,0,0,0.18)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', flexWrap: 'wrap', marginBottom: '14px' }}>
             <div>
-              <h2 id="batch-history-heading" style={{ color: '#f3d58a', margin: 0, fontSize: '19px' }}>🗂️ سجل دفعات الطباعة</h2>
+              <h2 id="batch-history-heading" style={{ color: '#f3d58a', margin: 0, fontSize: '19px' }}>◫ سجل دفعات الطباعة</h2>
               <p style={{ color: '#cbd5e1', margin: '6px 0 0', fontSize: '13px' }}>استرجع أي دفعة سابقة واطبعها بنفس تصميمها دون خصم جديد.</p>
             </div>
             <button type="button" onClick={() => {
@@ -1498,7 +1500,7 @@ const fontFamilies: any = {
             <span style={{ fontSize: '28px' }}>⚙️</span> إعدادات الكرت
           </h2>
 
-          <InputRow activeField={activeField} label="البروفايل" icon="👤" fieldId="profile">
+          <InputRow activeField={activeField} label="البروفايل" icon="◉" fieldId="profile">
             <select value={formData.profile} onChange={(e) => { setFormData({...formData, profile: e.target.value}); setActiveField('profile') }} style={{ flex: 1, padding: '12px', background: 'rgba(0,0,0,0.5)', border: '2px solid rgba(124,58,237,0.45)', borderRadius: '10px', color: '#fff', fontSize: '15px', textAlign: 'center' }}>
               <option value="DEFAULT">DEFAULT</option>
               <option value="PREMIUM">PREMIUM</option>
@@ -1519,7 +1521,7 @@ const fontFamilies: any = {
             </div>
           </InputRow>
 
-          <InputRow activeField={activeField} label="مدة المستخدم" icon="⏱️" fieldId="userDuration">
+          <InputRow activeField={activeField} label="مدة المستخدم" icon="◷" fieldId="userDuration">
             <div style={{ display: 'flex', gap: '8px', flex: 1 }}>
               <input type="text" inputMode="numeric" pattern="[0-9]*" autoComplete="off" value={formData.userDuration} onChange={(e) => { setFormData({...formData, userDuration: e.target.value.replace(/[^0-9]/g, '')}); setActiveField('userDuration') }} style={{ flex: 1, padding: '10px', background: 'rgba(0,0,0,0.5)', border: '2px solid rgba(124,58,237,0.45)', borderRadius: '8px', color: '#fff', fontSize: '14px', textAlign: 'center' }} />
               <select value={formData.userDurationType} onChange={(e) => { setFormData({...formData, userDurationType: e.target.value}); setActiveField('userDuration') }} style={{ flex: 2, padding: '10px', background: 'rgba(0,0,0,0.5)', border: '2px solid rgba(124,58,237,0.45)', borderRadius: '8px', color: '#fff', fontSize: '14px', textAlign: 'center' }}>
@@ -1532,7 +1534,7 @@ const fontFamilies: any = {
             </div>
           </InputRow>
 
-          <InputRow activeField={activeField} label="باقة البيانات" icon="💾" fieldId="dataPackage">
+          <InputRow activeField={activeField} label="باقة البيانات" icon="▦" fieldId="dataPackage">
             <div style={{ display: 'flex', gap: '8px', flex: 1 }}>
               <select value={formData.dataPackage} onChange={(e) => { setFormData({...formData, dataPackage: e.target.value}); setActiveField('dataPackage') }} style={{ flex: 1, padding: '10px', background: 'rgba(0,0,0,0.5)', border: '2px solid rgba(124,58,237,0.45)', borderRadius: '8px', color: '#fff', fontSize: '14px', textAlign: 'center' }}>
                 <option value="unlimited">بدون حد</option>
@@ -1550,7 +1552,7 @@ const fontFamilies: any = {
             </div>
           </InputRow>
 
-          <InputRow activeField={activeField} label="اسم الشبكة" icon="🌐" fieldId="network">
+          <InputRow activeField={activeField} label="اسم الشبكة" icon="◎" fieldId="network">
             <input type="text" value={formData.networkName} onChange={(e) => { setFormData({...formData, networkName: e.target.value}); setActiveField('network') }} style={{ flex: 1, padding: '12px', background: 'rgba(0,0,0,0.5)', border: '2px solid rgba(124,58,237,0.45)', borderRadius: '10px', color: '#fff', fontSize: '15px', textAlign: 'center' }} />
           </InputRow>
 
@@ -1566,7 +1568,7 @@ const fontFamilies: any = {
             </div>
           </InputRow>
 
-          <InputRow activeField={activeField} label="سعر الكرت" icon="💰" fieldId="price">
+          <InputRow activeField={activeField} label="سعر الكرت" icon="¤" fieldId="price">
             <input type="text" inputMode="numeric" pattern="[0-9]*" autoComplete="off" value={formData.cardPrice} onChange={(e) => { setFormData({...formData, cardPrice: e.target.value.replace(/[^0-9]/g, '')}); setActiveField('price') }} style={{ flex: 1, padding: '12px', background: 'rgba(0,0,0,0.5)', border: '2px solid rgba(183,243,74,0.65)', borderRadius: '10px', color: '#fff', fontSize: '15px', textAlign: 'center' }} />
           </InputRow>
 
@@ -1574,7 +1576,7 @@ const fontFamilies: any = {
             <input type="text" value={formData.distributor} onChange={(e) => { setFormData({...formData, distributor: e.target.value}); setActiveField('distributor') }} placeholder="عبدالرحمن" style={{ flex: 1, padding: '12px', background: 'rgba(0,0,0,0.5)', border: '2px solid rgba(124,58,237,0.45)', borderRadius: '10px', color: '#fff', fontSize: '15px', textAlign: 'center' }} />
           </InputRow>
 
-          <InputRow activeField={activeField} label="بداية اسم المستخدم" icon="🔢" fieldId="prefix">
+          <InputRow activeField={activeField} label="بداية اسم المستخدم" icon="№" fieldId="prefix">
             <input type="text" inputMode="numeric" pattern="[0-9]*" autoComplete="off" value={formData.usernamePrefix} onChange={(e) => { setFormData({...formData, usernamePrefix: e.target.value.replace(/[^0-9]/g, '')}); setActiveField('prefix') }} placeholder="86" maxLength={5} style={{ flex: 1, padding: '12px', background: 'rgba(0,0,0,0.5)', border: '2px solid rgba(124,58,237,0.45)', borderRadius: '10px', color: '#fff', fontSize: '15px', textAlign: 'center' }} />
           </InputRow>
 
@@ -1582,11 +1584,11 @@ const fontFamilies: any = {
             <input type="range" min="6" max="20" value={formData.usernameLength} onChange={(e) => { setFormData({...formData, usernameLength: parseInt(e.target.value)}); setActiveField('length') }} style={{ flex: 1 }} />
           </InputRow>
 
-          <InputRow activeField={activeField} label="لون اسم المستخدم" icon="🎨" fieldId="usernameColor">
+          <InputRow activeField={activeField} label="لون اسم المستخدم" icon="◈" fieldId="usernameColor">
             <input type="color" value={formData.usernameColor} onChange={(e) => { setFormData({...formData, usernameColor: e.target.value}); setActiveField('usernameColor') }} style={{ flex: 1, height: '45px', border: 'none', borderRadius: '8px', cursor: 'pointer' }} />
           </InputRow>
 
-          <InputRow activeField={activeField} label="عدد الكروت" icon="📦" fieldId="count">
+          <InputRow activeField={activeField} label="عدد الكروت" icon="▣" fieldId="count">
             <input type="text" inputMode="numeric" pattern="[0-9]*" autoComplete="off" value={cardsCountDraft} onChange={(e) => {
               const next = e.target.value.replace(/[^0-9]/g, '').slice(0, 5)
               setCardsCountDraft(next)
@@ -1716,7 +1718,7 @@ const fontFamilies: any = {
           </div>
 
           {['colored', 'three-color'].includes(formData.cardStyle) && (
-            <InputRow activeField={activeField} label="نظام الألوان" icon="🌈" fieldId="colorScheme">
+            <InputRow activeField={activeField} label="نظام الألوان" icon="◒" fieldId="colorScheme">
               <select value={formData.colorScheme} onChange={(e) => { setFormData({...formData, colorScheme: e.target.value}); setActiveField('colorScheme') }} style={{ flex: 1, padding: '10px', background: 'rgba(0,0,0,0.5)', border: '2px solid rgba(124,58,237,0.45)', borderRadius: '8px', color: '#fff', fontSize: '14px', textAlign: 'center' }}>
                 {Object.keys(colorSchemes).map((key: string) => (
                   <option key={key} value={key}>
@@ -1738,7 +1740,7 @@ const fontFamilies: any = {
           )}
 
           {['colored', 'three-color'].includes(formData.cardStyle) && (
-            <InputRow activeField={activeField} label="صورة خلفية" icon="🖼️" fieldId="cardBackgroundImage">
+            <InputRow activeField={activeField} label="صورة خلفية" icon="▧" fieldId="cardBackgroundImage">
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', flex: 1, minWidth: 0 }}>
                 <input type="file" accept="image/jpeg,image/png,image/webp" aria-label="اختيار صورة خلفية للكرت"
                   onChange={async (event) => {
@@ -1766,7 +1768,7 @@ const fontFamilies: any = {
           )}
 
           {formData.cardStyle !== 'plain' && (
-          <InputRow activeField={activeField} label="التأثير" icon="✨" fieldId="cardEffect">
+          <InputRow activeField={activeField} label="التأثير" icon="✧" fieldId="cardEffect">
             <select value={formData.cardEffect} onChange={(e) => { setFormData({...formData, cardEffect: e.target.value}); setActiveField('cardEffect') }} style={{ flex: 1, padding: '10px', background: 'rgba(0,0,0,0.5)', border: '2px solid rgba(124,58,237,0.45)', borderRadius: '8px', color: '#fff', fontSize: '14px', textAlign: 'center' }}>
               <option value="plain">عادي</option>
               <option value="gradient">مدرج</option>
@@ -1777,7 +1779,7 @@ const fontFamilies: any = {
           </InputRow>
           )}
 
-          <InputRow activeField={activeField} label="شكل الكرت" icon="📱" fieldId="cardShape">
+          <InputRow activeField={activeField} label="شكل الكرت" icon="▭" fieldId="cardShape">
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2,minmax(0,1fr))', gap: '8px', flex: 1 }}>
               {([
                 { value: 'rectangle', label: 'مستطيل', icon: '▭' },
@@ -1795,7 +1797,7 @@ const fontFamilies: any = {
             </div>
           </InputRow>
 
-          <InputRow activeField={activeField} label="نوع الإطار" icon="框" fieldId="borderStyle">
+          <InputRow activeField={activeField} label="نوع الإطار" icon="▤" fieldId="borderStyle">
             <select value={formData.borderStyle} onChange={(e) => { setFormData({...formData, borderStyle: e.target.value}); setActiveField('borderStyle') }} style={{ flex: 1, padding: '10px', background: 'rgba(0,0,0,0.5)', border: '2px solid rgba(124,58,237,0.45)', borderRadius: '8px', color: '#fff', fontSize: '14px', textAlign: 'center' }}>
               <option value="solid">متصل ━</option>
               <option value="dashed">متقطع ┄</option>
@@ -1807,7 +1809,7 @@ const fontFamilies: any = {
             <input type="range" min="1" max="8" value={formData.borderWidth} onChange={(e) => { setFormData({...formData, borderWidth: parseInt(e.target.value)}); setActiveField('borderWidth') }} style={{ flex: 1 }} />
           </InputRow>
 
-          <InputRow activeField={activeField} label="QR Code" icon="📱" fieldId="qr">
+          <InputRow activeField={activeField} label="QR Code" icon="▭" fieldId="qr">
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flex: 1 }}>
               <input type="checkbox" checked={formData.enableQR} onChange={(e) => { setFormData({...formData, enableQR: e.target.checked}); setActiveField('qr') }} style={{ width: '22px', height: '22px', cursor: 'pointer' }} />
               <span style={{ color: '#e2e8f0', fontSize: '14px' }}>تفعيل</span>
@@ -1815,12 +1817,12 @@ const fontFamilies: any = {
           </InputRow>
 
           {formData.enableQR && (
-            <InputRow activeField={activeField} label={`حجم QR: ${formData.qrSize}px`} icon="📐" fieldId="qrSize">
+            <InputRow activeField={activeField} label={`حجم QR: ${formData.qrSize}px`} icon="⌁" fieldId="qrSize">
               <input type="range" min="40" max="80" value={formData.qrSize} onChange={(e) => { setFormData({...formData, qrSize: parseInt(e.target.value)}); setActiveField('qrSize') }} style={{ flex: 1 }} />
             </InputRow>
           )}
 
-          <InputRow activeField={activeField} label="نص الشحن" icon="⚡" fieldId="recharge">
+          <InputRow activeField={activeField} label="نص الشحن" icon="ϟ" fieldId="recharge">
             <input type="text" value={formData.rechargeText} onChange={(e) => { setFormData({...formData, rechargeText: e.target.value}); setActiveField('recharge') }} placeholder="بنكك، تحويل، يوجد شحن..." style={{ flex: 1, padding: '12px', background: 'rgba(0,0,0,0.5)', border: '2px solid rgba(124,58,237,0.45)', borderRadius: '10px', color: '#fff', fontSize: '15px', textAlign: 'center' }} />
           </InputRow>
 
@@ -1828,7 +1830,7 @@ const fontFamilies: any = {
             <textarea value={formData.specialOffer} onChange={(e) => { setFormData({...formData, specialOffer: e.target.value}); setActiveField('special') }} rows={2} placeholder="للتواصل: 0123456789" style={{ flex: 1, padding: '12px', background: 'rgba(0,0,0,0.5)', border: '2px solid rgba(124,58,237,0.45)', borderRadius: '10px', color: '#fff', fontSize: '14px', resize: 'vertical', textAlign: 'center' }} />
           </InputRow>
 
-          <InputRow activeField={activeField} label="عبارة حرة على الكرت" icon="✨" fieldId="customMessage">
+          <InputRow activeField={activeField} label="عبارة حرة على الكرت" icon="✧" fieldId="customMessage">
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', flex: 1 }}>
               <textarea
                 value={formData.customMessage}
@@ -1883,7 +1885,7 @@ const fontFamilies: any = {
               fontWeight: 800,
               margin: '0 0 8px'
             }}>
-              ✨ محرر تنسيق النصوص
+              Aa محرر تنسيق النصوص
             </h3>
             <p style={{
               color: '#cbd5e1',
