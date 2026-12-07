@@ -3,7 +3,7 @@
 Last updated: 2026-12-07 (first substantial redesign wave)
 
 ## 2026-12-07 — Initial full-product audit
-- Audited the GitHub repository tree on the canonical `production` branch; latest implementation commit at this update: `05d960208ad1812313c5950a729a3dac29272c8b`.
+- Audited the GitHub repository tree on the canonical `production` branch; latest implementation commit at this update: `474ac58598715158fac3cef7f02385d18a7533d2`.
 - Expanded the route inventory from the original 9 user-facing pages to 15: added customer billing, MikroTik inventory, account settings, Help Center, Admin customer/agent directory and Admin finance ledger, with matching authenticated APIs.
 - Inspected Supabase authentication flows and request proxy. The proxy has a server-side admin UUID allowlist; the Admin page's localStorage check is redundant, not the authoritative security boundary.
 - Inspected Card Vault ownership scoping and the print batch API's RPC response checks, including replay/no-second-charge semantics.
@@ -168,6 +168,11 @@ Verification performed through GitHub read-back:
 - Added Admin allowlisted APIs/pages for customer/agent directory and subscription/payment ledger. Both are read-only. `users.role` is the only current role source; there is no dedicated agents table.
 - Added Help Center and Dashboard navigation links to all new real pages.
 - Corrected English/Arabic translation dictionary currency labels to SDG.
-- Vercel preview build for commit `fc81103f1af5accd857355582749e2f69242e307` compiled and passed TypeScript, page data collection and static generation. A later translation-only commit `05d960208ad1812313c5950a729a3dac29272c8b` still needs its own final build result.
+- Vercel preview build for commit `fc81103f1af5accd857355582749e2f69242e307` compiled and passed TypeScript, page data collection and static generation. The latest implementation commit `474ac58598715158fac3cef7f02385d18a7533d2` completed Vercel optimized compilation, TypeScript, page-data collection and 19 static page generations, and reached deployment state `READY` as a preview.
 - No manual production promotion, customer data mutation, card charge, device command or database schema migration was performed.
 - Android visual review and authenticated runtime/print tests remain pending.
+
+- Extracted the active application redesign layer into `app/styles/design-system.css`, imported after `app/globals.css`; this separates new styles from the legacy base stylesheet.
+- Tightened Admin finance user lookup to the IDs referenced by the latest 200 financial rows.
+- Cleared stale template selection on category changes and made each of the four category effects deterministic.
+- Final preview deployment: `https://jassasnetcard-km9rb24ac-jassas-soft-pro.vercel.app` (READY, target preview; no public production promotion).
