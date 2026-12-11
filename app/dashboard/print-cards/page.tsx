@@ -139,6 +139,17 @@ const CARD_DESIGN_TEMPLATES = [
   { id: 'color-amethyst', name: 'جمشت فضي', note: 'ملون فاخر · بنفسجي وفضي', category: 'color-luxury', cardStyle: 'colored', colorScheme: 'purple-silver', cardEffect: '3d', cardShape: 'rectangle', borderWidth: 2, borderColor: '#d8b4fe', accent: '#e9d5ff', textColor: '#ffffff', fontFamily: 'arabic' },
 ] as const
 
+const getTemplateCategoryLabel = (category: unknown) => {
+  const labels: Record<string, string> = {
+    'plain-simple': 'عادي مبسط',
+    'plain-luxury': 'عادي فاخر',
+    'color-simple': 'ملون مبسط',
+    'color-luxury': 'ملون فاخر',
+  }
+  const key = String(category ?? '')
+  return labels[key] || key
+}
+
 const sanitizeTextStyles = (value: unknown) => {
   const input = value && typeof value === 'object' && !Array.isArray(value)
     ? value as Record<string, any>
@@ -314,7 +325,7 @@ export default function PrintCardsPage() {
   const filteredCustomTemplates = useMemo(() => {
     const query = customTemplateQuery.trim().toLocaleLowerCase()
     if (!query) return customTemplates
-    return customTemplates.filter((template) => `${template.name ?? ''} ${template.category ?? ''}`.toLocaleLowerCase().includes(query))
+    return customTemplates.filter((template) => `${template.name ?? ''} ${template.category ?? ''} ${getTemplateCategoryLabel(template.category)}`.toLocaleLowerCase().includes(query))
   }, [customTemplates, customTemplateQuery])
   const filteredBatchHistory = useMemo(() => {
     const query = historyQuery.trim().toLocaleLowerCase()
@@ -680,7 +691,17 @@ export default function PrintCardsPage() {
     if (!user?.id) { alert('انتهت جلسة الدخول. سجّل الدخول ثم حاول مجدداً.'); return }
     if (customTemplates.length >= 12) { alert('وصلت إلى الحد الأقصى: 12 قالباً. احذف قالباً قديماً أولاً.'); return }
     const baseName = String(template.name || 'قالب')
-    const copyName = (baseName + ' - نسخة').slice(0, 48)
+    const existingNames = new Set(customTemplates.map((item) => String(item.name || '').trim().toLocaleLowerCase()))
+    let copyName = ''
+    for (let version = 1; version <= 12; version++) {
+      const suffix = version === 1 ? ' - نسخة' : ' - نسخة ' + version
+      const candidate = baseName.slice(0, 48 - suffix.length) + suffix
+      if (!existingNames.has(candidate.toLocaleLowerCase())) {
+        copyName = candidate
+        break
+      }
+    }
+    if (!copyName) { alert('تعذر إنشاء اسم فريد للنسخة. أعد المحاولة.'); return }
     const supabase = createClient()
     const { data, error } = await supabase
       .from('card_design_templates')
