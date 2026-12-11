@@ -341,8 +341,6 @@ export default function PrintCardsPage() {
     () => batchHistory.reduce((total, batch) => total + (Number(batch.card_count) || 0), 0),
     [batchHistory]
   )
-  const sheetLayout = useMemo(() => getPrintSheetLayout(formData), [formData.paperSize, formData.paperOrientation, formData.paperMarginMm, formData.cardGapMm, formData.colsCount, formData.cardShape])
-  const estimatedSheetPages = Math.max(1, Math.ceil((Number(formData.cardsCount) || 1) / sheetLayout.cardsPerPage))
   const [cardsCountDraft, setCardsCountDraft] = useState('100')
   const [colsCountDraft, setColsCountDraft] = useState('3')
   const previewRef = useRef<HTMLDivElement>(null)
@@ -394,6 +392,9 @@ export default function PrintCardsPage() {
     borderColor: '#FFD700',
     fontFamily: 'default'
   })
+
+  const sheetLayout = useMemo(() => getPrintSheetLayout(formData), [formData.paperSize, formData.paperOrientation, formData.paperMarginMm, formData.cardGapMm, formData.colsCount, formData.cardShape])
+  const estimatedSheetPages = Math.max(1, Math.ceil((Number(formData.cardsCount) || 1) / sheetLayout.cardsPerPage))
 
   const selectedTextStyle =
     (formData.textStyles as any)?.[selectedTextStyleKey] ||
