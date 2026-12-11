@@ -56,6 +56,34 @@ const compressCardBackground = async (file: File): Promise<string> => {
   }
 }
 
+const getPrintSheetLayout = (settings: any, cardShape?: string) => {
+  const sizes: Record<string, { width: number; height: number }> = {
+    A4: { width: 210, height: 297 },
+    A5: { width: 148, height: 210 },
+    Letter: { width: 216, height: 279 },
+  }
+  const requestedSize = String(settings?.paperSize || 'A4')
+  const selectedSize = sizes[requestedSize] || sizes.A4
+  const landscape = settings?.paperOrientation === 'landscape'
+  const pageWidthMm = landscape ? selectedSize.height : selectedSize.width
+  const pageHeightMm = landscape ? selectedSize.width : selectedSize.height
+  const marginMm = Math.min(20, Math.max(4, Number(settings?.paperMarginMm) || 10))
+  const gapMm = Math.min(10, Math.max(1, Number(settings?.cardGapMm) || 3))
+  const columns = Math.min(6, Math.max(1, Math.round(Number(settings?.colsCount) || 3)))
+  const usableWidthMm = Math.max(20, pageWidthMm - marginMm * 2)
+  const usableHeightMm = Math.max(20, pageHeightMm - marginMm * 2)
+  const cardRatio = (cardShape || settings?.cardShape) === 'square' ? 1 : 1.586
+  const cardWidthMm = (usableWidthMm - gapMm * (columns - 1)) / columns
+  const cardHeightMm = cardWidthMm / cardRatio
+  const rows = Math.max(1, Math.floor((usableHeightMm + gapMm) / (cardHeightMm + gapMm)))
+  return {
+    pageSize: sizes[requestedSize] ? requestedSize : 'A4',
+    orientation: landscape ? 'landscape' : 'portrait',
+    pageWidthMm, pageHeightMm, marginMm, gapMm, columns, rows,
+    cardWidthMm, cardHeightMm, cardsPerPage: columns * rows,
+  }
+}
+
 const createBatchIdempotencyKey = (): string => {
   if (typeof crypto === 'undefined' || !crypto.getRandomValues) {
     throw new Error('Secure random generator is unavailable')
@@ -302,6 +330,8 @@ export default function PrintCardsPage() {
     () => batchHistory.reduce((total, batch) => total + (Number(batch.card_count) || 0), 0),
     [batchHistory]
   )
+  const sheetLayout = useMemo(() => getPrintSheetLayout(formData), [formData.paperSize, formData.paperOrientation, formData.paperMarginMm, formData.cardGapMm, formData.colsCount, formData.cardShape])
+  const estimatedSheetPages = Math.max(1, Math.ceil((Number(formData.cardsCount) || 1) / sheetLayout.cardsPerPage))
   const [cardsCountDraft, setCardsCountDraft] = useState('100')
   const [colsCountDraft, setColsCountDraft] = useState('3')
   const previewRef = useRef<HTMLDivElement>(null)
@@ -327,6 +357,10 @@ export default function PrintCardsPage() {
     usernamePrefix: '86',
     cardsCount: 100,
     colsCount: 3,
+    paperSize: 'A4',
+    paperOrientation: 'portrait',
+    paperMarginMm: 10,
+    cardGapMm: 3,
     cardStyle: 'colored',
     cardBackgroundImage: '',
     cardEffect: 'gradient',
@@ -1360,7 +1394,24 @@ const fontFamilies: any = {
     `
     cardsHTML.push(cardHTML)
     }
-    printWindow.document.write(`<!DOCTYPE html><html dir="rtl"><head><meta charset="UTF-8"><title>عينة كرت - ${escapeHtml(printSettings.networkName)}</title><style>@page { size: A4; margin: 20mm; } body { font-family: Arial, Tahoma, sans-serif; background: #f5f5f5; padding: 20px; } .no-print { background: linear-gradient(135deg, #0f172a, #1e293b); color: #fff; padding: 20px; text-align: center; margin-bottom: 20px; border-radius: 12px; } .no-print button { padding: 12px 25px; margin: 5px; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; } @media print { body { padding: 0; background: #fff; } .no-print { display: none !important; } }</style></head><body><div class="no-print"><h2>▣ عينة الكرت - طباعة PDF</h2><p>اضغط Ctrl+P ثم اختر "حفظ كـ PDF"</p><button onclick="window.print()" style="background: linear-gradient(135deg, #2563eb, #7c3aed); color: #0f172a;">️ طباعة / حفظ PDF</button><button onclick="window.close()" style="background: #ef4444; color: #fff;">إغلاق</button></div><div class="cards-grid" style="display:grid;grid-template-columns:repeat(${batch ? Math.max(1, Math.min(6, Number(printSettings.colsCount) || 3)) : 1},minmax(0,1fr));gap:12px;align-items:start;">${cardsHTML.join('')}</div></body></html>`)
+    const sheet = getPrintSheetLayout(printSettings, cardsToPrint[0]?.cardShape)
+    const pageCapacity = batch ? sheet.cardsPerPage : 1
+    const pageMarkup: string[] = []
+    for (let start = 0; start < cardsHTML.length; start += pageCapacity) {
+      const pageCards = cardsHTML.slice(start, start + pageCapacity)
+      pageMarkup.push('<section class="print-page"><div class="cards-grid" style="display:grid;grid-template-columns:repeat(' + (batch ? sheet.columns : 1) + ',minmax(0,1fr));gap:' + sheet.gapMm + 'mm;align-items:start;">' + pageCards.join('') + '</div></section>')
+    }
+    const pageCount = pageMarkup.length
+    printWindow.document.write('<!DOCTYPE html><html dir="rtl"><head><meta charset="UTF-8"><title>كروت جساس - ' + escapeHtml(printSettings.networkName) + '</title><style>' +
+      '@page { size: ' + sheet.pageSize + ' ' + sheet.orientation + '; margin: ' + sheet.marginMm + 'mm; }' +
+      '* { box-sizing:border-box; } html,body { margin:0; padding:0; font-family:Arial,Tahoma,sans-serif; background:#f5f5f5; }' +
+      '.no-print { background:linear-gradient(135deg,#0f172a,#1e293b); color:#fff; padding:16px; text-align:center; margin:16px; border-radius:12px; }' +
+      '.no-print button { padding:12px 25px; margin:5px; border:0; border-radius:8px; font-size:16px; font-weight:bold; cursor:pointer; }' +
+      '.print-page { min-height:' + (sheet.pageHeightMm - sheet.marginMm * 2) + 'mm; break-after:page; page-break-after:always; }' +
+      '.print-page:last-child { break-after:auto; page-break-after:auto; } .cards-grid > div { min-width:0; width:100%; break-inside:avoid; page-break-inside:avoid; }' +
+      '@media screen { .print-page { margin:16px; padding:' + sheet.marginMm + 'mm; background:#fff; box-shadow:0 8px 30px rgba(15,23,42,.16); } }' +
+      '@media print { html,body { background:#fff; } .no-print { display:none !important; } .print-page { margin:0; padding:0; } }' +
+      '</style></head><body><div class="no-print"><h2>معاينة ورقة الطباعة — جساس نت كرت</h2><p>' + sheet.pageSize + ' · ' + (sheet.orientation === 'portrait' ? 'عمودي' : 'أفقي') + ' · ' + sheet.columns + ' أعمدة · ' + sheet.rows + ' صفوف تقريباً · ' + sheet.cardsPerPage + ' كرت في الصفحة</p><p>' + cardsHTML.length + ' كرت · ' + pageCount + ' صفحة</p><button onclick="window.print()" style="background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;">طباعة / حفظ PDF</button><button onclick="window.close()" style="background:#ef4444;color:#fff;">إغلاق</button></div>' + pageMarkup.join('') + '</body></html>')
     printWindow.document.close()
     return true
   }
@@ -1900,6 +1951,43 @@ const fontFamilies: any = {
           </InputRow>
 
 
+
+          {studioTask === 'print' && (
+            <section className="studio-sheet-layout" aria-labelledby="studio-sheet-layout-title" style={{ margin: '18px 0', padding: '18px', borderRadius: '18px', border: '1px solid rgba(214,173,85,.45)', background: 'rgba(15,35,59,.72)' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px', flexWrap: 'wrap', marginBottom: '14px' }}>
+                <div><h3 id="studio-sheet-layout-title" style={{ color: '#f3d58a', margin: 0 }}>تخطيط ورقة الطباعة</h3><p style={{ color: '#cbd5e1', fontSize: '12px', marginTop: '5px' }}>اضبط الورق والاتجاه والهوامش ثم راجع توزيع الكروت قبل إنشاء PDF.</p></div>
+                <span style={{ color: '#f3d58a', fontWeight: 800, fontSize: '12px' }}>{sheetLayout.cardsPerPage} كرت / صفحة</span>
+              </div>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(135px,1fr))', gap: '10px' }}>
+                <label style={{ display: 'grid', gap: '6px', color: '#dbeafe', fontSize: '12px' }}>حجم الورق
+                  <select value={formData.paperSize} onChange={(e) => setFormData((current) => ({ ...current, paperSize: e.target.value }))} style={{ minHeight: '42px', borderRadius: '10px', padding: '8px', background: '#10243c', color: '#fff', border: '1px solid #526d99' }}>
+                    <option value="A4">A4 — 210 × 297 مم</option><option value="A5">A5 — 148 × 210 مم</option><option value="Letter">Letter — 216 × 279 مم</option>
+                  </select>
+                </label>
+                <label style={{ display: 'grid', gap: '6px', color: '#dbeafe', fontSize: '12px' }}>اتجاه الورق
+                  <select value={formData.paperOrientation} onChange={(e) => setFormData((current) => ({ ...current, paperOrientation: e.target.value }))} style={{ minHeight: '42px', borderRadius: '10px', padding: '8px', background: '#10243c', color: '#fff', border: '1px solid #526d99' }}>
+                    <option value="portrait">عمودي</option><option value="landscape">أفقي</option>
+                  </select>
+                </label>
+                <label style={{ display: 'grid', gap: '6px', color: '#dbeafe', fontSize: '12px' }}>الهامش (مم)
+                  <input type="number" min="4" max="20" value={formData.paperMarginMm} onChange={(e) => setFormData((current) => ({ ...current, paperMarginMm: Math.min(20, Math.max(4, Number(e.target.value) || 4)) }))} style={{ minHeight: '42px', borderRadius: '10px', padding: '8px', background: '#10243c', color: '#fff', border: '1px solid #526d99', textAlign: 'center' }} />
+                </label>
+                <label style={{ display: 'grid', gap: '6px', color: '#dbeafe', fontSize: '12px' }}>المسافة بين الكروت (مم)
+                  <input type="number" min="1" max="10" value={formData.cardGapMm} onChange={(e) => setFormData((current) => ({ ...current, cardGapMm: Math.min(10, Math.max(1, Number(e.target.value) || 1)) }))} style={{ minHeight: '42px', borderRadius: '10px', padding: '8px', background: '#10243c', color: '#fff', border: '1px solid #526d99', textAlign: 'center' }} />
+                </label>
+              </div>
+              <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr) minmax(130px,.65fr)', alignItems: 'center', gap: '16px', marginTop: '16px' }}>
+                <div style={{ minWidth: 0 }}>
+                  <strong style={{ color: '#fff', fontSize: '13px' }}>معاينة توزيع الصفحة الأولى</strong>
+                  <p style={{ color: '#cbd5e1', fontSize: '12px', lineHeight: 1.8, marginTop: '5px' }}>{sheetLayout.columns} أعمدة × {sheetLayout.rows} صفوف · {sheetLayout.cardWidthMm.toFixed(1)} × {sheetLayout.cardHeightMm.toFixed(1)} مم تقريباً لكل كرت.</p>
+                  <p style={{ color: '#f3d58a', fontSize: '12px', fontWeight: 800 }}>الكمية: {Number(formData.cardsCount).toLocaleString('en-US')} · الصفحات المقدرة: {estimatedSheetPages}</p>
+                </div>
+                <div aria-label="رسم توضيحي لتوزيع الكروت على الورقة" style={{ width: '100%', aspectRatio: formData.paperOrientation === 'landscape' ? '297 / 210' : formData.paperSize === 'A5' ? '148 / 210' : formData.paperSize === 'Letter' ? '216 / 279' : '210 / 297', padding: '8px', display: 'grid', gridTemplateColumns: 'repeat(' + sheetLayout.columns + ',minmax(0,1fr))', gridTemplateRows: 'repeat(' + sheetLayout.rows + ',minmax(0,1fr))', gap: '3px', background: '#f8fafc', border: '2px solid #d6ad55', borderRadius: '5px', boxShadow: '0 8px 20px rgba(0,0,0,.25)' }}>
+                  {Array.from({ length: Math.min(sheetLayout.cardsPerPage, 36) }, (_, index) => <span key={index} style={{ display: 'grid', placeItems: 'center', minWidth: 0, overflow: 'hidden', border: '1px solid #174f86', borderRadius: formData.cardShape === 'square' ? '3px' : '2px', background: formData.cardStyle === 'plain' ? 'linear-gradient(145deg,#fff,#e5e7eb)' : 'linear-gradient(145deg,#102f58,#1d4f88 65%,#c7a052)', color: formData.cardStyle === 'plain' ? '#17283e' : '#fff', fontSize: 'clamp(5px,1.1vw,9px)', fontWeight: 900 }}>{index + 1}</span>)}
+                </div>
+              </div>
+            </section>
+          )}
 
           <h3 id="studio-section-design" className="jassas-design-mode-heading">ضبط تفاصيل التصميم</h3>
           <p className="studio-design-guidance">تم اختيار نظام التصميم من مكتبة القوالب أعلاه. الخيارات التالية تضبط تفاصيل القالب دون تغيير فئته.</p>
