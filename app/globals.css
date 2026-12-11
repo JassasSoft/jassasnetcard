@@ -7660,3 +7660,274 @@ html[data-auth-theme="dark"] .print-cards-shell .print-cards-settings #studio-fi
   color: #f0d58e !important;
   filter: drop-shadow(0 3px 6px rgba(0,0,0,.22));
 }
+
+
+/* =========================================================
+   JASSAS CARD STUDIO PRO — premium mobile workspace
+   Focus: one preview, one horizontal tool rail, calm surfaces.
+   ========================================================= */
+.print-cards-shell {
+  --studio-ink: #142b49;
+  --studio-blue: #174f86;
+  --studio-blue-deep: #0b2a4c;
+  --studio-gold: #d5b36b;
+  --studio-line: rgba(110, 151, 194, .22);
+  --studio-surface: rgba(255,255,255,.88);
+  padding-bottom: max(28px, env(safe-area-inset-bottom)) !important;
+}
+
+.print-cards-header {
+  border: 1px solid var(--studio-line) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 12px 34px rgba(10, 38, 70, .08) !important;
+}
+
+.print-cards-preview.studio-preview-dock {
+  position: sticky !important;
+  top: max(6px, env(safe-area-inset-top)) !important;
+  z-index: 100 !important;
+  max-height: none !important;
+  overflow: visible !important;
+  border: 1px solid rgba(213,179,107,.48) !important;
+  border-radius: 20px !important;
+  background: color-mix(in srgb, var(--surface, #10243c) 94%, transparent) !important;
+  box-shadow: 0 16px 42px rgba(3, 16, 34, .2), inset 0 1px 0 rgba(255,255,255,.08) !important;
+  backdrop-filter: blur(20px) saturate(1.2) !important;
+}
+
+.studio-preview-toolbar {
+  min-height: 34px;
+}
+
+.studio-preview-toolbar button {
+  min-height: 38px !important;
+  padding-inline: 14px !important;
+  border: 1px solid rgba(213,179,107,.42) !important;
+  border-radius: 12px !important;
+  color: #fff !important;
+  background: linear-gradient(135deg, #174f86, #0b2a4c) !important;
+  box-shadow: 0 5px 14px rgba(10,45,82,.18) !important;
+}
+
+.print-cards-preview-card.studio-preview-card {
+  width: min(100%, 470px) !important;
+  margin-inline: auto !important;
+  border-radius: 13px !important;
+  filter: drop-shadow(0 12px 18px rgba(3,16,34,.14));
+  transition: transform .22s ease, filter .22s ease;
+}
+
+.studio-workspace-tabs {
+  display: none !important;
+}
+
+.studio-step-controls {
+  display: none !important;
+}
+
+.studio-stepper-wrap {
+  margin: 10px 0 18px !important;
+}
+
+.studio-section-nav {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  gap: 7px !important;
+  margin: 0 0 14px !important;
+  padding: 7px !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  border: 1px solid var(--studio-line) !important;
+  border-radius: 15px !important;
+  background: var(--studio-surface) !important;
+  box-shadow: 0 8px 22px rgba(13,45,78,.07) !important;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.studio-section-nav::-webkit-scrollbar { display: none; }
+
+.studio-section-tab {
+  min-height: 42px !important;
+  padding: 8px 13px !important;
+  border: 1px solid transparent !important;
+  border-radius: 11px !important;
+  color: #37536f !important;
+  background: transparent !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  transition: color .18s ease, background .18s ease, transform .18s ease !important;
+}
+.studio-section-tab.is-active {
+  color: #fff !important;
+  border-color: rgba(213,179,107,.52) !important;
+  background: linear-gradient(135deg, #1b5b96, #123d6b) !important;
+  box-shadow: 0 6px 16px rgba(23,79,134,.2) !important;
+}
+.studio-section-tab:active { transform: scale(.97); }
+
+.jassas-template-engine {
+  padding: clamp(14px, 2.5vw, 24px) !important;
+  border: 1px solid var(--studio-line) !important;
+  border-radius: 22px !important;
+  background: var(--studio-surface) !important;
+  box-shadow: 0 14px 36px rgba(13,45,78,.07) !important;
+}
+.jassas-template-heading h3 {
+  color: #173f69 !important;
+  font-weight: 900 !important;
+  letter-spacing: -.02em;
+}
+.jassas-template-heading p { color: #647b93 !important; line-height: 1.8 !important; }
+.jassas-template-categories {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0,1fr)) !important;
+  gap: 9px !important;
+}
+.jassas-template-categories button {
+  min-width: 0 !important;
+  min-height: 76px !important;
+  padding: 11px !important;
+  border: 1px solid #d7e2ed !important;
+  border-radius: 15px !important;
+  color: #294966 !important;
+  background: linear-gradient(145deg,#fff,#f3f7fc) !important;
+  box-shadow: 0 5px 14px rgba(23,63,105,.05) !important;
+}
+.jassas-template-categories button.is-active {
+  border-color: #c6a35b !important;
+  color: #173f69 !important;
+  background: linear-gradient(145deg,#fffaf0,#f5e9cc) !important;
+  box-shadow: 0 7px 18px rgba(173,132,55,.12) !important;
+}
+.jassas-template-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+  gap: 11px !important;
+}
+.jassas-template-card {
+  min-width: 0 !important;
+  padding: 10px !important;
+  border: 1px solid #dbe5ef !important;
+  border-radius: 16px !important;
+  background: linear-gradient(145deg,#fff,#f6f9fd) !important;
+  box-shadow: 0 7px 18px rgba(22,55,88,.06) !important;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease !important;
+}
+.jassas-template-card.is-selected {
+  border-color: #c7a052 !important;
+  box-shadow: 0 0 0 2px rgba(199,160,82,.18), 0 10px 22px rgba(22,55,88,.08) !important;
+}
+.jassas-template-card:active { transform: scale(.985); }
+.jassas-template-art {
+  min-height: 88px !important;
+  border-radius: 11px !important;
+}
+.jassas-custom-library {
+  margin-top: 16px !important;
+  padding: 14px !important;
+  border: 1px solid #dce6f0 !important;
+  border-radius: 16px !important;
+  background: #f7faff !important;
+}
+.jassas-save-template-row { gap: 8px !important; }
+.jassas-save-template-row input {
+  min-width: 0 !important;
+  min-height: 44px !important;
+  border: 1px solid #cbd9e8 !important;
+  border-radius: 11px !important;
+  background: #fff !important;
+  color: #183c60 !important;
+}
+.jassas-save-template-row button {
+  min-height: 44px !important;
+  border-radius: 11px !important;
+  color: #fff !important;
+  background: linear-gradient(135deg,#174f86,#0b2a4c) !important;
+}
+
+.print-cards-settings {
+  border: 1px solid var(--studio-line) !important;
+  border-radius: 21px !important;
+  box-shadow: 0 14px 34px rgba(10,38,70,.08) !important;
+}
+.print-cards-settings > h2 {
+  letter-spacing: -.02em;
+}
+.print-cards-row {
+  border-radius: 14px !important;
+  transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease !important;
+}
+.print-cards-row:focus-within {
+  transform: translateY(-1px);
+}
+.print-cards-settings button,
+.print-cards-settings input,
+.print-cards-settings select {
+  touch-action: manipulation;
+}
+
+html[data-auth-theme="dark"] .studio-section-nav {
+  border-color: rgba(137,174,214,.2) !important;
+  background: linear-gradient(145deg,#0d2340,#102b4c) !important;
+  box-shadow: 0 10px 26px rgba(0,0,0,.2) !important;
+}
+html[data-auth-theme="dark"] .studio-section-tab { color: #c5d6e9 !important; }
+html[data-auth-theme="dark"] .studio-section-tab.is-active {
+  color: #fff !important;
+  background: linear-gradient(135deg,#1b5b96,#10365e) !important;
+}
+html[data-auth-theme="dark"] .jassas-template-engine {
+  border-color: rgba(137,174,214,.2) !important;
+  background: linear-gradient(145deg,#0d2340,#102b4c) !important;
+  box-shadow: 0 14px 36px rgba(0,0,0,.2) !important;
+}
+html[data-auth-theme="dark"] .jassas-template-heading h3 { color: #f0d99e !important; }
+html[data-auth-theme="dark"] .jassas-template-heading p { color: #b4c8de !important; }
+html[data-auth-theme="dark"] .jassas-template-categories button,
+html[data-auth-theme="dark"] .jassas-template-card {
+  border-color: #315579 !important;
+  color: #e6f1ff !important;
+  background: linear-gradient(145deg,#153b61,#102d4d) !important;
+}
+html[data-auth-theme="dark"] .jassas-template-categories button.is-active {
+  border-color: #c7a052 !important;
+  color: #fff2c8 !important;
+  background: linear-gradient(145deg,#3a3150,#263e62) !important;
+}
+html[data-auth-theme="dark"] .jassas-custom-library {
+  border-color: #315579 !important;
+  background: #102d4d !important;
+}
+html[data-auth-theme="dark"] .jassas-save-template-row input {
+  border-color: #456b90 !important;
+  background: #0b2340 !important;
+  color: #f0f6ff !important;
+}
+html[data-auth-theme="dark"] .print-cards-settings {
+  border-color: rgba(137,174,214,.2) !important;
+  background: linear-gradient(145deg,#0d2340,#102b4c) !important;
+}
+html[data-auth-theme="dark"] .print-cards-settings .print-cards-row {
+  border-color: #315579 !important;
+  background: linear-gradient(145deg,#153b61,#102d4d) !important;
+}
+
+@media (max-width: 640px) {
+  .print-cards-preview.studio-preview-dock {
+    top: max(4px, env(safe-area-inset-top)) !important;
+    max-height: 38svh !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    padding: 9px !important;
+  }
+  .studio-section-nav { gap: 5px !important; padding: 6px !important; }
+  .studio-section-tab { min-height: 39px !important; padding: 7px 10px !important; font-size: 12px !important; }
+  .jassas-template-categories { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
+  .jassas-template-grid { grid-template-columns: repeat(2,minmax(0,1fr)) !important; gap: 8px !important; }
+  .jassas-template-card { padding: 8px !important; }
+  .jassas-template-art { min-height: 72px !important; }
+  .jassas-save-template-row { display: grid !important; grid-template-columns: minmax(0,1fr) !important; }
+}
+@media (max-width: 360px) {
+  .jassas-template-grid { grid-template-columns: minmax(0,1fr) !important; }
+}
