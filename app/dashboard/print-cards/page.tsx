@@ -1784,7 +1784,7 @@ const fontFamilies: any = {
                 <button key={category.id} type="button" role="tab" aria-selected={templateCategory === category.id}
                   className={templateCategory === category.id ? 'is-active' : ''}
                   onClick={() => changeTemplateCategory(category.id)}>
-                  <span><StudioIcon name={STUDIO_ICON_BY_GLYPH[category.icon] || 'sparkles'} size={18} /></span><strong>{category.title}</strong><small>{category.sub}</small>
+                  <span><StudioIcon name={STUDIO_ICON_BY_GLYPH[category.icon] || 'sparkles'} size={18} /></span><strong>{category.title}</strong><small>{category.sub}</small><em className="jassas-template-category-count">{CARD_DESIGN_TEMPLATES.filter((template) => template.category === category.id).length} قوالب</em>
                 </button>
               ))}
             </div>
