@@ -268,6 +268,7 @@ export default function PrintCardsPage() {
   const [printRetryAvailable, setPrintRetryAvailable] = useState(false)
   const [batchIdempotencyKey, setBatchIdempotencyKey] = useState<string | null>(null)
   const [batchHistory, setBatchHistory] = useState<any[]>([])
+  const [historyQuery, setHistoryQuery] = useState('')
   const [historyLoading, setHistoryLoading] = useState(false)
   const [historyError, setHistoryError] = useState('')
   const [restoringBatchId, setRestoringBatchId] = useState<string | null>(null)
@@ -281,6 +282,20 @@ export default function PrintCardsPage() {
   const [templateCategory, setTemplateCategory] = useState('color-luxury')
   const [customTemplates, setCustomTemplates] = useState<any[]>([])
   const [customTemplateName, setCustomTemplateName] = useState('')
+  const filteredBatchHistory = useMemo(() => {
+    const query = historyQuery.trim().toLocaleLowerCase()
+    if (!query) return batchHistory
+    return batchHistory.filter((batch) => {
+      const id = String(batch.id ?? '').toLocaleLowerCase()
+      const count = String(Number(batch.card_count) || 0)
+      const date = batch.created_at ? new Date(batch.created_at).toLocaleString('ar').toLocaleLowerCase() : ''
+      return id.includes(query) || count.includes(query) || date.includes(query)
+    })
+  }, [batchHistory, historyQuery])
+  const historyCardsTotal = useMemo(
+    () => batchHistory.reduce((total, batch) => total + (Number(batch.card_count) || 0), 0),
+    [batchHistory]
+  )
   const [cardsCountDraft, setCardsCountDraft] = useState('100')
   const [colsCountDraft, setColsCountDraft] = useState('3')
   const previewRef = useRef<HTMLDivElement>(null)
@@ -1627,13 +1642,35 @@ const fontFamilies: any = {
             </button>
           </div>
 
+          {batchHistory.length > 0 && (
+            <div className="studio-history-tools">
+              <div className="studio-history-stat">
+                <strong>{batchHistory.length}</strong>
+                <span>دفعة محفوظة</span>
+              </div>
+              <div className="studio-history-stat">
+                <strong>{historyCardsTotal.toLocaleString('en-US')}</strong>
+                <span>كرت في السجل المحمّل</span>
+              </div>
+              <label className="studio-history-search">
+                <span>بحث في الدفعات</span>
+                <input type="search" value={historyQuery} onChange={(event) => setHistoryQuery(event.target.value)}
+                  placeholder="ابحث بالعدد أو التاريخ أو معرّف الدفعة…" aria-label="البحث في سجل دفعات الطباعة" />
+              </label>
+              <p className="studio-history-result-count">عرض {filteredBatchHistory.length} من {batchHistory.length} دفعة</p>
+            </div>
+          )}
+
           {historyError && <p role="alert" style={{ color: '#fca5a5', fontSize: '13px' }}>{historyError}</p>}
           {historyLoading && batchHistory.length === 0 && <p role="status" style={{ color: '#cbd5e1' }}>جارٍ تحميل الدفعات...</p>}
           {!historyLoading && !historyError && batchHistory.length === 0 && <p style={{ color: '#cbd5e1', fontSize: '14px' }}>لا توجد دفعات محفوظة حتى الآن.</p>}
+          {batchHistory.length > 0 && filteredBatchHistory.length === 0 && (
+            <p role="status" style={{ color: '#cbd5e1', fontSize: '14px' }}>لا توجد دفعات تطابق عبارة البحث. جرّب رقماً أو تاريخاً أو جزءاً من المعرّف.</p>
+          )}
 
-          {batchHistory.length > 0 && (
+          {filteredBatchHistory.length > 0 && (
             <div style={{ display: 'grid', gap: '10px' }}>
-              {batchHistory.map((batch) => (
+              {filteredBatchHistory.map((batch) => (
                 <div key={batch.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap', padding: '13px', borderRadius: '12px', background: 'rgba(15,23,42,0.55)', border: '1px solid rgba(148,163,184,0.2)' }}>
                   <div style={{ minWidth: 0, flex: 1 }}>
                     <div style={{ color: '#f8fafc', fontWeight: 800, fontSize: '14px' }}>{Number(batch.card_count) || 0} كرت</div>
@@ -1643,6 +1680,7 @@ const fontFamilies: any = {
                     <div style={{ color: '#f3d58a', fontSize: '12px', marginTop: '4px' }}>
                       الرصيد بعد الحفظ: {batch.cards_remaining ?? 'غير متاح'}
                     </div>
+                    <div className="studio-history-id" title={String(batch.id)}>معرّف الدفعة: {String(batch.id).slice(0, 8)}…</div>
                   </div>
                   <button type="button" onClick={() => void restoreBatch(String(batch.id))} disabled={restoringBatchId !== null} style={{ minHeight: '44px', padding: '10px 14px', borderRadius: '10px', border: '1px solid rgba(96,165,250,0.65)', background: 'linear-gradient(135deg,#1d4ed8,#4338ca)', color: '#fff', fontWeight: 800, cursor: restoringBatchId !== null ? 'wait' : 'pointer', opacity: restoringBatchId !== null && restoringBatchId !== batch.id ? 0.55 : 1 }}>
                     {restoringBatchId === batch.id ? 'جارٍ الاسترجاع...' : 'استرجاع وإعادة طباعة'}
