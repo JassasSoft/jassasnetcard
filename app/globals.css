@@ -7931,3 +7931,54 @@ html[data-auth-theme="dark"] .print-cards-settings .print-cards-row {
 @media (max-width: 360px) {
   .jassas-template-grid { grid-template-columns: minmax(0,1fr) !important; }
 }
+
+
+/* Quick quantity controls — compact, thumb-friendly and accessible */
+.print-cards-shell .studio-count-control {
+  display:grid;
+  width:100%;
+  min-width:0;
+  gap:9px;
+}
+.print-cards-shell .studio-count-presets {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:7px;
+}
+.print-cards-shell .studio-count-presets button {
+  min-width:0;
+  min-height:40px;
+  padding:7px 8px !important;
+  border:1px solid #c8d8e8 !important;
+  border-radius:11px !important;
+  color:#244967 !important;
+  background:linear-gradient(145deg,#fff,#edf4fb) !important;
+  font-size:13px !important;
+  font-weight:850 !important;
+  font-variant-numeric:tabular-nums;
+}
+.print-cards-shell .studio-count-presets button.is-active {
+  border-color:#c7a052 !important;
+  color:#fff !important;
+  background:linear-gradient(135deg,#1b5b96,#123d6b) !important;
+  box-shadow:0 5px 13px rgba(23,79,134,.18) !important;
+}
+.print-cards-shell .studio-count-hint {
+  color:var(--muted,#7890a8);
+  font-size:11px;
+  line-height:1.6;
+}
+html[data-auth-theme="dark"] .print-cards-shell .studio-count-presets button {
+  border-color:#355b82 !important;
+  color:#dcecff !important;
+  background:linear-gradient(145deg,#153b61,#102d4d) !important;
+}
+html[data-auth-theme="dark"] .print-cards-shell .studio-count-presets button.is-active {
+  border-color:#d5b36b !important;
+  color:#fff !important;
+  background:linear-gradient(135deg,#1b5b96,#10365e) !important;
+}
+@media (max-width:420px) {
+  .print-cards-shell .studio-count-presets { grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
+  .print-cards-shell .studio-count-presets button { min-height:38px; font-size:12px !important; }
+}
