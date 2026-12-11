@@ -73,7 +73,8 @@ const getPrintSheetLayout = (settings: any, cardShape?: string) => {
   const usableWidthMm = Math.max(20, pageWidthMm - marginMm * 2)
   const usableHeightMm = Math.max(20, pageHeightMm - marginMm * 2)
   const cardRatio = (cardShape || settings?.cardShape) === 'square' ? 1 : 1.78
-  const cardWidthMm = (usableWidthMm - gapMm * (columns - 1)) / columns
+  const widthLimitedCardMm = (usableWidthMm - gapMm * (columns - 1)) / columns
+  const cardWidthMm = Math.min(widthLimitedCardMm, usableHeightMm * cardRatio)
   const cardHeightMm = cardWidthMm / cardRatio
   const rows = Math.max(1, Math.floor((usableHeightMm + gapMm) / (cardHeightMm + gapMm)))
   return {
@@ -315,6 +316,7 @@ export default function PrintCardsPage() {
   const [activeField, setActiveField] = useState('')
   const [selectedTextStyleKey, setSelectedTextStyleKey] = useState('network')
   const [activeStudioSection, setActiveStudioSection] = useState('identity')
+  const [activeToolPanel, setActiveToolPanel] = useState<'numbers' | 'typography' | 'dimensions' | null>(null)
   const [studioEntry, setStudioEntry] = useState<'choose' | 'workspace'>('choose')
   const [studioTask, setStudioTask] = useState<'design' | 'print'>('design')
   const [activeDesignTemplate, setActiveDesignTemplate] = useState('color-royal')
@@ -427,7 +429,6 @@ export default function PrintCardsPage() {
     { id: 'time', label: 'الوقت والسعر', icon: '▤', target: 'studio-field-cardTime' },
     { id: 'content', label: 'النصوص', icon: 'Aa', target: 'studio-field-customMessage' },
     { id: 'design', label: 'التصميم', icon: '◈', target: 'studio-section-design' },
-    { id: 'typography', label: 'الخطوط', icon: 'T', target: 'studio-section-typography' },
     { id: 'print', label: 'الطباعة', icon: '▣', target: 'studio-field-count' },
     { id: 'history', label: 'السجل', icon: '◫', target: 'batch-history-heading' },
   ] as const
@@ -487,7 +488,6 @@ export default function PrintCardsPage() {
       ['time', 'studio-field-cardTime'],
       ['content', 'studio-field-customMessage'],
       ['design', 'studio-section-design'],
-      ['typography', 'studio-section-typography'],
       ['print', 'studio-field-count'],
       ['history', 'batch-history-heading'],
     ] as const
@@ -1421,7 +1421,7 @@ const fontFamilies: any = {
     const pageMarkup: string[] = []
     for (let start = 0; start < cardsHTML.length; start += pageCapacity) {
       const pageCards = cardsHTML.slice(start, start + pageCapacity)
-      pageMarkup.push('<section class="print-page"><div class="cards-grid" style="display:grid;grid-template-columns:repeat(' + (batch ? sheet.columns : 1) + ',minmax(0,1fr));gap:' + sheet.gapMm + 'mm;align-items:start;">' + pageCards.join('') + '</div></section>')
+      pageMarkup.push('<section class="print-page"><div class="cards-grid" style="display:grid;grid-template-columns:repeat(' + (batch ? sheet.columns : 1) + ',minmax(0,' + sheet.cardWidthMm + 'mm));gap:' + sheet.gapMm + 'mm;align-items:start;justify-content:start;">' + pageCards.join('') + '</div></section>')
     }
     const pageCount = pageMarkup.length
     printWindow.document.write('<!DOCTYPE html><html dir="rtl"><head><meta charset="UTF-8"><title>كروت جساس - ' + escapeHtml(printSettings.networkName) + '</title><style>' +
@@ -1599,38 +1599,142 @@ const fontFamilies: any = {
 
         </>}
 
-        <nav className="studio-workspace-tabs" aria-label="مساحة العمل">
-          <button type="button" className={studioTask === 'design' ? 'is-active' : ''} onClick={() => { setStudioTask('design'); goToStudioStep('identity') }}><span><StudioIcon name="palette" size={18} /></span><strong>التصميم</strong><small>القوالب والألوان والخطوط</small></button>
-          <button type="button" className={studioTask === 'print' ? 'is-active' : ''} onClick={() => { setStudioTask('print'); goToStudioStep('print') }}><span><StudioIcon name="printer" size={18} /></span><strong>الطباعة</strong><small>المقاسات والتوزيع وملف PDF</small></button>
+        <style jsx>{`
+          .jassas-creative-dock{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;padding:9px;margin:12px 0 18px;border:1px solid rgba(214,173,85,.32);border-radius:18px;background:linear-gradient(135deg,rgba(12,31,62,.94),rgba(20,49,88,.88));box-shadow:0 12px 30px rgba(3,14,34,.18);scrollbar-width:thin}
+          .jassas-creative-dock button{flex:1 0 88px;min-width:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:11px 8px;border:1px solid transparent;border-radius:13px;background:rgba(255,255,255,.055);color:#eaf1fb;cursor:pointer;transition:transform .2s ease,border-color .2s ease,background .2s ease}
+          .jassas-creative-dock button:hover{transform:translateY(-2px);border-color:rgba(214,173,85,.55);background:rgba(255,255,255,.11)}
+          .jassas-creative-dock button.is-active{background:linear-gradient(145deg,rgba(40,91,153,.8),rgba(18,48,87,.95));border-color:#d6ad55;color:#ffe7a5}
+          .jassas-creative-dock strong{font-size:12px}.jassas-creative-dock small{font-size:10px;color:#b9c8dc;white-space:nowrap}
+          .jassas-tool-overlay{position:fixed;inset:0;z-index:1000;display:flex;align-items:flex-end;justify-content:center;padding:16px;background:rgba(3,12,28,.62);backdrop-filter:blur(9px)}
+          .jassas-tool-sheet{width:min(100%,620px);max-height:min(82vh,760px);overflow:auto;padding:20px;border:1px solid rgba(214,173,85,.5);border-radius:24px 24px 18px 18px;background:linear-gradient(155deg,#f8fbff,#eaf1f9 70%,#fff);color:#142b49;box-shadow:0 25px 80px rgba(0,0,0,.34);animation:jassas-sheet-in .24s ease-out}
+          .jassas-tool-sheet-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:14px;margin-bottom:16px;border-bottom:1px solid #d5dfeb}
+          .jassas-tool-sheet-head span{font-size:10px;letter-spacing:1.5px;color:#9a742e;font-weight:900}.jassas-tool-sheet-head h2{font-size:21px;margin:5px 0 0;color:#15365f}
+          .jassas-tool-sheet-head>button{width:38px;height:38px;border:0;border-radius:12px;background:#e2eaf4;color:#17375e;font-size:25px;cursor:pointer}
+          .jassas-tool-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+          .jassas-tool-field{display:flex;flex-direction:column;gap:9px;padding:13px;border:1px solid #d8e1ec;border-radius:14px;background:#fff;font-size:13px;font-weight:700;color:#344b68;min-width:0}
+          .jassas-tool-field input:not([type=range]):not([type=color]),.jassas-tool-field select{width:100%;min-height:42px;padding:9px 11px;border:1px solid #cbd7e5;border-radius:10px;background:#f8fafc;color:#132d4e;font:inherit}
+          .jassas-tool-field input[type=range]{width:100%;accent-color:#245b9c}.jassas-tool-field input[type=color]{width:100%;height:38px;border:0;background:transparent}
+          .jassas-tool-readout{grid-column:1/-1;padding:16px;border-radius:14px;background:linear-gradient(135deg,#102b50,#24578c);color:#fff;display:flex;flex-direction:column;gap:6px}
+          .jassas-tool-readout span,.jassas-tool-readout small{color:#c7d8ec;font-size:12px}.jassas-tool-readout strong{font-size:26px;letter-spacing:2px;color:#f5d98d}
+          .jassas-shape-options{display:flex;gap:8px}.jassas-shape-options button{flex:1;min-height:42px;border:1px solid #cbd7e5;border-radius:10px;background:#f8fafc;color:#24415f;font-weight:700}.jassas-shape-options button.is-active{background:#173d6c;color:#ffe7a5;border-color:#d6ad55}
+          .jassas-tool-sheet-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px;padding-top:14px;border-top:1px solid #d5dfeb}.jassas-tool-sheet-foot span{font-size:11px;color:#62748b}.jassas-tool-sheet-foot button{min-width:90px;min-height:42px;border:0;border-radius:12px;background:linear-gradient(135deg,#1c4d83,#286aa8);color:#fff;font-weight:800}
+          @keyframes jassas-sheet-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+          @media(max-width:520px){.jassas-tool-grid{grid-template-columns:1fr}.jassas-tool-sheet{padding:16px}.jassas-tool-sheet-foot{align-items:stretch;flex-direction:column}.jassas-tool-sheet-foot button{width:100%}}
+        `}</style>
+        <nav className="jassas-creative-dock" aria-label="أدوات الاستوديو">
+          <button type="button" className={studioTask === 'design' ? 'is-active' : ''} onClick={() => { setStudioTask('design'); goToStudioStep('identity') }}>
+            <StudioIcon name="palette" size={19} /><strong>التصميم</strong><small>الهوية والمظهر</small>
+          </button>
+          <button type="button" onClick={() => { setStudioTask('design'); document.getElementById('studio-section-templates')?.scrollIntoView({behavior:'smooth',block:'start'}) }}>
+            <StudioIcon name="layers" size={19} /><strong>القوالب</strong><small>معرض جساس</small>
+          </button>
+          <button type="button" onClick={() => setActiveToolPanel('numbers')}>
+            <StudioIcon name="number" size={19} /><strong>الأرقام</strong><small>الطول والتوليد</small>
+          </button>
+          <button type="button" onClick={() => setActiveToolPanel('typography')}>
+            <StudioIcon name="type" size={19} /><strong>الكتابة</strong><small>الخط والتنسيق</small>
+          </button>
+          <button type="button" onClick={() => setActiveToolPanel('dimensions')}>
+            <StudioIcon name="ruler" size={19} /><strong>الأبعاد</strong><small>الشكل والإطار</small>
+          </button>
+          <button type="button" className={studioTask === 'print' ? 'is-active' : ''} onClick={() => { setStudioTask('print'); goToStudioStep('print') }}>
+            <StudioIcon name="printer" size={19} /><strong>الطباعة</strong><small>الورق وPDF</small>
+          </button>
+          <button type="button" onClick={() => document.getElementById('batch-history-heading')?.scrollIntoView({behavior:'smooth',block:'start'})}>
+            <StudioIcon name="history" size={19} /><strong>السجل</strong><small>الدفعات</small>
+          </button>
         </nav>
 
-        <div className="studio-stepper-wrap" hidden={studioTask === 'print'}>
-          <nav className="studio-section-nav" aria-label="خطوات إعداد تصميم الكرت">
-          {studioSectionSteps.map((section) => (
-            <button
-              key={section.id}
-              type="button"
-              className={`studio-section-tab${activeStudioSection === section.id ? ' is-active' : ''}`}
-              aria-current={activeStudioSection === section.id ? 'location' : undefined}
-              onClick={() => goToStudioStep(section.id)}
-            >
-              <span className="studio-section-icon" aria-hidden="true"><StudioIcon name={STUDIO_ICON_BY_GLYPH[section.icon] || 'sparkles'} size={15} /></span>
-              <span>{section.label}</span>
-            </button>
-          ))}
-          </nav>
-          <div className="studio-step-controls">
-            <button type="button" onClick={() => {
-              const index = studioSectionSteps.findIndex((item) => item.id === activeStudioSection)
-              goToStudioStep(studioSectionSteps[Math.max(0, index - 1)].id)
-            }} disabled={activeStudioSection === studioSectionSteps[0].id}>السابق</button>
-            <span>{Math.max(1, studioSectionSteps.findIndex((item) => item.id === activeStudioSection) + 1)} / {studioSectionSteps.length}</span>
-            <button type="button" onClick={() => {
-              const index = studioSectionSteps.findIndex((item) => item.id === activeStudioSection)
-              goToStudioStep(studioSectionSteps[Math.min(studioSectionSteps.length - 1, index + 1)].id)
-            }} disabled={activeStudioSection === studioSectionSteps[studioSectionSteps.length - 1].id}>التالي ←</button>
+        {activeToolPanel && (
+          <div className="jassas-tool-overlay" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setActiveToolPanel(null) }}>
+            <section className="jassas-tool-sheet" role="dialog" aria-modal="true" aria-labelledby="jassas-tool-title">
+              <div className="jassas-tool-sheet-head">
+                <div>
+                  <span>JASSAS QUICK CONTROLS</span>
+                  <h2 id="jassas-tool-title">{activeToolPanel === 'numbers' ? 'استوديو الأرقام' : activeToolPanel === 'typography' ? 'استوديو الكتابة' : 'استوديو الأبعاد'}</h2>
+                </div>
+                <button type="button" aria-label="إغلاق" onClick={() => setActiveToolPanel(null)}>×</button>
+              </div>
+
+              {activeToolPanel === 'numbers' && (
+                <div className="jassas-tool-grid">
+                  <label className="jassas-tool-field">بادئة رقم الكرت
+                    <input inputMode="numeric" value={formData.usernamePrefix} maxLength={12} onChange={(event) => setFormData({...formData, usernamePrefix:event.target.value.replace(/[^0-9]/g,'').slice(0,12)})} />
+                  </label>
+                  <label className="jassas-tool-field">طول الرقم: <b>{formData.usernameLength} أرقام</b>
+                    <input type="range" min="6" max="12" value={formData.usernameLength} onChange={(event) => setFormData({...formData, usernameLength:Number(event.target.value)})} />
+                  </label>
+                  <label className="jassas-tool-field">كمية الكروت
+                    <input type="number" min="1" max="10000" value={cardsCountDraft} onChange={(event) => setCardsCountDraft(event.target.value)} />
+                  </label>
+                  <label className="jassas-tool-field">أعمدة الورقة
+                    <select value={colsCountDraft} onChange={(event) => {setColsCountDraft(event.target.value); setFormData({...formData,colsCount:Number(event.target.value)||1})}}>
+                      {[1,2,3,4,5,6].map((n)=><option key={n} value={n}>{n} أعمدة</option>)}
+                    </select>
+                  </label>
+                  <div className="jassas-tool-readout"><span>مثال مباشر للرقم</span><strong>{previewNumber}</strong><small>تتغير المعاينة فوراً عند تعديل البادئة أو الطول.</small></div>
+                </div>
+              )}
+
+              {activeToolPanel === 'typography' && (
+                <div className="jassas-tool-grid">
+                  <label className="jassas-tool-field">العنصر المراد تنسيقه
+                    <select value={selectedTextStyleKey} onChange={(event) => setSelectedTextStyleKey(event.target.value)}>
+                      <option value="network">اسم الشبكة</option><option value="username">رقم الكرت</option><option value="validity">الصلاحية</option><option value="time">الوقت</option><option value="data">البيانات</option><option value="price">السعر</option><option value="distributor">الموزع</option><option value="offer">العرض</option><option value="recharge">نص الشحن</option><option value="customMessage">العبارة الحرة</option><option value="warning">التنبيه</option>
+                    </select>
+                  </label>
+                  <label className="jassas-tool-field">حجم الخط: <b>{selectedTextStyle.fontSize}px</b>
+                    <input type="range" min="8" max="40" value={selectedTextStyle.fontSize} onChange={(event) => setFormData({...formData,textStyles:{...formData.textStyles,[selectedTextStyleKey]:{...selectedTextStyle,fontSize:Number(event.target.value)}}})} />
+                  </label>
+                  <label className="jassas-tool-field">نوع الخط
+                    <select value={selectedTextStyle.fontFamily} onChange={(event) => setFormData({...formData,textStyles:{...formData.textStyles,[selectedTextStyleKey]:{...selectedTextStyle,fontFamily:event.target.value}}})}>
+                      <option value="default">افتراضي</option><option value="arabic">عربي واضح</option><option value="kufi">كوفي</option><option value="naskh">نسخ</option><option value="system">خط النظام</option><option value="sans">حديث</option><option value="serif">كلاسيكي</option><option value="mono">رقمي</option>
+                    </select>
+                  </label>
+                  <label className="jassas-tool-field">محاذاة الكتابة
+                    <select value={selectedTextStyle.align} onChange={(event) => setFormData({...formData,textStyles:{...formData.textStyles,[selectedTextStyleKey]:{...selectedTextStyle,align:event.target.value}}})}>
+                      <option value="right">يمين</option><option value="center">وسط</option><option value="left">يسار</option>
+                    </select>
+                  </label>
+                  <label className="jassas-tool-field">لون الكتابة
+                    <input type="color" disabled={formData.cardStyle === 'plain'} value={selectedTextStyle.color} onChange={(event) => setFormData({...formData,textStyles:{...formData.textStyles,[selectedTextStyleKey]:{...selectedTextStyle,color:event.target.value}}})} />
+                  </label>
+                  <label className="jassas-tool-field">إظهار العنصر
+                    <select value={selectedTextStyle.show === false ? 'no' : 'yes'} onChange={(event) => setFormData({...formData,textStyles:{...formData.textStyles,[selectedTextStyleKey]:{...selectedTextStyle,show:event.target.value === 'yes'}}})}>
+                      <option value="yes">ظاهر على الكرت</option><option value="no">مخفي</option>
+                    </select>
+                  </label>
+                </div>
+              )}
+
+              {activeToolPanel === 'dimensions' && (
+                <div className="jassas-tool-grid">
+                  <div className="jassas-tool-field"><span>شكل البطاقة</span>
+                    <div className="jassas-shape-options">
+                      <button type="button" className={formData.cardShape === 'rectangle' ? 'is-active' : ''} onClick={() => setFormData({...formData,cardShape:'rectangle'})}>▭ مستطيل</button>
+                      <button type="button" className={formData.cardShape === 'square' ? 'is-active' : ''} onClick={() => setFormData({...formData,cardShape:'square'})}>□ مربع</button>
+                    </div>
+                  </div>
+                  <label className="jassas-tool-field">سمك الإطار: <b>{formData.borderWidth}px</b>
+                    <input type="range" min="1" max="8" value={formData.borderWidth} onChange={(event) => setFormData({...formData,borderWidth:Number(event.target.value)})} />
+                  </label>
+                  <label className="jassas-tool-field">حجم رمز QR: <b>{formData.qrSize}px</b>
+                    <input type="range" min="40" max="80" value={formData.qrSize} onChange={(event) => setFormData({...formData,qrSize:Number(event.target.value)})} />
+                  </label>
+                  <label className="jassas-tool-field">تأثير البطاقة
+                    <select value={formData.cardEffect} onChange={(event) => setFormData({...formData,cardEffect:event.target.value})}>
+                      <option value="plain">بسيط</option><option value="gradient">تدرج لوني</option><option value="3d">بارز ثلاثي الأبعاد</option><option value="shadow">ظل ناعم</option><option value="glow">توهج</option>
+                    </select>
+                  </label>
+                </div>
+              )}
+              <div className="jassas-tool-sheet-foot">
+                <span>التغييرات تنعكس مباشرة على معاينة الكرت.</span>
+                <button type="button" onClick={() => setActiveToolPanel(null)}>تم</button>
+              </div>
+            </section>
           </div>
-        </div>
+        )}
 
         {studioTask === 'design' && (
           <div className="studio-template-area">
