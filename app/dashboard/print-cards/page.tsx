@@ -1418,10 +1418,12 @@ const fontFamilies: any = {
     }
     const sheet = getPrintSheetLayout(printSettings, cardsToPrint[0]?.cardShape)
     const pageCapacity = batch ? sheet.cardsPerPage : 1
+    const singleCardWidthMm = Math.min(sheet.pageWidthMm - sheet.marginMm * 2, (sheet.pageHeightMm - sheet.marginMm * 2) * (cardsToPrint[0]?.cardShape === 'square' ? 1 : 1.78))
+    const renderedCardWidthMm = batch ? sheet.cardWidthMm : singleCardWidthMm
     const pageMarkup: string[] = []
     for (let start = 0; start < cardsHTML.length; start += pageCapacity) {
       const pageCards = cardsHTML.slice(start, start + pageCapacity)
-      pageMarkup.push('<section class="print-page"><div class="cards-grid" style="display:grid;grid-template-columns:repeat(' + (batch ? sheet.columns : 1) + ',minmax(0,' + sheet.cardWidthMm + 'mm));gap:' + sheet.gapMm + 'mm;align-items:start;justify-content:start;">' + pageCards.join('') + '</div></section>')
+      pageMarkup.push('<section class="print-page"><div class="cards-grid" style="display:grid;grid-template-columns:repeat(' + (batch ? sheet.columns : 1) + ',minmax(0,' + renderedCardWidthMm + 'mm));gap:' + sheet.gapMm + 'mm;align-items:start;justify-content:start;">' + pageCards.join('') + '</div></section>')
     }
     const pageCount = pageMarkup.length
     printWindow.document.write('<!DOCTYPE html><html dir="rtl"><head><meta charset="UTF-8"><title>كروت جساس - ' + escapeHtml(printSettings.networkName) + '</title><style>' +
@@ -1619,6 +1621,7 @@ const fontFamilies: any = {
           .jassas-shape-options{display:flex;gap:8px}.jassas-shape-options button{flex:1;min-height:42px;border:1px solid #cbd7e5;border-radius:10px;background:#f8fafc;color:#24415f;font-weight:700}.jassas-shape-options button.is-active{background:#173d6c;color:#ffe7a5;border-color:#d6ad55}
           .jassas-tool-sheet-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px;padding-top:14px;border-top:1px solid #d5dfeb}.jassas-tool-sheet-foot span{font-size:11px;color:#62748b}.jassas-tool-sheet-foot button{min-width:90px;min-height:42px;border:0;border-radius:12px;background:linear-gradient(135deg,#1c4d83,#286aa8);color:#fff;font-weight:800}
           @keyframes jassas-sheet-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+          #studio-section-typography{display:none!important}
           @media(max-width:520px){.jassas-tool-grid{grid-template-columns:1fr}.jassas-tool-sheet{padding:16px}.jassas-tool-sheet-foot{align-items:stretch;flex-direction:column}.jassas-tool-sheet-foot button{width:100%}}
         `}</style>
         <nav className="jassas-creative-dock" aria-label="أدوات الاستوديو">
