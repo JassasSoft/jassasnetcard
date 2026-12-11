@@ -282,6 +282,12 @@ export default function PrintCardsPage() {
   const [templateCategory, setTemplateCategory] = useState('color-luxury')
   const [customTemplates, setCustomTemplates] = useState<any[]>([])
   const [customTemplateName, setCustomTemplateName] = useState('')
+  const [customTemplateQuery, setCustomTemplateQuery] = useState('')
+  const filteredCustomTemplates = useMemo(() => {
+    const query = customTemplateQuery.trim().toLocaleLowerCase()
+    if (!query) return customTemplates
+    return customTemplates.filter((template) => `${template.name ?? ''} ${template.category ?? ''}`.toLocaleLowerCase().includes(query))
+  }, [customTemplates, customTemplateQuery])
   const filteredBatchHistory = useMemo(() => {
     const query = historyQuery.trim().toLocaleLowerCase()
     if (!query) return batchHistory
@@ -634,6 +640,27 @@ export default function PrintCardsPage() {
       .select('id,name,category,design,created_at,updated_at').single()
     if (error) { alert('تعذر تعديل اسم القالب.'); return }
     setCustomTemplates((items) => items.map((item) => item.id === template.id ? data : item))
+  }
+
+  const duplicateCustomTemplate = async (template: any) => {
+    if (!user?.id) { alert('انتهت جلسة الدخول. سجّل الدخول ثم حاول مجدداً.'); return }
+    if (customTemplates.length >= 12) { alert('وصلت إلى الحد الأقصى: 12 قالباً. احذف قالباً قديماً أولاً.'); return }
+    const baseName = String(template.name || 'قالب')
+    const copyName = (baseName + ' - نسخة').slice(0, 48)
+    const supabase = createClient()
+    const { data, error } = await supabase
+      .from('card_design_templates')
+      .insert({ user_id: user.id, name: copyName, category: template.category, design: template.design })
+      .select('id,name,category,design,created_at,updated_at')
+      .single()
+    if (error) {
+      alert(error.message.includes('CARD_TEMPLATE_LIMIT_REACHED')
+        ? 'وصلت إلى الحد الأقصى: 12 قالباً.'
+        : 'تعذر نسخ القالب. تحقق من الاتصال ثم حاول مرة أخرى.')
+      return
+    }
+    setCustomTemplates((items) => [data, ...items])
+    setCustomTemplateQuery('')
   }
 
   const deleteCustomTemplate = async (template: any) => {
@@ -1600,20 +1627,33 @@ const fontFamilies: any = {
               {customTemplates.length === 0 ? (
                 <p className="jassas-empty-templates">لم تحفظ قوالب بعد. اضبط التصميم ثم احفظه هنا لتستخدمه لاحقاً.</p>
               ) : (
-                <div className="jassas-saved-template-list">
-                  {customTemplates.map((template) => (
-                    <div className="jassas-saved-template" key={template.id}>
-                      <button type="button" className="jassas-saved-template-apply"
-                        onClick={() => applyDesignSnapshot(template.design, 'saved:' + template.id, template.category)}>
-                        <span className="jassas-saved-template-icon">✦</span>
-                        <span><strong>{template.name}</strong><small>{template.category === 'plain-simple' ? 'عادي مبسط' : template.category === 'plain-luxury' ? 'عادي فاخر' : template.category === 'color-simple' ? 'ملون مبسط' : 'ملون فاخر'}</small></span>
-                        <b>تطبيق</b>
-                      </button>
-                      <button type="button" aria-label={'تعديل اسم ' + template.name} title="تعديل الاسم" onClick={() => void renameCustomTemplate(template)}>✎</button>
-                      <button type="button" aria-label={'حذف ' + template.name} title="حذف القالب" onClick={() => void deleteCustomTemplate(template)}>×</button>
+                <>
+                  <label className="jassas-template-search">
+                    <span>بحث في قوالبك المحفوظة</span>
+                    <input type="search" value={customTemplateQuery} onChange={(event) => setCustomTemplateQuery(event.target.value)}
+                      placeholder="ابحث باسم القالب أو فئته…" aria-label="البحث في القوالب المحفوظة" />
+                  </label>
+                  <p className="jassas-template-search-count">عرض {filteredCustomTemplates.length} من {customTemplates.length} قالب</p>
+                  {filteredCustomTemplates.length === 0 ? (
+                    <p className="jassas-empty-templates">لا توجد قوالب تطابق البحث. جرّب كلمة أخرى.</p>
+                  ) : (
+                    <div className="jassas-saved-template-list">
+                      {filteredCustomTemplates.map((template) => (
+                        <div className="jassas-saved-template" key={template.id}>
+                          <button type="button" className="jassas-saved-template-apply"
+                            onClick={() => applyDesignSnapshot(template.design, 'saved:' + template.id, template.category)}>
+                            <span className="jassas-saved-template-icon">✦</span>
+                            <span><strong>{template.name}</strong><small>{template.category === 'plain-simple' ? 'عادي مبسط' : template.category === 'plain-luxury' ? 'عادي فاخر' : template.category === 'color-simple' ? 'ملون مبسط' : 'ملون فاخر'}</small></span>
+                            <b>تطبيق</b>
+                          </button>
+                          <button type="button" aria-label={'نسخ ' + template.name} title="إنشاء نسخة مستقلة" onClick={() => void duplicateCustomTemplate(template)} disabled={customTemplates.length >= 12}>⧉</button>
+                          <button type="button" aria-label={'تعديل اسم ' + template.name} title="تعديل الاسم" onClick={() => void renameCustomTemplate(template)}>✎</button>
+                          <button type="button" aria-label={'حذف ' + template.name} title="حذف القالب" onClick={() => void deleteCustomTemplate(template)}>×</button>
+                        </div>
+                      ))}
                     </div>
-                  ))}
-                </div>
+                  )}
+                </>
               )}
             </div>
           </section>
