@@ -72,7 +72,7 @@ const getPrintSheetLayout = (settings: any, cardShape?: string) => {
   const columns = Math.min(6, Math.max(1, Math.round(Number(settings?.colsCount) || 3)))
   const usableWidthMm = Math.max(20, pageWidthMm - marginMm * 2)
   const usableHeightMm = Math.max(20, pageHeightMm - marginMm * 2)
-  const cardRatio = (cardShape || settings?.cardShape) === 'square' ? 1 : 1.586
+  const cardRatio = (cardShape || settings?.cardShape) === 'square' ? 1 : 1.78
   const cardWidthMm = (usableWidthMm - gapMm * (columns - 1)) / columns
   const cardHeightMm = cardWidthMm / cardRatio
   const rows = Math.max(1, Math.floor((usableHeightMm + gapMm) / (cardHeightMm + gapMm)))
