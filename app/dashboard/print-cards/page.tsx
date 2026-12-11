@@ -138,6 +138,14 @@ const CARD_DESIGN_TEMPLATES = [
   { id: 'color-royal', name: 'الأزرق الملكي', note: 'ملون فاخر · أزرق عميق وذهب', category: 'color-luxury', cardStyle: 'colored', colorScheme: 'blue-gold', cardEffect: '3d', cardShape: 'rectangle', borderWidth: 3, borderColor: '#f7d77a', accent: '#f7d77a', textColor: '#fffaf0', fontFamily: 'kufi' },
   { id: 'color-midnight', name: 'ليل وذهب', note: 'ملون فاخر · أسود وذهبي متوهج', category: 'color-luxury', cardStyle: 'colored', colorScheme: 'black-gold', cardEffect: 'glow', cardShape: 'square', borderWidth: 3, borderColor: '#facc15', accent: '#facc15', textColor: '#fff7d6', fontFamily: 'serif' },
   { id: 'color-amethyst', name: 'جمشت فضي', note: 'ملون فاخر · بنفسجي وفضي', category: 'color-luxury', cardStyle: 'colored', colorScheme: 'purple-silver', cardEffect: '3d', cardShape: 'rectangle', borderWidth: 2, borderColor: '#d8b4fe', accent: '#e9d5ff', textColor: '#ffffff', fontFamily: 'arabic' },
+  { id: 'plain-ledger', name: 'سجل هندسي', note: 'عادي مبسط · شبكة معلومات دقيقة', category: 'plain-simple', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: 'plain', cardShape: 'rectangle', borderWidth: 2, borderColor: '#374151', accent: '#374151', textColor: '#111827', fontFamily: 'sans' },
+  { id: 'plain-stamp', name: 'ختم أصيل', note: 'عادي مبسط · طابع مطبوع كلاسيكي', category: 'plain-simple', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: 'shadow', cardShape: 'square', borderWidth: 2, borderColor: '#4b5563', accent: '#4b5563', textColor: '#111827', fontFamily: 'serif' },
+  { id: 'plain-arch', name: 'قوس عربي', note: 'عادي فاخر · إطار معماري وزخرفة', category: 'plain-luxury', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: '3d', cardShape: 'rectangle', borderWidth: 3, borderColor: '#111827', accent: '#111827', textColor: '#111827', fontFamily: 'kufi' },
+  { id: 'plain-seal', name: 'الختم الفضي', note: 'عادي فاخر · توازن ومساحات راقية', category: 'plain-luxury', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: 'shadow', cardShape: 'square', borderWidth: 3, borderColor: '#6b7280', accent: '#374151', textColor: '#111827', fontFamily: 'naskh' },
+  { id: 'color-lagoon', name: 'بحيرة استوائية', note: 'ملون مبسط · تركواز وأزرق بحري', category: 'color-simple', cardStyle: 'three-color', colorScheme: 'blue-green', cardEffect: 'gradient', cardShape: 'rectangle', borderWidth: 2, borderColor: '#5eead4', accent: '#5eead4', textColor: '#ffffff', fontFamily: 'sans' },
+  { id: 'color-citrus', name: 'حمضيات', note: 'ملون مبسط · أخضر وذهبي مشرق', category: 'color-simple', cardStyle: 'three-color', colorScheme: 'green-gold', cardEffect: 'gradient', cardShape: 'square', borderWidth: 2, borderColor: '#facc15', accent: '#facc15', textColor: '#ffffff', fontFamily: 'arabic' },
+  { id: 'color-obsidian', name: 'سبج ملكي', note: 'ملون فاخر · فحمي ونحاس مصقول', category: 'color-luxury', cardStyle: 'colored', colorScheme: 'black-gold', cardEffect: 'glow', cardShape: 'rectangle', borderWidth: 3, borderColor: '#d6ad55', accent: '#d6ad55', textColor: '#fff7e6', fontFamily: 'kufi' },
+  { id: 'color-sapphire', name: 'ياقوت أزرق', note: 'ملون فاخر · أزرق ياقوتي وفضة', category: 'color-luxury', cardStyle: 'colored', colorScheme: 'blue-gold', cardEffect: '3d', cardShape: 'square', borderWidth: 3, borderColor: '#cbd5e1', accent: '#bfdbfe', textColor: '#ffffff', fontFamily: 'serif' },
 ] as const
 
 const getTemplateCategoryLabel = (category: unknown) => {
@@ -1780,6 +1788,14 @@ const fontFamilies: any = {
                   'color-royal': 'linear-gradient(135deg,#071b3a,#2457a6,#d6ad55)',
                   'color-midnight': 'linear-gradient(135deg,#020617,#111827,#facc15)',
                   'color-amethyst': 'linear-gradient(135deg,#312e81,#8b5cf6,#e9d5ff)',
+                  'plain-ledger': 'linear-gradient(90deg,#fff 0 24%,#d1d5db 24.5% 25%,#fff 25.5% 49%,#d1d5db 49.5% 50%,#fff 50.5%),linear-gradient(#fff,#e5e7eb)',
+                  'plain-stamp': 'radial-gradient(circle at center,#fff 0 28%,#e5e7eb 29% 30%,#fff 31% 100%)',
+                  'plain-arch': 'linear-gradient(90deg,#111827 0 2%,#fff 2% 98%,#111827 98%),linear-gradient(#fff,#e5e7eb)',
+                  'plain-seal': 'radial-gradient(circle at 50% 50%,#fff 0 36%,#d1d5db 37% 39%,#fff 40%)',
+                  'color-lagoon': 'linear-gradient(135deg,#064e3b,#0e7490,#5eead4)',
+                  'color-citrus': 'linear-gradient(135deg,#14532d,#84cc16,#facc15)',
+                  'color-obsidian': 'linear-gradient(135deg,#09090b,#27272a 58%,#b45309)',
+                  'color-sapphire': 'linear-gradient(135deg,#082f49,#1d4ed8,#cbd5e1)',
                 }
                 return (
                   <button key={template.id} type="button" aria-pressed={selected}
