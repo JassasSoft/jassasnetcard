@@ -1782,17 +1782,29 @@ const fontFamilies: any = {
           )}
 
           <InputRow activeField={activeField} label="عدد الكروت" icon="▣" fieldId="count">
-            <input type="text" inputMode="numeric" pattern="[0-9]*" autoComplete="off" value={cardsCountDraft} onChange={(e) => {
-              const next = e.target.value.replace(/[^0-9]/g, '').slice(0, 5)
-              setCardsCountDraft(next)
-              if (next !== '' && Number(next) >= 1 && Number(next) <= 10000) setFormData((current) => ({ ...current, cardsCount: Number(next) }))
-              setActiveField('count')
-            }} onBlur={() => {
-              const parsed = Number(cardsCountDraft)
-              if (!cardsCountDraft || !Number.isInteger(parsed) || parsed < 1 || parsed > 10000) {
-                setCardsCountDraft(String(formData.cardsCount))
-              }
-            }} aria-label="عدد الكروت من 1 إلى 10000" style={{ flex: 1, padding: '12px', background: 'rgba(0,0,0,0.5)', border: '2px solid rgba(124,58,237,0.45)', borderRadius: '10px', color: '#fff', fontSize: '16px', textAlign: 'center', minWidth: 0 }} />
+            <div className="studio-count-control">
+              <input type="text" inputMode="numeric" pattern="[0-9]*" autoComplete="off" value={cardsCountDraft} onChange={(e) => {
+                const next = e.target.value.replace(/[^0-9]/g, '').slice(0, 5)
+                setCardsCountDraft(next)
+                if (next !== '' && Number(next) >= 1 && Number(next) <= 10000) setFormData((current) => ({ ...current, cardsCount: Number(next) }))
+                setActiveField('count')
+              }} onBlur={() => {
+                const parsed = Number(cardsCountDraft)
+                if (!cardsCountDraft || !Number.isInteger(parsed) || parsed < 1 || parsed > 10000) {
+                  setCardsCountDraft(String(formData.cardsCount))
+                }
+              }} aria-label="عدد الكروت من 1 إلى 10000" style={{ flex: 1, padding: '12px', background: 'rgba(0,0,0,0.5)', border: '2px solid rgba(124,58,237,0.45)', borderRadius: '10px', color: '#fff', fontSize: '16px', textAlign: 'center', minWidth: 0 }} />
+              <div className="studio-count-presets" role="group" aria-label="اختيار عدد كروت سريع">
+                {[10, 50, 100, 250, 500, 1000].map((quantity) => (
+                  <button key={quantity} type="button" aria-pressed={formData.cardsCount === quantity}
+                    className={formData.cardsCount === quantity ? 'is-active' : ''}
+                    onClick={() => { setCardsCountDraft(String(quantity)); setFormData((current) => ({ ...current, cardsCount: quantity })); setActiveField('count') }}>
+                    {quantity.toLocaleString('en-US')}{formData.cardsCount === quantity ? ' ✓' : ''}
+                  </button>
+                ))}
+              </div>
+              <small className="studio-count-hint">يمكنك إدخال أي عدد من 1 إلى 10,000 كرت.</small>
+            </div>
           </InputRow>
 
           <InputRow activeField={activeField} label="عدد الأعمدة" icon="" fieldId="cols">
