@@ -128,24 +128,30 @@ const DEFAULT_TEXT_STYLES = {
 const CARD_DESIGN_TEMPLATES = [
   { id: 'plain-paper', name: 'ورق نقي', note: 'عادي مبسط · أبيض نقي وحبر أسود', category: 'plain-simple', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: 'plain', cardShape: 'rectangle', borderWidth: 1, borderColor: '#d1d5db', accent: '#111827', textColor: '#111827', fontFamily: 'naskh' },
   { id: 'plain-ink', name: 'حبر كلاسيكي', note: 'عادي مبسط · تباين أحادي للطباعة', category: 'plain-simple', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: 'plain', cardShape: 'rectangle', borderWidth: 1, borderColor: '#111827', accent: '#111827', textColor: '#111827', fontFamily: 'system' },
-  { id: 'plain-blueprint', name: 'شبكة هندسية', note: 'عادي مبسط · تقسيمات وخطوط سوداء', category: 'plain-simple', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: 'plain', cardShape: 'square', borderWidth: 2, borderColor: '#111827', accent: '#111827', textColor: '#111827', fontFamily: 'sans' },
+  { id: 'plain-blueprint', name: 'شبكة هندسية', note: 'عادي مبسط · تقسيمات وخطوط سوداء', category: 'plain-simple', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: 'plain', cardShape: 'rectangle', borderWidth: 2, borderColor: '#111827', accent: '#111827', textColor: '#111827', fontFamily: 'sans' },
   { id: 'plain-gold-frame', name: 'الإطار الملكي الأحادي', note: 'عادي فاخر · إطار وزخرفة بالأبيض والأسود', category: 'plain-luxury', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: '3d', cardShape: 'rectangle', borderWidth: 3, borderColor: '#111827', accent: '#111827', textColor: '#111827', fontFamily: 'kufi' },
-  { id: 'plain-noir', name: 'أسود ملكي', note: 'عادي فاخر · حبر أسود على ورق أبيض', category: 'plain-luxury', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: 'shadow', cardShape: 'square', borderWidth: 2, borderColor: '#111827', accent: '#111827', textColor: '#111827', fontFamily: 'serif' },
+  { id: 'plain-noir', name: 'أسود ملكي', note: 'عادي فاخر · حبر أسود على ورق أبيض', category: 'plain-luxury', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: 'shadow', cardShape: 'rectangle', borderWidth: 2, borderColor: '#111827', accent: '#111827', textColor: '#111827', fontFamily: 'serif' },
   { id: 'plain-heritage', name: 'تراث عربي', note: 'عادي فاخر · زخارف عربية أحادية اللون', category: 'plain-luxury', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: '3d', cardShape: 'rectangle', borderWidth: 3, borderColor: '#4b5563', accent: '#111827', textColor: '#111827', fontFamily: 'naskh' },
   { id: 'color-ocean', name: 'محيط هادئ', note: 'ملون مبسط · أزرق وتركواز', category: 'color-simple', cardStyle: 'three-color', colorScheme: 'blue-green', cardEffect: 'gradient', cardShape: 'rectangle', borderWidth: 1, borderColor: '#67e8f9', accent: '#67e8f9', textColor: '#ffffff', fontFamily: 'sans' },
-  { id: 'color-sky', name: 'سماء صافية', note: 'ملون مبسط · أبيض وأزرق', category: 'color-simple', cardStyle: 'three-color', colorScheme: 'white-blue', cardEffect: 'gradient', cardShape: 'square', borderWidth: 1, borderColor: '#60a5fa', accent: '#2563eb', textColor: '#172033', fontFamily: 'system' },
+  { id: 'color-sky', name: 'سماء صافية', note: 'ملون مبسط · أبيض وأزرق', category: 'color-simple', cardStyle: 'three-color', colorScheme: 'white-blue', cardEffect: 'gradient', cardShape: 'rectangle', borderWidth: 1, borderColor: '#60a5fa', accent: '#2563eb', textColor: '#172033', fontFamily: 'system' },
   { id: 'color-emerald', name: 'زمرد منعش', note: 'ملون مبسط · أخضر متوازن', category: 'color-simple', cardStyle: 'three-color', colorScheme: 'green-gold', cardEffect: 'gradient', cardShape: 'rectangle', borderWidth: 2, borderColor: '#a3e635', accent: '#d9f99d', textColor: '#ffffff', fontFamily: 'arabic' },
   { id: 'color-royal', name: 'الأزرق الملكي', note: 'ملون فاخر · أزرق عميق وذهب', category: 'color-luxury', cardStyle: 'colored', colorScheme: 'blue-gold', cardEffect: '3d', cardShape: 'rectangle', borderWidth: 3, borderColor: '#f7d77a', accent: '#f7d77a', textColor: '#fffaf0', fontFamily: 'kufi' },
-  { id: 'color-midnight', name: 'ليل وذهب', note: 'ملون فاخر · أسود وذهبي متوهج', category: 'color-luxury', cardStyle: 'colored', colorScheme: 'black-gold', cardEffect: 'glow', cardShape: 'square', borderWidth: 3, borderColor: '#facc15', accent: '#facc15', textColor: '#fff7d6', fontFamily: 'serif' },
+  { id: 'color-midnight', name: 'ليل وذهب', note: 'ملون فاخر · أسود وذهبي متوهج', category: 'color-luxury', cardStyle: 'colored', colorScheme: 'black-gold', cardEffect: 'glow', cardShape: 'rectangle', borderWidth: 3, borderColor: '#facc15', accent: '#facc15', textColor: '#fff7d6', fontFamily: 'serif' },
   { id: 'color-amethyst', name: 'جمشت فضي', note: 'ملون فاخر · بنفسجي وفضي', category: 'color-luxury', cardStyle: 'colored', colorScheme: 'purple-silver', cardEffect: '3d', cardShape: 'rectangle', borderWidth: 2, borderColor: '#d8b4fe', accent: '#e9d5ff', textColor: '#ffffff', fontFamily: 'arabic' },
   { id: 'plain-ledger', name: 'سجل هندسي', note: 'عادي مبسط · شبكة معلومات دقيقة', category: 'plain-simple', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: 'plain', cardShape: 'rectangle', borderWidth: 2, borderColor: '#374151', accent: '#374151', textColor: '#111827', fontFamily: 'sans' },
-  { id: 'plain-stamp', name: 'ختم أصيل', note: 'عادي مبسط · طابع مطبوع كلاسيكي', category: 'plain-simple', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: 'shadow', cardShape: 'square', borderWidth: 2, borderColor: '#4b5563', accent: '#4b5563', textColor: '#111827', fontFamily: 'serif' },
+  { id: 'plain-stamp', name: 'ختم أصيل', note: 'عادي مبسط · طابع مطبوع كلاسيكي', category: 'plain-simple', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: 'shadow', cardShape: 'rectangle', borderWidth: 2, borderColor: '#4b5563', accent: '#4b5563', textColor: '#111827', fontFamily: 'serif' },
   { id: 'plain-arch', name: 'قوس عربي', note: 'عادي فاخر · إطار معماري وزخرفة', category: 'plain-luxury', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: '3d', cardShape: 'rectangle', borderWidth: 3, borderColor: '#111827', accent: '#111827', textColor: '#111827', fontFamily: 'kufi' },
-  { id: 'plain-seal', name: 'الختم الفضي', note: 'عادي فاخر · توازن ومساحات راقية', category: 'plain-luxury', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: 'shadow', cardShape: 'square', borderWidth: 3, borderColor: '#6b7280', accent: '#374151', textColor: '#111827', fontFamily: 'naskh' },
+  { id: 'plain-seal', name: 'الختم الفضي', note: 'عادي فاخر · توازن ومساحات راقية', category: 'plain-luxury', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: 'shadow', cardShape: 'rectangle', borderWidth: 3, borderColor: '#6b7280', accent: '#374151', textColor: '#111827', fontFamily: 'naskh' },
   { id: 'color-lagoon', name: 'بحيرة استوائية', note: 'ملون مبسط · تركواز وأزرق بحري', category: 'color-simple', cardStyle: 'three-color', colorScheme: 'blue-green', cardEffect: 'gradient', cardShape: 'rectangle', borderWidth: 2, borderColor: '#5eead4', accent: '#5eead4', textColor: '#ffffff', fontFamily: 'sans' },
-  { id: 'color-citrus', name: 'حمضيات', note: 'ملون مبسط · أخضر وذهبي مشرق', category: 'color-simple', cardStyle: 'three-color', colorScheme: 'green-gold', cardEffect: 'gradient', cardShape: 'square', borderWidth: 2, borderColor: '#facc15', accent: '#facc15', textColor: '#ffffff', fontFamily: 'arabic' },
+  { id: 'color-citrus', name: 'حمضيات', note: 'ملون مبسط · أخضر وذهبي مشرق', category: 'color-simple', cardStyle: 'three-color', colorScheme: 'green-gold', cardEffect: 'gradient', cardShape: 'rectangle', borderWidth: 2, borderColor: '#facc15', accent: '#facc15', textColor: '#ffffff', fontFamily: 'arabic' },
   { id: 'color-obsidian', name: 'سبج ملكي', note: 'ملون فاخر · فحمي ونحاس مصقول', category: 'color-luxury', cardStyle: 'colored', colorScheme: 'black-gold', cardEffect: 'glow', cardShape: 'rectangle', borderWidth: 3, borderColor: '#d6ad55', accent: '#d6ad55', textColor: '#fff7e6', fontFamily: 'kufi' },
-  { id: 'color-sapphire', name: 'ياقوت أزرق', note: 'ملون فاخر · أزرق ياقوتي وفضة', category: 'color-luxury', cardStyle: 'colored', colorScheme: 'blue-gold', cardEffect: '3d', cardShape: 'square', borderWidth: 3, borderColor: '#cbd5e1', accent: '#bfdbfe', textColor: '#ffffff', fontFamily: 'serif' },
+  { id: 'color-sapphire', name: 'ياقوت أزرق', note: 'ملون فاخر · أزرق ياقوتي وفضة', category: 'color-luxury', cardStyle: 'colored', colorScheme: 'blue-gold', cardEffect: '3d', cardShape: 'rectangle', borderWidth: 3, borderColor: '#cbd5e1', accent: '#bfdbfe', textColor: '#ffffff', fontFamily: 'serif' },
+  { id: 'color-firestorm', name: 'لهيب جساس', note: 'ملون فاخر · أحمر متوهج وتدرج ناري', category: 'color-luxury', cardStyle: 'colored', colorScheme: 'firestorm', cardEffect: 'glow', cardShape: 'rectangle', borderWidth: 3, borderColor: '#ff6b35', accent: '#ffd166', textColor: '#fffaf0', fontFamily: 'kufi' },
+  { id: 'color-neon-spectrum', name: 'طيف نيون', note: 'ملون فاخر · بنفسجي وأزرق بتوهج مضيء', category: 'color-luxury', cardStyle: 'colored', colorScheme: 'neon-spectrum', cardEffect: 'glow', cardShape: 'rectangle', borderWidth: 2, borderColor: '#70fff0', accent: '#70fff0', textColor: '#ffffff', fontFamily: 'sans' },
+  { id: 'color-aurora', name: 'الشفق القطبي', note: 'ملون فاخر · مزيج زمردي وبنفسجي', category: 'color-luxury', cardStyle: 'colored', colorScheme: 'aurora', cardEffect: '3d', cardShape: 'rectangle', borderWidth: 3, borderColor: '#67e8f9', accent: '#a7f3d0', textColor: '#ffffff', fontFamily: 'arabic' },
+  { id: 'color-royal-stripes', name: 'خطوط ملكية', note: 'ملون فاخر · شرائط هندسية أزرق وذهب', category: 'color-luxury', cardStyle: 'colored', colorScheme: 'royal-stripes', cardEffect: '3d', cardShape: 'rectangle', borderWidth: 3, borderColor: '#f7d77a', accent: '#f7d77a', textColor: '#ffffff', fontFamily: 'kufi' },
+  { id: 'plain-double-engrave', name: 'النقش المزدوج', note: 'عادي فاخر · إطاران أسودان ونقش كلاسيكي', category: 'plain-luxury', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: '3d', cardShape: 'rectangle', borderWidth: 4, borderColor: '#111827', accent: '#111827', textColor: '#111827', fontFamily: 'serif' },
+  { id: 'plain-architect', name: 'هندسة جساس', note: 'عادي فاخر · تقسيم معماري وخطوط دقيقة', category: 'plain-luxury', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: 'shadow', cardShape: 'rectangle', borderWidth: 2, borderColor: '#374151', accent: '#111827', textColor: '#111827', fontFamily: 'kufi' },
 ] as const
 
 const getTemplateCategoryLabel = (category: unknown) => {
@@ -327,8 +333,8 @@ export default function PrintCardsPage() {
   const [activeToolPanel, setActiveToolPanel] = useState<'numbers' | 'typography' | 'dimensions' | null>(null)
   const [studioEntry, setStudioEntry] = useState<'choose' | 'workspace'>('choose')
   const [studioTask, setStudioTask] = useState<'design' | 'print'>('design')
-  const [activeDesignTemplate, setActiveDesignTemplate] = useState('color-royal')
-  const [templateCategory, setTemplateCategory] = useState('color-luxury')
+  const [activeDesignTemplate, setActiveDesignTemplate] = useState('plain-paper')
+  const [templateCategory, setTemplateCategory] = useState('plain-simple')
   const [customTemplates, setCustomTemplates] = useState<any[]>([])
   const [customTemplateName, setCustomTemplateName] = useState('')
   const [customTemplateQuery, setCustomTemplateQuery] = useState('')
@@ -371,7 +377,7 @@ export default function PrintCardsPage() {
     cardTimeType: 'hour',
     cardPrice: '500',
     distributor: '',
-    usernameColor: '#FFD700',
+    usernameColor: '#111827',
     usernameLength: 8,
     usernamePrefix: '86',
     cardsCount: 100,
@@ -380,10 +386,10 @@ export default function PrintCardsPage() {
     paperOrientation: 'portrait',
     paperMarginMm: 10,
     cardGapMm: 3,
-    cardStyle: 'colored',
+    cardStyle: 'plain',
     cardBackgroundImage: '',
-    cardEffect: 'gradient',
-    colorScheme: 'blue-gold',
+    cardEffect: 'plain',
+    colorScheme: 'white-blue',
     cardShape: 'rectangle',
     enableQR: true,
     qrSize: 55,
@@ -393,13 +399,13 @@ export default function PrintCardsPage() {
     cardNumberFontSize: 22,
     infoFontSize: 12,
     labelFontSize: 10,
-    networkColor: '#ffffff',
-    cardNumberColor: '#FFD700',
-    infoColor: '#ffffff',
-    labelColor: '#e0e0e0',
+    networkColor: '#111827',
+    cardNumberColor: '#111827',
+    infoColor: '#111827',
+    labelColor: '#4b5563',
     borderWidth: 2,
     borderStyle: 'solid',
-    borderColor: '#FFD700',
+    borderColor: '#111827',
     fontFamily: 'default'
   })
 
@@ -419,7 +425,7 @@ export default function PrintCardsPage() {
     setFormData((current) => ({
       ...current, cardStyle: nextStyle,
       colorScheme: isPlain ? 'white-blue' : category === 'color-simple' ? 'blue-green' : 'blue-gold',
-      cardEffect: nextEffect, cardBackgroundImage: isPlain ? '' : current.cardBackgroundImage,
+      cardEffect: nextEffect, cardShape: 'rectangle', cardBackgroundImage: isPlain ? '' : current.cardBackgroundImage,
       usernameColor: isPlain ? '#111827' : '#FFD700',
       networkColor: isPlain ? '#111827' : '#172033',
       cardNumberColor: isPlain ? '#111827' : '#172033',
@@ -748,6 +754,10 @@ export default function PrintCardsPage() {
     'black-gold': { bg: 'linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #FFD700 100%)', accent: '#FFD700', text: '#FFD700', border: '#FFD700' },
     'white-blue': { bg: 'linear-gradient(135deg, #ffffff 0%, #e0eafc 50%, #0066cc 100%)', accent: '#0066cc', text: '#0066cc', border: '#0066cc' },
     'lime-green': { bg: 'linear-gradient(135deg, #263B16 0%, #5F8F24 45%, #B7F34A 100%)', accent: '#B7F34A', text: '#FFFFFF', border: '#D9FF83' },
+    'firestorm': { bg: 'linear-gradient(125deg, #240000 0%, #8f0b16 28%, #f04418 58%, #ffb21c 82%, #fff0a6 100%)', accent: '#ffd166', text: '#fffaf0', border: '#ff6b35' },
+    'neon-spectrum': { bg: 'linear-gradient(135deg, #09051f 0%, #5122a8 32%, #087eae 68%, #36f1cd 100%)', accent: '#70fff0', text: '#ffffff', border: '#a78bfa' },
+    'aurora': { bg: 'linear-gradient(125deg, #062b35 0%, #087f70 36%, #4c4cb8 72%, #b56bd8 100%)', accent: '#a7f3d0', text: '#ffffff', border: '#67e8f9' },
+    'royal-stripes': { bg: 'repeating-linear-gradient(135deg, #07152f 0 18px, #174ea6 18px 36px, #07152f 36px 54px, #b78a2c 54px 60px)', accent: '#f7d77a', text: '#ffffff', border: '#f7d77a' },
   }
 
   const getCardColors = (style: string, scheme: string) => {
@@ -1484,34 +1494,40 @@ const fontFamilies: any = {
               <h2 id="studio-entry-title">ابدأ تصميم كروتك</h2>
               <p>اختر نوع الكروت، ثم انتقل إلى التصميم أو تجهيز الطباعة.</p>
             </div>
-            <div className="studio-entry-grid">
+            <div className="studio-entry-grid studio-entry-grid-four">
               <button type="button" className="studio-entry-card studio-entry-plain" onClick={() => { changeTemplateCategory('plain-simple'); setStudioTask('design'); setStudioEntry('workspace') }}>
-                <span className="studio-entry-art"><span><StudioIcon name="file" size={25} /></span><i>JASSAS NET</i><small>HOTSPOT VOUCHER</small></span>
-                <strong>الكروت العادية</strong>
-                <small>أسود وأبيض فقط؛ واضح واقتصادي للطباعة</small>
-                <span className="studio-entry-features">حبر أسود · ورق أبيض · إطارات وزخارف أحادية</span>
-                <b>اختيار الكروت العادية ←</b>
+                <span className="studio-entry-art"><span><StudioIcon name="file" size={25} /></span><i>JASSAS NET</i><small>MONO · SIMPLE</small></span>
+                <strong>العادي المبسط</strong>
+                <small>صفحة مستقلة للتصميم الاقتصادي الواضح</small>
+                <span className="studio-entry-features">أبيض وأسود · إعدادات سهلة · طباعة موفرة</span>
+                <b>فتح الاستوديو المبسط ←</b>
+              </button>
+              <button type="button" className="studio-entry-card studio-entry-plain" onClick={() => { changeTemplateCategory('plain-luxury'); setStudioTask('design'); setStudioEntry('workspace') }}>
+                <span className="studio-entry-art"><span><StudioIcon name="layers" size={25} /></span><i>JASSAS NET</i><small>MONO · SIGNATURE</small></span>
+                <strong>العادي الفاخر</strong>
+                <small>كل أدوات التصميم والزخرفة دون أي ألوان</small>
+                <span className="studio-entry-features">إطارات مزدوجة · نقوش · بروز وظلال أحادية</span>
+                <b>فتح الاستوديو الفاخر ←</b>
               </button>
               <button type="button" className="studio-entry-card studio-entry-color" onClick={() => { changeTemplateCategory('color-simple'); setStudioTask('design'); setStudioEntry('workspace') }}>
-                <span className="studio-entry-art"><span><StudioIcon name="palette" size={25} /></span><i>JASSAS NET</i><small>PREMIUM HOTSPOT</small></span>
-                <strong>الكروت الملونة</strong>
-                <small>ألوان كاملة وخلفيات وتدرجات وتأثيرات متنوعة</small>
-                <span className="studio-entry-features">تدرجات · زخارف · قوالب ملونة</span>
-                <b>اختيار الكروت الملونة ←</b>
+                <span className="studio-entry-art"><span><StudioIcon name="palette" size={25} /></span><i>JASSAS NET</i><small>COLOR · SIMPLE</small></span>
+                <strong>الملون المبسط</strong>
+                <small>ألوان متوازنة وتصميم عملي وسهل القراءة</small>
+                <span className="studio-entry-features">ثلاثة ألوان · تدرجات هادئة · خلفيات نظيفة</span>
+                <b>فتح الاستوديو الملون ←</b>
+              </button>
+              <button type="button" className="studio-entry-card studio-entry-color" onClick={() => { changeTemplateCategory('color-luxury'); setStudioTask('design'); setStudioEntry('workspace') }}>
+                <span className="studio-entry-art"><span><StudioIcon name="sparkles" size={25} /></span><i>JASSAS NET</i><small>COLOR · SIGNATURE</small></span>
+                <strong>الملون الفاخر</strong>
+                <small>استوديو كامل للتأثيرات والألوان الجريئة</small>
+                <span className="studio-entry-features">لهب · توهج · تدرج · مزيج ومخططات</span>
+                <b>فتح الاستوديو الملون الفاخر ←</b>
               </button>
             </div>
           </section>
         ) : (
           <>
-            <div className="studio-workspace-topline studio-card-type-switch" role="group" aria-label="اختيار فئة الكروت">
-              <span className="studio-type-switch-label">فئة الكروت</span>
-              <button type="button" className={['plain','luxury'].includes(formData.cardStyle) ? 'is-active' : ''} aria-pressed={['plain','luxury'].includes(formData.cardStyle)} onClick={() => changeTemplateCategory('plain-simple')}>
-                <span aria-hidden="true"><StudioIcon name="file" size={20} /></span><strong>الكروت العادية</strong><small>أسود وأبيض</small>
-              </button>
-              <button type="button" className={['three-color','colored'].includes(formData.cardStyle) ? 'is-active' : ''} aria-pressed={['three-color','colored'].includes(formData.cardStyle)} onClick={() => changeTemplateCategory('color-simple')}>
-                <span aria-hidden="true"><StudioIcon name="palette" size={20} /></span><strong>الكروت الملونة</strong><small>ألوان كاملة</small>
-              </button>
-            </div>
+
                     {studioTask === 'design' && <>
         {/* المعاينة الديناميكية - تظهر في وضع التصميم فقط */}
         <div ref={previewRef} className="print-cards-preview studio-preview-dock" style={{
@@ -1796,6 +1812,12 @@ const fontFamilies: any = {
                   'color-citrus': 'linear-gradient(135deg,#14532d,#84cc16,#facc15)',
                   'color-obsidian': 'linear-gradient(135deg,#09090b,#27272a 58%,#b45309)',
                   'color-sapphire': 'linear-gradient(135deg,#082f49,#1d4ed8,#cbd5e1)',
+                  'color-firestorm': 'linear-gradient(125deg,#240000,#8f0b16,#f04418,#ffb21c,#fff0a6)',
+                  'color-neon-spectrum': 'linear-gradient(135deg,#09051f,#5122a8,#087eae,#36f1cd)',
+                  'color-aurora': 'linear-gradient(125deg,#062b35,#087f70,#4c4cb8,#b56bd8)',
+                  'color-royal-stripes': 'repeating-linear-gradient(135deg,#07152f 0 12px,#174ea6 12px 24px,#07152f 24px 36px,#b78a2c 36px 42px)',
+                  'plain-double-engrave': 'linear-gradient(white,white),repeating-linear-gradient(0deg,#111827 0 1px,transparent 1px 7px)',
+                  'plain-architect': 'linear-gradient(90deg,#111827 0 2%,#fff 2% 98%,#111827 98%),linear-gradient(#fff,#e5e7eb)',
                 }
                 return (
                   <button key={template.id} type="button" aria-pressed={selected}
