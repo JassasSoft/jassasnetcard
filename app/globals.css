@@ -8154,3 +8154,26 @@ html[data-auth-theme="light"] .print-cards-shell .jassas-template-search input::
     font-size: 15px;
   }
 }
+
+/* Template category counters: compact, readable on touch screens. */
+.print-cards-shell .jassas-template-category-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 20px;
+  margin-top: 3px;
+  padding: 2px 7px;
+  border: 1px solid rgba(199,160,82,.34);
+  border-radius: 999px;
+  color: #80622b;
+  background: rgba(213,179,107,.12);
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 850;
+  line-height: 1.2;
+}
+html[data-auth-theme="dark"] .print-cards-shell .jassas-template-category-count {
+  border-color: rgba(213,179,107,.38);
+  color: #f0d99e;
+  background: rgba(213,179,107,.1);
+}
