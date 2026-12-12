@@ -8177,3 +8177,59 @@ html[data-auth-theme="dark"] .print-cards-shell .jassas-template-category-count 
   color: #f0d99e;
   background: rgba(213,179,107,.1);
 }
+
+/* Studio preview: card ink mode is independent from the app's dark theme. */
+.print-cards-shell .studio-preview-card[data-card-style="plain"] {
+  color: #111827 !important;
+  background: #ffffff !important;
+  background-image: none !important;
+  border: 2px solid #111827 !important;
+  outline: 1px solid #9ca3af !important;
+  outline-offset: -7px;
+  box-shadow: 0 8px 20px rgba(15,23,42,.14), inset 0 1px 0 #fff !important;
+}
+.print-cards-shell .studio-preview-card[data-card-style="plain"]::before {
+  border-color: #9ca3af !important;
+}
+.print-cards-shell .studio-preview-card[data-card-style="plain"] > div[style*="grid-area: header"],
+.print-cards-shell .studio-preview-card[data-card-style="plain"] > div[style*="grid-area: username"],
+.print-cards-shell .studio-preview-card[data-card-style="plain"] > div[style*="grid-area: info"],
+.print-cards-shell .studio-preview-card[data-card-style="plain"] > div[style*="grid-area: footer"] {
+  color: #111827 !important;
+  background: #f3f4f6 !important;
+  border-color: #9ca3af !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+.print-cards-shell .studio-preview-card[data-card-style="plain"] > div[style*="grid-area: header"] > div {
+  background: #fff !important;
+  border-color: #9ca3af !important;
+  box-shadow: none !important;
+}
+.print-cards-shell .studio-preview-card[data-card-style="plain"] > div[style*="grid-area: info"] > div {
+  color: #111827 !important;
+  background: #fff !important;
+  border-color: #d1d5db !important;
+  box-shadow: none !important;
+}
+.print-cards-shell .studio-preview-card[data-card-style="plain"] :is(h3, strong, span, small, div, p) {
+  text-shadow: none !important;
+}
+.print-cards-shell .studio-preview-card[data-card-style="plain"] .studio-card-watermark {
+  display: none;
+}
+
+/* Four template families remain fully visible on narrow phone screens. */
+@media (max-width: 640px) {
+  .print-cards-shell .jassas-template-categories {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+  .print-cards-shell .jassas-template-categories > button {
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+}
