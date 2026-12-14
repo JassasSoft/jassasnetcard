@@ -883,6 +883,7 @@ export default function PrintCardsPage() {
     const allowedStyles = ['plain', 'luxury', 'three-color', 'colored']
     const resolvedCategory = categoryOverride || templateCategory
     const isMonochromeCategory = resolvedCategory.startsWith('plain-')
+    const isSavedTemplate = templateId.startsWith('saved:')
     const resolvedCardStyle = isMonochromeCategory
       ? 'plain'
       : resolvedCategory === 'color-simple'
@@ -892,31 +893,57 @@ export default function PrintCardsPage() {
           : (allowedStyles.includes(design.cardStyle) ? design.cardStyle : 'colored')
     const allowedSchemes = Object.keys(colorSchemes)
     const allowedEffects = ['plain', 'gradient', '3d', 'shadow', 'glow']
-    const allowedShapes = ['rectangle', 'square']
     const allowedFonts = Object.keys(fontFamilies)
-    setFormData((current) => ({
-      ...current,
-      templateId,
-      cardStyle: resolvedCardStyle,
-      colorScheme: isMonochromeCategory ? 'white-blue' : allowedSchemes.includes(design.colorScheme) ? design.colorScheme : current.colorScheme,
-      cardEffect: isMonochromeCategory ? (['plain', '3d', 'shadow'].includes(design.cardEffect) ? design.cardEffect : resolvedCategory === 'plain-luxury' ? '3d' : 'plain') : allowedEffects.includes(design.cardEffect) ? design.cardEffect : current.cardEffect,
-      cardShape: allowedShapes.includes(design.cardShape) ? design.cardShape : current.cardShape,
-      borderWidth: Number.isFinite(Number(design.borderWidth)) ? Math.min(8, Math.max(1, Number(design.borderWidth))) : current.borderWidth,
-      borderStyle: ['solid', 'dashed', 'dotted'].includes(design.borderStyle) ? design.borderStyle : current.borderStyle,
-      borderColor: isMonochromeCategory ? '#111827' : /^#[0-9a-f]{6}$/i.test(String(design.borderColor)) ? design.borderColor : current.borderColor,
-      fontFamily: allowedFonts.includes(design.fontFamily) ? design.fontFamily : current.fontFamily,
-      usernameColor: isMonochromeCategory ? '#111827' : /^#[0-9a-f]{6}$/i.test(String(design.usernameColor)) ? design.usernameColor : current.usernameColor,
-      networkFontSize: Number.isFinite(Number(design.networkFontSize)) ? Math.min(40, Math.max(8, Number(design.networkFontSize))) : current.networkFontSize,
-      cardNumberFontSize: Number.isFinite(Number(design.cardNumberFontSize)) ? Math.min(40, Math.max(8, Number(design.cardNumberFontSize))) : current.cardNumberFontSize,
-      infoFontSize: Number.isFinite(Number(design.infoFontSize)) ? Math.min(30, Math.max(8, Number(design.infoFontSize))) : current.infoFontSize,
-      labelFontSize: Number.isFinite(Number(design.labelFontSize)) ? Math.min(24, Math.max(8, Number(design.labelFontSize))) : current.labelFontSize,
-      networkColor: isMonochromeCategory ? '#111827' : /^#[0-9a-f]{6}$/i.test(String(design.networkColor)) ? design.networkColor : current.networkColor,
-      cardNumberColor: isMonochromeCategory ? '#111827' : /^#[0-9a-f]{6}$/i.test(String(design.cardNumberColor)) ? design.cardNumberColor : current.cardNumberColor,
-      infoColor: isMonochromeCategory ? '#111827' : /^#[0-9a-f]{6}$/i.test(String(design.infoColor)) ? design.infoColor : current.infoColor,
-      labelColor: isMonochromeCategory ? '#4b5563' : /^#[0-9a-f]{6}$/i.test(String(design.labelColor)) ? design.labelColor : current.labelColor,
-      textStyles: normalizeTextStylesForCardStyle(design.textStyles, resolvedCardStyle),
-      cardBackgroundImage: isMonochromeCategory ? '' : current.cardBackgroundImage,
-    }))
+    const isHex = (value: unknown): value is string =>
+      typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value)
+    const resolvedScheme = isMonochromeCategory
+      ? 'white-blue'
+      : allowedSchemes.includes(design.colorScheme) ? design.colorScheme : 'blue-gold'
+    const schemeText = (colorSchemes as any)[resolvedScheme]?.text
+    const templateTextColor = isMonochromeCategory
+      ? '#111827'
+      : resolvedCardStyle === 'three-color'
+        ? '#172033'
+        : isHex(design.textColor) ? design.textColor : isHex(schemeText) ? schemeText : '#ffffff'
+    const templateAccent = isMonochromeCategory
+      ? '#111827'
+      : isHex(design.accent) ? design.accent
+        : isHex(design.borderColor) ? design.borderColor
+          : (colorSchemes as any)[resolvedScheme]?.accent || '#d6ad55'
+    setFormData((current) => {
+      const normalizedStyles = normalizeTextStylesForCardStyle(design.textStyles, resolvedCardStyle)
+      const resolvedTextStyles = design.textStyles
+        ? normalizedStyles
+        : Object.fromEntries(Object.entries(normalizedStyles).map(([key, value]) => [
+            key,
+            { ...value, color: templateTextColor, borderColor: templateAccent }
+          ]))
+      return {
+        ...current,
+        templateId,
+        cardStyle: resolvedCardStyle,
+        colorScheme: resolvedScheme,
+        cardEffect: isMonochromeCategory
+          ? (['plain', '3d', 'shadow'].includes(design.cardEffect) ? design.cardEffect : resolvedCategory === 'plain-luxury' ? '3d' : 'plain')
+          : allowedEffects.includes(design.cardEffect) ? design.cardEffect : 'gradient',
+        cardShape: isSavedTemplate && ['rectangle', 'square'].includes(design.cardShape) ? design.cardShape : 'rectangle',
+        borderWidth: Number.isFinite(Number(design.borderWidth)) ? Math.min(8, Math.max(1, Number(design.borderWidth))) : current.borderWidth,
+        borderStyle: ['solid', 'dashed', 'dotted'].includes(design.borderStyle) ? design.borderStyle : 'solid',
+        borderColor: isMonochromeCategory ? '#111827' : templateAccent,
+        fontFamily: allowedFonts.includes(design.fontFamily) ? design.fontFamily : current.fontFamily,
+        usernameColor: templateTextColor,
+        networkColor: templateTextColor,
+        cardNumberColor: templateTextColor,
+        infoColor: templateTextColor,
+        labelColor: isMonochromeCategory ? '#4b5563' : resolvedCardStyle === 'three-color' ? '#334155' : '#e5e7eb',
+        networkFontSize: Number.isFinite(Number(design.networkFontSize)) ? Math.min(40, Math.max(8, Number(design.networkFontSize))) : current.networkFontSize,
+        cardNumberFontSize: Number.isFinite(Number(design.cardNumberFontSize)) ? Math.min(40, Math.max(8, Number(design.cardNumberFontSize))) : current.cardNumberFontSize,
+        infoFontSize: Number.isFinite(Number(design.infoFontSize)) ? Math.min(30, Math.max(8, Number(design.infoFontSize))) : current.infoFontSize,
+        labelFontSize: Number.isFinite(Number(design.labelFontSize)) ? Math.min(24, Math.max(8, Number(design.labelFontSize))) : current.labelFontSize,
+        textStyles: resolvedTextStyles,
+        cardBackgroundImage: typeof design.cardBackgroundImage === 'string' ? design.cardBackgroundImage : '',
+      }
+    })
     setTemplateCategory(resolvedCategory)
     setActiveDesignTemplate(templateId)
     setActiveField('cardStyle')
