@@ -2136,7 +2136,7 @@ const fontFamilies: any = {
                   <button key={template.id} type="button" aria-pressed={selected}
                     className={'jassas-template-card' + (selected ? ' is-selected' : '')}
                     onClick={() => applyDesignSnapshot(template, template.id, template.category)}>
-                    <span className="jassas-template-art" data-category={template.category} data-template-id={template.id} style={{ background: swatches[template.id] }}>
+                    <span className="jassas-template-art" data-category={template.category} data-template-id={template.id} data-template-layout={getTemplateLayout(template.id)} style={{ background: swatches[template.id] }}>
                       <span className="jassas-template-art-inner"><b>JASSAS NET</b><strong>86 123456</strong><small>INTERNET CARD</small></span>
                     </span>
                     <span className="jassas-template-meta"><strong>{template.name}</strong><small>{template.note}</small></span>
