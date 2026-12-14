@@ -2140,6 +2140,10 @@ const fontFamilies: any = {
                   'color-layout-bottom': 'linear-gradient(180deg,#dbeafe 0 68%,#1d4ed8 68% 100%)',
                   'color-layout-split': 'linear-gradient(90deg,#071b3a 0 38%,#2563eb 38% 100%)',
                   'color-layout-brand': 'linear-gradient(180deg,#111827 0 70%,#d6ad55 70% 100%)',
+
+                  'plain-stamp': 'radial-gradient(circle at 50% 50%,#fff 0 32%,#111827 33% 35%,#fff 36% 100%)',
+                  'plain-seal': 'radial-gradient(circle at 50% 50%,#fff 0 34%,#6b7280 35% 38%,#fff 39% 100%)',
+                  'color-royal-stripes': 'repeating-linear-gradient(135deg,#07152f 0 10px,#174ea6 10px 20px,#d6ad55 20px 24px)',
                 }
                 return (
                   <button key={template.id} type="button" aria-pressed={selected}
