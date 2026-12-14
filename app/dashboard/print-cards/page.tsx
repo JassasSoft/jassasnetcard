@@ -150,8 +150,11 @@ const CARD_DESIGN_TEMPLATES = [
   { id: 'color-neon-spectrum', name: 'طيف نيون', note: 'ملون فاخر · بنفسجي وأزرق بتوهج مضيء', category: 'color-luxury', cardStyle: 'colored', colorScheme: 'neon-spectrum', cardEffect: 'glow', cardShape: 'rectangle', borderWidth: 2, borderColor: '#70fff0', accent: '#70fff0', textColor: '#ffffff', fontFamily: 'sans' },
   { id: 'color-aurora', name: 'الشفق القطبي', note: 'ملون فاخر · مزيج زمردي وبنفسجي', category: 'color-luxury', cardStyle: 'colored', colorScheme: 'aurora', cardEffect: '3d', cardShape: 'rectangle', borderWidth: 3, borderColor: '#67e8f9', accent: '#a7f3d0', textColor: '#ffffff', fontFamily: 'arabic' },
   { id: 'color-royal-stripes', name: 'خطوط ملكية', note: 'ملون فاخر · شرائط هندسية أزرق وذهب', category: 'color-luxury', cardStyle: 'colored', colorScheme: 'royal-stripes', cardEffect: '3d', cardShape: 'rectangle', borderWidth: 3, borderColor: '#f7d77a', accent: '#f7d77a', textColor: '#ffffff', fontFamily: 'kufi' },
+  { id: 'color-cobalt-band', name: 'كوبالت جساس', note: 'ملون فاخر · شريط أزرق عميق وهوية ذهبية', category: 'color-luxury', cardStyle: 'colored', colorScheme: 'blue-gold', cardEffect: '3d', cardShape: 'rectangle', borderWidth: 3, borderColor: '#f7d77a', accent: '#f7d77a', textColor: '#ffffff', fontFamily: 'kufi' },
   { id: 'plain-double-engrave', name: 'النقش المزدوج', note: 'عادي فاخر · إطاران أسودان ونقش كلاسيكي', category: 'plain-luxury', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: '3d', cardShape: 'rectangle', borderWidth: 4, borderColor: '#111827', accent: '#111827', textColor: '#111827', fontFamily: 'serif' },
   { id: 'plain-architect', name: 'هندسة جساس', note: 'عادي فاخر · تقسيم معماري وخطوط دقيقة', category: 'plain-luxury', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: 'shadow', cardShape: 'rectangle', borderWidth: 2, borderColor: '#374151', accent: '#111827', textColor: '#111827', fontFamily: 'kufi' },
+  { id: 'plain-black-band', name: 'الشريط الأسود', note: 'عادي فاخر · اسم الشبكة بحبر أبيض فوق شريط أسود', category: 'plain-luxury', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: 'plain', cardShape: 'rectangle', borderWidth: 2, borderColor: '#111827', accent: '#111827', textColor: '#111827', fontFamily: 'kufi', textStyles: { network: { color: '#ffffff', background: '#111827' } } },
+  { id: 'plain-editorial', name: 'تحرير صحفي', note: 'عادي فاخر · عنوان قوي ومساحات بيضاء وخطوط فاصلة', category: 'plain-luxury', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: 'shadow', cardShape: 'rectangle', borderWidth: 2, borderColor: '#111827', accent: '#111827', textColor: '#111827', fontFamily: 'serif' },
 ] as const
 
 const getTemplateCategoryLabel = (category: unknown) => {
@@ -1532,7 +1535,7 @@ const fontFamilies: any = {
             </div>
           </div>
           <div style={{ display: 'flex', justifyContent: 'center' }}>
-            <div className="print-cards-preview-card studio-preview-card" data-card-shape={previewCard.cardShape} data-card-style={previewCard.cardStyle} style={{ ...getCardStyle(previewCard, activeField !== ''), maxWidth: previewCard.cardShape === 'square' ? '280px' : '440px', width: '100%', aspectRatio: previewCard.cardShape === 'square' ? '1 / 1' : '1.78 / 1', height: 'auto', maxHeight: 'none', minHeight: 0, boxSizing: 'border-box', position: 'relative', overflow: 'hidden', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1.15fr)', gridTemplateAreas: '"header header" "username info" "footer footer"', alignItems: 'start', gap: '6px', padding: '10px' }}>
+            <div className="print-cards-preview-card studio-preview-card" data-card-shape={previewCard.cardShape} data-card-style={previewCard.cardStyle} data-template-id={activeDesignTemplate} style={{ ...getCardStyle(previewCard, activeField !== ''), maxWidth: previewCard.cardShape === 'square' ? '280px' : '440px', width: '100%', aspectRatio: previewCard.cardShape === 'square' ? '1 / 1' : '1.78 / 1', height: 'auto', maxHeight: 'none', minHeight: 0, boxSizing: 'border-box', position: 'relative', overflow: 'hidden', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1.15fr)', gridTemplateAreas: '"header header" "username info" "footer footer"', alignItems: 'start', gap: '6px', padding: '10px' }}>
               {previewCard.cardStyle !== 'plain' && <div aria-hidden="true" style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%) rotate(-25deg)', width: '95%', textAlign: 'center', fontSize: '16px', opacity: 0.12, fontWeight: 900, whiteSpace: 'normal', lineHeight: 1.8, pointerEvents: 'none', zIndex: 0, color: previewCard.colors.accent }}>جساس نت كرت<br />JASSAS NET CARD</div>}
               <div style={{ gridArea: 'header', minWidth: 0, display: 'flex', justifyContent: 'space-between', alignItems: 'center', position: 'relative', zIndex: 1, marginBottom: 0 }}>
                 <div style={{ flex: 1, background: previewCard.colors.panelAlt, backdropFilter: 'blur(10px)', borderRadius: '12px', padding: '10px 15px', textAlign: 'center', border: previewCard.cardStyle === 'plain' ? '0' : previewCard.borderWidth + 'px ' + previewCard.borderStyle + ' ' + previewCard.borderColor, marginRight: (previewCard.qrEnabled || previewCard.rechargeText) ? '10px' : '0', boxShadow: previewCard.cardStyle === 'plain' ? 'none' : 'inset 0 2px 10px rgba(0,0,0,0.2)' }}>
@@ -1809,12 +1812,15 @@ const fontFamilies: any = {
                   'color-royal-stripes': 'repeating-linear-gradient(135deg,#07152f 0 12px,#174ea6 12px 24px,#07152f 24px 36px,#b78a2c 36px 42px)',
                   'plain-double-engrave': 'linear-gradient(white,white),repeating-linear-gradient(0deg,#111827 0 1px,transparent 1px 7px)',
                   'plain-architect': 'linear-gradient(90deg,#111827 0 2%,#fff 2% 98%,#111827 98%),linear-gradient(#fff,#e5e7eb)',
+                  'plain-black-band': 'linear-gradient(180deg,#111827 0 38%,#fff 38% 100%)',
+                  'plain-editorial': 'linear-gradient(180deg,#fff 0 30%,#111827 30% 32%,#fff 32% 100%)',
+                  'color-cobalt-band': 'linear-gradient(180deg,#071b3a 0 38%,#2457a6 38% 72%,#d6ad55 72% 100%)',
                 }
                 return (
                   <button key={template.id} type="button" aria-pressed={selected}
                     className={'jassas-template-card' + (selected ? ' is-selected' : '')}
                     onClick={() => applyDesignSnapshot(template, template.id, template.category)}>
-                    <span className="jassas-template-art" data-category={template.category} style={{ background: swatches[template.id] }}>
+                    <span className="jassas-template-art" data-category={template.category} data-template-id={template.id} style={{ background: swatches[template.id] }}>
                       <span className="jassas-template-art-inner"><b>JASSAS NET</b><strong>86 123456</strong><small>INTERNET CARD</small></span>
                     </span>
                     <span className="jassas-template-meta"><strong>{template.name}</strong><small>{template.note}</small></span>
