@@ -217,7 +217,10 @@ const normalizeTextStylesForCardStyle = (value: unknown, cardStyle: string) => {
   const safe = sanitizeTextStyles(value)
   return Object.fromEntries(Object.entries(safe).map(([key, config]) => {
     const source = raw[key] && typeof raw[key] === 'object' ? raw[key] : {}
-    if (cardStyle === 'plain') return [key, { ...config, color: '#111827', borderColor: '#9ca3af', background: config.background === 'transparent' ? 'transparent' : '#f3f4f6' }]
+    if (cardStyle === 'plain') {
+      const networkBand = key === 'network' && source.background === '#111827'
+      return [key, { ...config, color: networkBand ? '#ffffff' : '#111827', borderColor: '#9ca3af', background: networkBand ? '#111827' : config.background === 'transparent' ? 'transparent' : '#f3f4f6' }]
+    }
     if (cardStyle === 'three-color') return [key, {
       ...config,
       color: typeof source.color === 'string' && /^#[0-9a-f]{6}$/i.test(source.color) ? source.color : '#172033',
@@ -826,13 +829,13 @@ const fontFamilies: any = {
     return {
       display: config.show === false ? 'none' : 'block',
       fontSize: Math.min(40, Math.max(8, Number(config.fontSize) || safeDefaults.fontSize)),
-      color: card.cardStyle === 'plain' ? '#111827' : (config.color || safeDefaults.color),
+      color: card.cardStyle === 'plain' ? (key === 'network' && config.background === '#111827' ? '#ffffff' : '#111827') : (config.color || safeDefaults.color),
       fontFamily: fontFamilies[config.fontFamily] || fontFamilies.default,
       textAlign: config.align || safeDefaults.align,
       border: Math.min(6, Math.max(0, Number(config.borderWidth) || 0)) + 'px ' +
         (config.borderStyle || 'solid') + ' ' + (card.cardStyle === 'plain' ? '#9ca3af' : (config.borderColor || safeDefaults.borderColor)),
       background: card.cardStyle === 'plain'
-        ? (config.background !== 'transparent' ? '#f3f4f6' : 'transparent')
+        ? (key === 'network' && config.background === '#111827' ? '#111827' : config.background !== 'transparent' ? '#f3f4f6' : 'transparent')
         : (config.background || 'transparent'),
       borderRadius: '8px',
       padding: Number(config.borderWidth) > 0 || config.background !== 'transparent'
