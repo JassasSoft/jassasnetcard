@@ -321,6 +321,48 @@ const CARD_TEMPLATE_DECORATION_CSS = `
 [data-template-id="color-layout-split"]::after{content:"";position:absolute;left:50%;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,transparent,#f7d77a,transparent);z-index:0}
 [data-template-id="color-layout-brand"]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:linear-gradient(90deg,#d6ad55,#0f172a,#d6ad55);z-index:0}
 
+/* Layout repair v2: remove phantom footer row and use only real card regions. */
+[data-template-id="plain-layout-right"],[data-template-id="color-layout-right"]{
+ grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr)!important;
+ grid-template-areas:"info username" "header header"!important;
+ grid-template-rows:minmax(0,1fr) auto!important;
+ align-items:stretch!important;
+}
+[data-template-id="plain-layout-top"],[data-template-id="plain-layout-column"],[data-template-id="plain-layout-footer"],[data-template-id="color-layout-bottom"],[data-template-id="color-layout-brand"]{
+ grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+ grid-template-areas:"username info" "header header"!important;
+ grid-template-rows:minmax(0,1fr) auto!important;
+ align-items:stretch!important;
+}
+[data-template-id="color-layout-split"]{
+ grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+ grid-template-areas:"info username" "header header"!important;
+ grid-template-rows:minmax(0,1fr) auto!important;
+ align-items:stretch!important;
+}
+[data-template-id="plain-layout-right"]>div[style*="grid-area: username"],[data-template-id="color-layout-right"]>div[style*="grid-area: username"],
+[data-template-id="plain-layout-top"]>div[style*="grid-area: username"],[data-template-id="plain-layout-column"]>div[style*="grid-area: username"],
+[data-template-id="plain-layout-footer"]>div[style*="grid-area: username"],[data-template-id="color-layout-bottom"]>div[style*="grid-area: username"],
+[data-template-id="color-layout-brand"]>div[style*="grid-area: username"],[data-template-id="color-layout-split"]>div[style*="grid-area: username"]{
+ min-width:0!important;min-height:0!important;height:100%!important;align-self:stretch!important;box-sizing:border-box!important;
+}
+[data-template-id="plain-layout-right"]>div[style*="grid-area: info"],[data-template-id="color-layout-right"]>div[style*="grid-area: info"],
+[data-template-id="plain-layout-top"]>div[style*="grid-area: info"],[data-template-id="plain-layout-column"]>div[style*="grid-area: info"],
+[data-template-id="plain-layout-footer"]>div[style*="grid-area: info"],[data-template-id="color-layout-bottom"]>div[style*="grid-area: info"],
+[data-template-id="color-layout-brand"]>div[style*="grid-area: info"],[data-template-id="color-layout-split"]>div[style*="grid-area: info"]{
+ min-width:0!important;min-height:0!important;align-self:stretch!important;align-content:center!important;box-sizing:border-box!important;
+}
+[data-template-id="plain-layout-right"]>div[style*="grid-area: header"],[data-template-id="color-layout-right"]>div[style*="grid-area: header"],
+[data-template-id="plain-layout-top"]>div[style*="grid-area: header"],[data-template-id="plain-layout-column"]>div[style*="grid-area: header"],
+[data-template-id="plain-layout-footer"]>div[style*="grid-area: header"],[data-template-id="color-layout-bottom"]>div[style*="grid-area: header"],
+[data-template-id="color-layout-brand"]>div[style*="grid-area: header"],[data-template-id="color-layout-split"]>div[style*="grid-area: header"]{
+ min-width:0!important;align-self:stretch!important;margin:0!important;
+}
+[data-template-id^="plain-layout-"]{background:#fff!important;color:#111827!important}
+[data-template-id^="plain-layout-"]>div[style*="grid-area: username"]{background:#fff!important;color:#111827!important;border-color:#111827!important}
+[data-template-id^="plain-layout-"]>div[style*="grid-area: info"]>div{background:#fff!important;border-color:#9ca3af!important;color:#111827!important;box-shadow:none!important}
+[data-template-id^="plain-layout-"]>div[style*="grid-area: header"]>div:first-child{background:#fff!important;color:#111827!important}
+[data-template-id^="plain-layout-"]>div[style*="grid-area: header"]>div:first-child :is(div,h3){color:#111827!important}
 `
 
 const getTemplateCategoryLabel = (category: unknown) => {
@@ -1562,7 +1604,7 @@ const fontFamilies: any = {
       : fontFamilies.default
 
     const cardHTML = `
-      <div data-template-id="${escapeHtml(String(card.templateId || ''))}" style="position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); grid-template-areas: 'header header' 'username info' 'footer footer'; align-items: start; gap: 8px; background: ${bg}; ${getCardBackgroundImage(card) ? 'background-image: ' + getCardBackgroundImage(card) + '; background-size:cover; background-position:center;' : ''} border-radius: ${shapeStyle.borderRadius}; aspect-ratio: ${shapeStyle.aspectRatio}; border: ${border}; padding: 12px; width: 100%; box-sizing: border-box; color: ${c.text}; margin: 0; break-inside: avoid; page-break-inside: avoid; box-shadow: ${shadow}; font-family: ${fontFamily};">
+      <div data-template-id="${escapeHtml(String(card.templateId || ''))}" style="position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); grid-template-areas: 'header header' 'username info'; grid-template-rows: auto minmax(0, 1fr); align-items: start; gap: 8px; background: ${bg}; ${getCardBackgroundImage(card) ? 'background-image: ' + getCardBackgroundImage(card) + '; background-size:cover; background-position:center;' : ''} border-radius: ${shapeStyle.borderRadius}; aspect-ratio: ${shapeStyle.aspectRatio}; border: ${border}; padding: 12px; width: 100%; box-sizing: border-box; color: ${c.text}; margin: 0; break-inside: avoid; page-break-inside: avoid; box-shadow: ${shadow}; font-family: ${fontFamily};">
             ${card.cardStyle !== 'plain' ? `<div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%) rotate(-25deg); width:95%; text-align:center; font-size:16px; line-height:1.8; font-weight:900; color:${c.accent}; opacity:0.12; pointer-events:none; z-index:0;">جساس نت كرت<br>JASSAS NET CARD</div>` : ''}
         <div style="grid-area: header; display:flex; justify-content:space-between; align-items:center; position:relative; z-index:1; min-width:0; margin-bottom:0;">
           <div style="flex:1; background:${c.panelAlt}; border-radius:12px; padding:10px 15px; text-align:center; border:${card.cardStyle === 'plain' ? '0' : card.borderWidth + 'px ' + card.borderStyle + ' ' + card.borderColor}; margin-right:${card.qrEnabled || card.rechargeText ? '10px' : '0'}; box-shadow:${card.cardStyle === 'plain' ? 'none' : 'inset 0 2px 10px rgba(0,0,0,0.2)'};">
@@ -1706,7 +1748,7 @@ const fontFamilies: any = {
             </div>
           </div>
           <div style={{ display: 'flex', justifyContent: 'center' }}>
-            <div className="print-cards-preview-card studio-preview-card" data-card-shape={previewCard.cardShape} data-card-style={previewCard.cardStyle} data-template-id={activeDesignTemplate} style={{ ...getCardStyle(previewCard, activeField !== ''), maxWidth: previewCard.cardShape === 'square' ? '280px' : '440px', width: '100%', aspectRatio: previewCard.cardShape === 'square' ? '1 / 1' : '1.78 / 1', height: 'auto', maxHeight: 'none', minHeight: 0, boxSizing: 'border-box', position: 'relative', overflow: 'hidden', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1.15fr)', gridTemplateAreas: '"header header" "username info" "footer footer"', alignItems: 'start', gap: '6px', padding: '10px' }}>
+            <div className="print-cards-preview-card studio-preview-card" data-card-shape={previewCard.cardShape} data-card-style={previewCard.cardStyle} data-template-id={activeDesignTemplate} style={{ ...getCardStyle(previewCard, activeField !== ''), maxWidth: previewCard.cardShape === 'square' ? '280px' : '440px', width: '100%', aspectRatio: previewCard.cardShape === 'square' ? '1 / 1' : '1.78 / 1', height: 'auto', maxHeight: 'none', minHeight: 0, boxSizing: 'border-box', position: 'relative', overflow: 'hidden', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1.15fr)', gridTemplateAreas: '"header header" "username info"', gridTemplateRows: 'auto minmax(0, 1fr)', alignItems: 'start', gap: '6px', padding: '10px' }}>
               {previewCard.cardStyle !== 'plain' && <div aria-hidden="true" style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%) rotate(-25deg)', width: '95%', textAlign: 'center', fontSize: '16px', opacity: 0.12, fontWeight: 900, whiteSpace: 'normal', lineHeight: 1.8, pointerEvents: 'none', zIndex: 0, color: previewCard.colors.accent }}>جساس نت كرت<br />JASSAS NET CARD</div>}
               <div style={{ gridArea: 'header', minWidth: 0, display: 'flex', justifyContent: 'space-between', alignItems: 'center', position: 'relative', zIndex: 1, marginBottom: 0 }}>
                 <div style={{ flex: 1, background: previewCard.colors.panelAlt, backdropFilter: 'blur(10px)', borderRadius: '12px', padding: '10px 15px', textAlign: 'center', border: previewCard.cardStyle === 'plain' ? '0' : previewCard.borderWidth + 'px ' + previewCard.borderStyle + ' ' + previewCard.borderColor, marginRight: (previewCard.qrEnabled || previewCard.rechargeText) ? '10px' : '0', boxShadow: previewCard.cardStyle === 'plain' ? 'none' : 'inset 0 2px 10px rgba(0,0,0,0.2)' }}>
