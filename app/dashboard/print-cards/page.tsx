@@ -157,6 +157,60 @@ const CARD_DESIGN_TEMPLATES = [
   { id: 'plain-editorial', name: 'تحرير صحفي', note: 'عادي فاخر · عنوان قوي ومساحات بيضاء وخطوط فاصلة', category: 'plain-luxury', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: 'shadow', cardShape: 'rectangle', borderWidth: 2, borderColor: '#111827', accent: '#111827', textColor: '#111827', fontFamily: 'serif' },
 ] as const
 
+
+const CARD_TEMPLATE_DECORATION_CSS = `
+[data-template-id] { isolation:isolate; }
+[data-template-id]::before,[data-template-id]::after { content:""; position:absolute; pointer-events:none; z-index:0; }
+[data-template-id^="plain-"]::before { inset:7px; border:1px solid rgba(17,24,39,.42); }
+[data-template-id^="plain-"]::after { inset:0; opacity:.8; }
+[data-template-id="plain-double-engrave"]::before { inset:7px; border:3px double #111827; box-shadow:inset 0 0 0 4px #fff, inset 0 0 0 5px #6b7280; }
+[data-template-id="plain-double-engrave"]::after { background:linear-gradient(90deg,#111827 0 3px,transparent 3px calc(100% - 3px),#111827 calc(100% - 3px)),linear-gradient(#111827 0 3px,transparent 3px calc(100% - 3px),#111827 calc(100% - 3px)); inset:0; }
+[data-template-id="plain-architect"]::before { inset:9px; border:1px solid #374151; background:linear-gradient(135deg,transparent 0 18px,#111827 18px 20px,transparent 20px),linear-gradient(315deg,transparent 0 18px,#111827 18px 20px,transparent 20px); }
+[data-template-id="plain-architect"]::after { top:0; bottom:0; left:0; width:9px; background:repeating-linear-gradient(180deg,#111827 0 5px,#fff 5px 10px); }
+[data-template-id="plain-heritage"]::before { inset:8px; border:2px dashed #4b5563; border-radius:13px; }
+[data-template-id="plain-heritage"]::after { top:0; left:0; right:0; height:7px; background:repeating-linear-gradient(90deg,#111827 0 8px,#fff 8px 13px,#6b7280 13px 16px,#fff 16px 22px); }
+[data-template-id="plain-arch"]::before { inset:8px; border:2px solid #111827; border-radius:38px 38px 8px 8px; }
+[data-template-id="plain-arch"]::after { top:0; left:25%; right:25%; height:8px; border-bottom:2px solid #111827; border-radius:0 0 50% 50%; }
+[data-template-id="plain-seal"]::before { inset:6px; border:1px solid #9ca3af; box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 4px #6b7280; }
+[data-template-id="plain-seal"]::after { top:0; right:0; width:30%; height:7px; background:linear-gradient(90deg,transparent,#9ca3af,transparent); }
+[data-template-id="plain-editorial"]::before { top:8px; bottom:8px; left:9px; width:6px; background:#111827; box-shadow:5px 0 0 #d1d5db; }
+[data-template-id="plain-editorial"]::after { top:8px; right:9px; width:24%; height:6px; background:repeating-linear-gradient(90deg,#111827 0 5px,#fff 5px 9px); }
+[data-template-id="plain-stamp"]::before { inset:8px; border:2px dotted #4b5563; border-radius:5px; }
+[data-template-id="plain-stamp"]::after { top:0; right:0; width:22px; height:22px; border-left:2px solid #111827; border-bottom:2px solid #111827; }
+[data-template-id="plain-blueprint"]::before { inset:7px; border:1px solid #111827; background:linear-gradient(90deg,transparent 49.7%,rgba(17,24,39,.13) 50%,transparent 50.3%),linear-gradient(transparent 49.7%,rgba(17,24,39,.13) 50%,transparent 50.3%); }
+[data-template-id="plain-ledger"]::before { inset:8px; border:1px solid #374151; background:repeating-linear-gradient(0deg,transparent 0 17px,rgba(17,24,39,.08) 17px 18px); }
+[data-template-id="plain-black-band"] > div[style*="grid-area: header"] > div:first-child { background:#111827 !important; border:0 !important; border-radius:3px !important; padding:12px 16px !important; }
+[data-template-id="plain-black-band"] > div[style*="grid-area: header"] > div:first-child > div { color:#fff !important; }
+[data-template-id="plain-black-band"] > div[style*="grid-area: header"] > div:first-child h3 { color:#fff !important; }
+[data-template-id="color-cobalt-band"]::before { inset:7px; border:2px solid #f7d77a; box-shadow:inset 0 0 0 4px rgba(255,255,255,.13); }
+[data-template-id="color-cobalt-band"]::after { top:0; left:0; width:10px; bottom:0; background:linear-gradient(180deg,#f7d77a,#174ea6,#f7d77a); }
+[data-template-id="color-ocean"]::before { inset:8px; border:1px solid rgba(103,232,249,.85); border-radius:16px; }
+[data-template-id="color-ocean"]::after { top:0; left:0; width:36%; height:7px; background:linear-gradient(90deg,#67e8f9,transparent); }
+[data-template-id="color-sky"]::before { inset:8px; border:2px solid rgba(255,255,255,.85); border-radius:4px; }
+[data-template-id="color-sky"]::after { right:0; top:0; width:34%; height:7px; background:#2563eb; }
+[data-template-id="color-emerald"]::before { inset:8px; border:2px solid #d9f99d; border-radius:18px 4px 18px 4px; }
+[data-template-id="color-emerald"]::after { top:0; right:0; width:24%; height:100%; background:linear-gradient(90deg,transparent,rgba(217,249,157,.12)); }
+[data-template-id="color-lagoon"]::before { inset:8px; border:2px solid #5eead4; border-radius:24px; }
+[data-template-id="color-lagoon"]::after { bottom:0; left:0; right:0; height:7px; background:linear-gradient(90deg,#5eead4,#2563eb,#5eead4); }
+[data-template-id="color-citrus"]::before { inset:8px; border:2px dashed #facc15; border-radius:8px; }
+[data-template-id="color-citrus"]::after { top:0; right:0; width:8px; bottom:0; background:repeating-linear-gradient(180deg,#facc15 0 8px,#16a34a 8px 16px); }
+[data-template-id="color-royal"]::before,[data-template-id="color-sapphire"]::before { inset:7px; border:2px solid rgba(247,215,122,.9); box-shadow:inset 0 0 0 3px rgba(255,255,255,.16); }
+[data-template-id="color-royal"]::after { top:0; left:0; right:0; height:6px; background:linear-gradient(90deg,transparent,#f7d77a,transparent); }
+[data-template-id="color-midnight"]::before,[data-template-id="color-obsidian"]::before { inset:8px; border:2px solid #d6ad55; box-shadow:inset 0 0 18px rgba(214,173,85,.2); }
+[data-template-id="color-midnight"]::after { top:0; left:0; width:38%; height:100%; background:linear-gradient(115deg,rgba(250,204,21,.2),transparent 70%); }
+[data-template-id="color-obsidian"]::after { bottom:0; left:0; right:0; height:8px; background:linear-gradient(90deg,#d6ad55,transparent,#d6ad55); }
+[data-template-id="color-amethyst"]::before { inset:8px; border:2px solid #d8b4fe; border-radius:20px 4px 20px 4px; }
+[data-template-id="color-amethyst"]::after { top:0; right:0; width:34%; height:100%; background:linear-gradient(180deg,rgba(216,180,254,.28),transparent); }
+[data-template-id="color-firestorm"]::before { inset:7px; border:2px solid #ff6b35; box-shadow:inset 0 0 20px rgba(255,107,53,.25); }
+[data-template-id="color-firestorm"]::after { top:0; left:0; right:0; height:10px; background:linear-gradient(90deg,#ff6b35,#ffd166,#ff2d2d); }
+[data-template-id="color-neon-spectrum"]::before { inset:8px; border:2px solid #70fff0; box-shadow:inset 0 0 16px rgba(112,255,240,.4),0 0 12px rgba(112,255,240,.35); }
+[data-template-id="color-neon-spectrum"]::after { top:0; right:0; bottom:0; width:7px; background:linear-gradient(180deg,#70fff0,#a78bfa,#70fff0); }
+[data-template-id="color-aurora"]::before { inset:8px; border:2px solid #a7f3d0; border-radius:22px; }
+[data-template-id="color-aurora"]::after { top:0; left:0; right:0; height:100%; background:linear-gradient(110deg,rgba(167,243,208,.16),transparent 45%,rgba(181,107,216,.2)); }
+[data-template-id="color-royal-stripes"]::before { inset:7px; border:2px solid #f7d77a; }
+[data-template-id="color-royal-stripes"]::after { top:0; right:0; bottom:0; width:12px; background:repeating-linear-gradient(180deg,#f7d77a 0 7px,#174ea6 7px 14px,#07152f 14px 21px); }
+`
+
 const getTemplateCategoryLabel = (category: unknown) => {
   const labels: Record<string, string> = {
     'plain-simple': 'عادي مبسط',
@@ -1093,6 +1147,7 @@ const fontFamilies: any = {
   )
 
   const previewCard = {
+    templateId: activeDesignTemplate,
     username: previewNumber,
     customMessage: formData.customMessage,
     textStyles: formData.textStyles,
@@ -1238,6 +1293,7 @@ const fontFamilies: any = {
         customMessage: formData.customMessage,
         textStyles: normalizeTextStylesForCardStyle(formData.textStyles, formData.cardStyle),
         cardBackgroundImage: formData.cardStyle === 'plain' ? '' : formData.cardBackgroundImage,
+        templateId: activeDesignTemplate,
         cardStyle: formData.cardStyle,
         cardEffect: formData.cardStyle === 'plain' && !['plain', '3d', 'shadow'].includes(formData.cardEffect) ? 'plain' : formData.cardEffect,
         cardShape: formData.cardShape,
@@ -1394,7 +1450,7 @@ const fontFamilies: any = {
       : fontFamilies.default
 
     const cardHTML = `
-      <div style="position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); grid-template-areas: 'header header' 'username info' 'footer footer'; align-items: start; gap: 8px; background: ${bg}; ${getCardBackgroundImage(card) ? 'background-image: ' + getCardBackgroundImage(card) + '; background-size:cover; background-position:center;' : ''} border-radius: ${shapeStyle.borderRadius}; aspect-ratio: ${shapeStyle.aspectRatio}; border: ${border}; padding: 12px; width: 100%; box-sizing: border-box; color: ${c.text}; margin: 0; break-inside: avoid; page-break-inside: avoid; box-shadow: ${shadow}; font-family: ${fontFamily};">
+      <div data-template-id="${escapeHtml(String(card.templateId || ''))}" style="position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); grid-template-areas: 'header header' 'username info' 'footer footer'; align-items: start; gap: 8px; background: ${bg}; ${getCardBackgroundImage(card) ? 'background-image: ' + getCardBackgroundImage(card) + '; background-size:cover; background-position:center;' : ''} border-radius: ${shapeStyle.borderRadius}; aspect-ratio: ${shapeStyle.aspectRatio}; border: ${border}; padding: 12px; width: 100%; box-sizing: border-box; color: ${c.text}; margin: 0; break-inside: avoid; page-break-inside: avoid; box-shadow: ${shadow}; font-family: ${fontFamily};">
             ${card.cardStyle !== 'plain' ? `<div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%) rotate(-25deg); width:95%; text-align:center; font-size:16px; line-height:1.8; font-weight:900; color:${c.accent}; opacity:0.12; pointer-events:none; z-index:0;">جساس نت كرت<br>JASSAS NET CARD</div>` : ''}
         <div style="grid-area:header; display:flex; justify-content:space-between; align-items:center; position:relative; z-index:1; min-width:0; margin-bottom:0;">
           <div style="flex:1; background:${c.panelAlt}; border-radius:12px; padding:10px 15px; text-align:center; border:${card.cardStyle === 'plain' ? '0' : card.borderWidth + 'px ' + card.borderStyle + ' ' + card.borderColor}; margin-right:${card.qrEnabled || card.rechargeText ? '10px' : '0'}; box-shadow:${card.cardStyle === 'plain' ? 'none' : 'inset 0 2px 10px rgba(0,0,0,0.2)'};">
@@ -1460,7 +1516,7 @@ const fontFamilies: any = {
       '.print-page:last-child { break-after:auto; page-break-after:auto; } .cards-grid > div { min-width:0; width:100%; break-inside:avoid; page-break-inside:avoid; }' +
       '@media screen { .print-page { margin:16px; padding:' + sheet.marginMm + 'mm; background:#fff; box-shadow:0 8px 30px rgba(15,23,42,.16); } }' +
       '@media print { html,body { background:#fff; } .no-print { display:none !important; } .print-page { margin:0; padding:0; } }' +
-      '</style></head><body><div class="no-print"><h2>معاينة ورقة الطباعة — جساس نت كرت</h2><p>' + sheet.pageSize + ' · ' + (sheet.orientation === 'portrait' ? 'عمودي' : 'أفقي') + ' · ' + sheet.columns + ' أعمدة · ' + sheet.rows + ' صفوف تقريباً · ' + sheet.cardsPerPage + ' كرت في الصفحة</p><p>' + cardsHTML.length + ' كرت · ' + pageCount + ' صفحة</p><button onclick="window.print()" style="background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;">طباعة / حفظ PDF</button><button onclick="window.close()" style="background:#ef4444;color:#fff;">إغلاق</button></div>' + pageMarkup.join('') + '</body></html>')
+      CARD_TEMPLATE_DECORATION_CSS + '</style></head><body><div class="no-print"><h2>معاينة ورقة الطباعة — جساس نت كرت</h2><p>' + sheet.pageSize + ' · ' + (sheet.orientation === 'portrait' ? 'عمودي' : 'أفقي') + ' · ' + sheet.columns + ' أعمدة · ' + sheet.rows + ' صفوف تقريباً · ' + sheet.cardsPerPage + ' كرت في الصفحة</p><p>' + cardsHTML.length + ' كرت · ' + pageCount + ' صفحة</p><button onclick="window.print()" style="background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;">طباعة / حفظ PDF</button><button onclick="window.close()" style="background:#ef4444;color:#fff;">إغلاق</button></div>' + pageMarkup.join('') + '</body></html>')
     printWindow.document.close()
     return true
   }
