@@ -912,12 +912,12 @@ export default function PrintCardsPage() {
           : (colorSchemes as any)[resolvedScheme]?.accent || '#d6ad55'
     setFormData((current) => {
       const normalizedStyles = normalizeTextStylesForCardStyle(design.textStyles, resolvedCardStyle)
-      const resolvedTextStyles = design.textStyles
+      const resolvedTextStyles = (design.textStyles
         ? normalizedStyles
         : Object.fromEntries(Object.entries(normalizedStyles).map(([key, value]) => [
             key,
             { ...value, color: templateTextColor, borderColor: templateAccent }
-          ]))
+          ]))) as typeof DEFAULT_TEXT_STYLES
       return {
         ...current,
         templateId,
