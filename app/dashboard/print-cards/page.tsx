@@ -1761,21 +1761,25 @@ const fontFamilies: any = {
               </div>
               <span className="jassas-template-count">{customTemplates.length}/12 قوالبك</span>
             </div>
-            <div className="jassas-template-categories" role="tablist" aria-label="تصنيف القوالب">
-              {([
-                { id: 'plain-simple', title: 'عادي مبسط', sub: 'نظيف واقتصادي', icon: '▤' },
-                { id: 'plain-luxury', title: 'عادي فاخر', sub: 'زخارف أحادية', icon: '♛' },
-                { id: 'color-simple', title: 'ملون مبسط', sub: 'ألوان متوازنة', icon: '◈' },
-                { id: 'color-luxury', title: 'ملون فاخر', sub: 'تأثيرات ملكية', icon: '✦' },
-              ]).map((category) => (
-                <button key={category.id} type="button" role="tab" aria-selected={templateCategory === category.id}
-                  className={templateCategory === category.id ? 'is-active' : ''}
-                  onClick={() => changeTemplateCategory(category.id)}>
-                  <span><StudioIcon name={STUDIO_ICON_BY_GLYPH[category.icon] || 'sparkles'} size={18} /></span><strong>{category.title}</strong><small>{category.sub}</small><em className="jassas-template-category-count">{CARD_DESIGN_TEMPLATES.filter((template) => template.category === category.id).length} قوالب</em>
-                </button>
-              ))}
-            </div>
-            <div className="jassas-template-grid">
+            <div className="jassas-template-page-heading">
+  <span className="jassas-template-mode-label">{templateCategory.startsWith('plain-') ? 'MONOCHROME COLLECTION' : 'FULL COLOR COLLECTION'}</span>
+  <strong>{templateCategory.startsWith('plain-') ? 'مكتبة الكروت العادية' : 'مكتبة الكروت الملونة'}</strong>
+  <small>{templateCategory.startsWith('plain-') ? 'كل التصاميم أبيض وأسود؛ اختر مستوى البساطة أو الفخامة.' : 'اختر تصميماً عملياً هادئاً أو هوية ملونة فاخرة.'}</small>
+</div>
+<div className="jassas-template-categories jassas-template-subcategories" role="tablist" aria-label="مستوى تصميم القوالب">
+  {(templateCategory.startsWith('plain-')
+    ? [{ id: 'plain-simple', title: 'عادي مبسط', sub: 'واضح واقتصادي', icon: '▤' }, { id: 'plain-luxury', title: 'عادي فاخر', sub: 'نقوش وإطارات أحادية', icon: '♛' }]
+    : [{ id: 'color-simple', title: 'ملون مبسط', sub: 'ألوان متوازنة', icon: '◈' }, { id: 'color-luxury', title: 'ملون فاخر', sub: 'تأثيرات وتدرجات', icon: '✦' }]).map((category) => (
+    <button key={category.id} type="button" role="tab" aria-selected={templateCategory === category.id} className={templateCategory === category.id ? 'is-active' : ''} onClick={() => changeTemplateCategory(category.id)}>
+      <span><StudioIcon name={STUDIO_ICON_BY_GLYPH[category.icon] || 'sparkles'} size={18} /></span>
+      <strong>{category.title}</strong><small>{category.sub}</small>
+      <em className="jassas-template-category-count">{CARD_DESIGN_TEMPLATES.filter((template) => template.category === category.id).length} قوالب</em>
+    </button>
+  ))}
+</div>
+<div className="jassas-template-page-controls"><span>اسحب يميناً أو يساراً للتنقل بين الصفحات</span>
+  <button type="button" onClick={() => changeTemplateCategory(templateCategory === 'plain-simple' ? 'plain-luxury' : templateCategory === 'plain-luxury' ? 'plain-simple' : templateCategory === 'color-simple' ? 'color-luxury' : 'color-simple')}>التصنيف التالي ←</button>
+</div><div className="jassas-template-grid jassas-template-page-grid" key={templateCategory} onTouchStart={(event) => { templateSwipeStartX.current = event.touches[0]?.clientX ?? null }} onTouchEnd={(event) => { const start = templateSwipeStartX.current; const end = event.changedTouches[0]?.clientX; templateSwipeStartX.current = null; if (start === null || typeof end !== "number" || Math.abs(end - start) < 55) return; const next = templateCategory === "plain-simple" ? "plain-luxury" : templateCategory === "plain-luxury" ? "plain-simple" : templateCategory === "color-simple" ? "color-luxury" : "color-simple"; changeTemplateCategory(next) }}>
               {CARD_DESIGN_TEMPLATES.filter((template) => template.category === templateCategory).map((template) => {
                 const selected = activeDesignTemplate === template.id
                 const swatches: Record<string,string> = {
