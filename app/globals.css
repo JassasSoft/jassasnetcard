@@ -8592,3 +8592,48 @@ html[data-auth-theme="dark"] .print-cards-shell .jassas-template-category-count 
 [data-template-id="color-layout-split"]::after{content:"";position:absolute;left:50%;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,transparent,#f7d77a,transparent);z-index:0}
 [data-template-id="color-layout-brand"]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:linear-gradient(90deg,#d6ad55,#0f172a,#d6ad55);z-index:0}
 
+/* Preview layout repair v2 — same geometry as PDF */
+
+/* Layout repair v2: remove phantom footer row and use only real card regions. */
+[data-template-id="plain-layout-right"],[data-template-id="color-layout-right"]{
+ grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr)!important;
+ grid-template-areas:"info username" "header header"!important;
+ grid-template-rows:minmax(0,1fr) auto!important;
+ align-items:stretch!important;
+}
+[data-template-id="plain-layout-top"],[data-template-id="plain-layout-column"],[data-template-id="plain-layout-footer"],[data-template-id="color-layout-bottom"],[data-template-id="color-layout-brand"]{
+ grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+ grid-template-areas:"username info" "header header"!important;
+ grid-template-rows:minmax(0,1fr) auto!important;
+ align-items:stretch!important;
+}
+[data-template-id="color-layout-split"]{
+ grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+ grid-template-areas:"info username" "header header"!important;
+ grid-template-rows:minmax(0,1fr) auto!important;
+ align-items:stretch!important;
+}
+[data-template-id="plain-layout-right"]>div[style*="grid-area: username"],[data-template-id="color-layout-right"]>div[style*="grid-area: username"],
+[data-template-id="plain-layout-top"]>div[style*="grid-area: username"],[data-template-id="plain-layout-column"]>div[style*="grid-area: username"],
+[data-template-id="plain-layout-footer"]>div[style*="grid-area: username"],[data-template-id="color-layout-bottom"]>div[style*="grid-area: username"],
+[data-template-id="color-layout-brand"]>div[style*="grid-area: username"],[data-template-id="color-layout-split"]>div[style*="grid-area: username"]{
+ min-width:0!important;min-height:0!important;height:100%!important;align-self:stretch!important;box-sizing:border-box!important;
+}
+[data-template-id="plain-layout-right"]>div[style*="grid-area: info"],[data-template-id="color-layout-right"]>div[style*="grid-area: info"],
+[data-template-id="plain-layout-top"]>div[style*="grid-area: info"],[data-template-id="plain-layout-column"]>div[style*="grid-area: info"],
+[data-template-id="plain-layout-footer"]>div[style*="grid-area: info"],[data-template-id="color-layout-bottom"]>div[style*="grid-area: info"],
+[data-template-id="color-layout-brand"]>div[style*="grid-area: info"],[data-template-id="color-layout-split"]>div[style*="grid-area: info"]{
+ min-width:0!important;min-height:0!important;align-self:stretch!important;align-content:center!important;box-sizing:border-box!important;
+}
+[data-template-id="plain-layout-right"]>div[style*="grid-area: header"],[data-template-id="color-layout-right"]>div[style*="grid-area: header"],
+[data-template-id="plain-layout-top"]>div[style*="grid-area: header"],[data-template-id="plain-layout-column"]>div[style*="grid-area: header"],
+[data-template-id="plain-layout-footer"]>div[style*="grid-area: header"],[data-template-id="color-layout-bottom"]>div[style*="grid-area: header"],
+[data-template-id="color-layout-brand"]>div[style*="grid-area: header"],[data-template-id="color-layout-split"]>div[style*="grid-area: header"]{
+ min-width:0!important;align-self:stretch!important;margin:0!important;
+}
+[data-template-id^="plain-layout-"]{background:#fff!important;color:#111827!important}
+[data-template-id^="plain-layout-"]>div[style*="grid-area: username"]{background:#fff!important;color:#111827!important;border-color:#111827!important}
+[data-template-id^="plain-layout-"]>div[style*="grid-area: info"]>div{background:#fff!important;border-color:#9ca3af!important;color:#111827!important;box-shadow:none!important}
+[data-template-id^="plain-layout-"]>div[style*="grid-area: header"]>div:first-child{background:#fff!important;color:#111827!important}
+[data-template-id^="plain-layout-"]>div[style*="grid-area: header"]>div:first-child :is(div,h3){color:#111827!important}
+
