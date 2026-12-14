@@ -2131,6 +2131,15 @@ const fontFamilies: any = {
                   'plain-black-band': 'linear-gradient(180deg,#111827 0 38%,#fff 38% 100%)',
                   'plain-editorial': 'linear-gradient(180deg,#fff 0 30%,#111827 30% 32%,#fff 32% 100%)',
                   'color-cobalt-band': 'linear-gradient(180deg,#071b3a 0 38%,#2457a6 38% 72%,#d6ad55 72% 100%)',
+
+                  'plain-layout-right': 'linear-gradient(90deg,#f8fafc 0 56%,#111827 56% 58%,#fff 58% 100%)',
+                  'plain-layout-top': 'linear-gradient(180deg,#111827 0 24%,#fff 24% 100%)',
+                  'plain-layout-column': 'linear-gradient(90deg,#111827 0 34%,#f9fafb 34% 100%)',
+                  'plain-layout-footer': 'linear-gradient(180deg,#fff 0 70%,#111827 70% 73%,#f3f4f6 73% 100%)',
+                  'color-layout-right': 'linear-gradient(90deg,#eff6ff 0 54%,#075985 54% 100%)',
+                  'color-layout-bottom': 'linear-gradient(180deg,#dbeafe 0 68%,#1d4ed8 68% 100%)',
+                  'color-layout-split': 'linear-gradient(90deg,#071b3a 0 38%,#2563eb 38% 100%)',
+                  'color-layout-brand': 'linear-gradient(180deg,#111827 0 70%,#d6ad55 70% 100%)',
                 }
                 return (
                   <button key={template.id} type="button" aria-pressed={selected}
