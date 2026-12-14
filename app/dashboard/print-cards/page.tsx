@@ -1758,13 +1758,23 @@ const fontFamilies: any = {
 
         {studioTask === 'design' && (
           <div className="studio-template-area">
-          <section id="studio-section-templates" className="jassas-template-engine" aria-label="محرك قوالب جساس">
+          <section id="studio-section-templates" className="jassas-template-engine" aria-label="محرك قوالب جساس"
+            onTouchStart={(event) => { templateSwipeStartX.current = event.touches[0]?.clientX ?? null }}
+            onTouchEnd={(event) => {
+              const start = templateSwipeStartX.current;
+              const end = event.changedTouches[0]?.clientX;
+              templateSwipeStartX.current = null;
+              if (start === null || typeof end !== "number" || Math.abs(end - start) < 55) return;
+              const next = templateCategory === "plain-simple" ? "plain-luxury" : templateCategory === "plain-luxury" ? "plain-simple" : templateCategory === "color-simple" ? "color-luxury" : "color-simple";
+              changeTemplateCategory(next);
+            }}>
             <div className="jassas-template-heading">
               <div>
                 <span className="jassas-template-kicker">JASSAS TEMPLATE ENGINE PRO</span>
                 <h3>مكتبة التصميم الاحترافية</h3>
                 <p>العادي أبيض وأسود حصراً، والملون بنظام ألوان مستقل. اختر المبسط أو الفاخر ثم طبّق القالب أو احفظ تصميمك.</p>
               </div>
+              <button type="button" className="jassas-template-back" onClick={() => setStudioEntry('choose')}>← أنواع الكروت</button>
               <span className="jassas-template-count">{customTemplates.length}/12 قوالبك</span>
             </div>
             <div className="jassas-template-page-heading">
@@ -1785,7 +1795,7 @@ const fontFamilies: any = {
 </div>
 <div className="jassas-template-page-controls"><span>اسحب يميناً أو يساراً للتنقل بين الصفحات</span>
   <button type="button" onClick={() => changeTemplateCategory(templateCategory === 'plain-simple' ? 'plain-luxury' : templateCategory === 'plain-luxury' ? 'plain-simple' : templateCategory === 'color-simple' ? 'color-luxury' : 'color-simple')}>التصنيف التالي ←</button>
-</div><div className="jassas-template-grid jassas-template-page-grid" key={templateCategory} onTouchStart={(event) => { templateSwipeStartX.current = event.touches[0]?.clientX ?? null }} onTouchEnd={(event) => { const start = templateSwipeStartX.current; const end = event.changedTouches[0]?.clientX; templateSwipeStartX.current = null; if (start === null || typeof end !== "number" || Math.abs(end - start) < 55) return; const next = templateCategory === "plain-simple" ? "plain-luxury" : templateCategory === "plain-luxury" ? "plain-simple" : templateCategory === "color-simple" ? "color-luxury" : "color-simple"; changeTemplateCategory(next) }}>
+</div><div className="jassas-template-grid jassas-template-page-grid" key={templateCategory}>
               {CARD_DESIGN_TEMPLATES.filter((template) => template.category === templateCategory).map((template) => {
                 const selected = activeDesignTemplate === template.id
                 const swatches: Record<string,string> = {
