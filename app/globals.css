@@ -8233,3 +8233,133 @@ html[data-auth-theme="dark"] .print-cards-shell .jassas-template-category-count 
     width: 100% !important;
   }
 }
+
+/* JASSAS Studio: two clear collection doors, stacked in the requested order. */
+.print-cards-shell .studio-entry-grid-main {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 14px !important;
+}
+.print-cards-shell .studio-entry-main-card {
+  width: 100%;
+  min-height: 230px;
+  padding: 16px !important;
+  border-radius: 20px !important;
+}
+.print-cards-shell .studio-entry-main-card .studio-entry-art {
+  min-height: 104px;
+}
+.print-cards-shell .studio-entry-main-card.studio-entry-plain {
+  border-color: rgba(226,232,240,.72);
+  background: linear-gradient(135deg,#f8fafc 0%,#e5e7eb 48%,#111827 48.5%,#111827 52%,#f8fafc 52.5%,#d1d5db 100%);
+  color: #111827;
+}
+.print-cards-shell .studio-entry-main-card.studio-entry-plain .studio-entry-art {
+  color: #111827;
+  border-color: #111827;
+  background: linear-gradient(180deg,#111827 0 38%,#fff 38% 100%);
+}
+.print-cards-shell .studio-entry-main-card.studio-entry-plain .studio-entry-art small,
+.print-cards-shell .studio-entry-main-card.studio-entry-plain > strong,
+.print-cards-shell .studio-entry-main-card.studio-entry-plain > small,
+.print-cards-shell .studio-entry-main-card.studio-entry-plain .studio-entry-features,
+.print-cards-shell .studio-entry-main-card.studio-entry-plain > b { color: #111827; }
+.print-cards-shell .studio-entry-main-card.studio-entry-plain .studio-entry-art small { color: #fff; }
+.print-cards-shell .studio-entry-main-card.studio-entry-color .studio-entry-art {
+  background: linear-gradient(125deg,#102c55,#2458a0,#6b42a1,#078b91);
+}
+
+/* The selected collection exposes only its own two sub-pages. */
+.print-cards-shell .jassas-template-page-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 14px 0 8px;
+  text-align: right;
+}
+.print-cards-shell .jassas-template-mode-label {
+  color: #d8b66d;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .13em;
+}
+.print-cards-shell .jassas-template-page-heading strong {
+  color: #f2d48e;
+  font-size: 20px;
+  font-weight: 950;
+}
+.print-cards-shell .jassas-template-page-heading small {
+  color: #b9c9dc;
+  font-size: 12px;
+  line-height: 1.8;
+}
+.print-cards-shell .jassas-template-subcategories {
+  grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+  gap: 10px !important;
+}
+.print-cards-shell .jassas-template-subcategories button {
+  min-height: 94px;
+  padding: 12px !important;
+}
+.print-cards-shell .jassas-template-subcategories button strong { font-size: 13px; }
+.print-cards-shell .jassas-template-subcategories button small { font-size: 10px; }
+.print-cards-shell .jassas-template-page-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 10px 0;
+  color: #aebed2;
+  font-size: 10px;
+}
+.print-cards-shell .jassas-template-page-controls button {
+  border: 1px solid rgba(217,185,110,.38);
+  border-radius: 999px;
+  padding: 7px 10px;
+  background: rgba(24,54,88,.9);
+  color: #f4d990;
+  font-size: 10px;
+  font-weight: 800;
+}
+.print-cards-shell .jassas-template-page-grid {
+  touch-action: pan-y pinch-zoom;
+  animation: jassas-template-page-in .24s ease both;
+}
+@keyframes jassas-template-page-in {
+  from { opacity: .45; transform: translateX(14px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.print-cards-shell .jassas-template-art[data-template-id="plain-black-band"] .jassas-template-art-inner {
+  background: #fff;
+  color: #111827;
+  border-color: #111827;
+  text-shadow: none;
+}
+.print-cards-shell .jassas-template-art[data-template-id="plain-black-band"] .jassas-template-art-inner b {
+  display: block;
+  width: 100%;
+  padding: 5px 2px;
+  background: #111827;
+  color: #fff;
+  text-shadow: none;
+}
+.print-cards-shell .studio-preview-card[data-template-id="plain-black-band"][data-card-style="plain"] > div[style*="grid-area: header"] > div {
+  background: #111827 !important;
+  border: 1px solid #111827 !important;
+  color: #fff !important;
+}
+.print-cards-shell .studio-preview-card[data-template-id="plain-black-band"][data-card-style="plain"] > div[style*="grid-area: header"] > div > div {
+  color: #fff !important;
+}
+.print-cards-shell .studio-preview-card[data-template-id="plain-black-band"][data-card-style="plain"] > div[style*="grid-area: header"] > div > h3 {
+  color: #fff !important;
+  background: #111827 !important;
+  padding: 5px 8px !important;
+  border-radius: 5px;
+}
+@media (max-width: 520px) {
+  .print-cards-shell .studio-entry-main-card { min-height: 205px; padding: 12px !important; }
+  .print-cards-shell .jassas-template-subcategories button { min-height: 88px; }
+  .print-cards-shell .jassas-template-page-heading strong { font-size: 18px; }
+  .print-cards-shell .jassas-template-page-controls { flex-wrap: wrap; }
+}
