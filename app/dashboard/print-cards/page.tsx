@@ -335,6 +335,7 @@ export default function PrintCardsPage() {
   const [studioTask, setStudioTask] = useState<'design' | 'print'>('design')
   const [activeDesignTemplate, setActiveDesignTemplate] = useState('plain-paper')
   const [templateCategory, setTemplateCategory] = useState('plain-simple')
+  const templateSwipeStartX = useRef<number | null>(null)
   const [customTemplates, setCustomTemplates] = useState<any[]>([])
   const [customTemplateName, setCustomTemplateName] = useState('')
   const [customTemplateQuery, setCustomTemplateQuery] = useState('')
@@ -1494,36 +1495,22 @@ const fontFamilies: any = {
               <h2 id="studio-entry-title">ابدأ تصميم كروتك</h2>
               <p>اختر نوع الكروت، ثم انتقل إلى التصميم أو تجهيز الطباعة.</p>
             </div>
-            <div className="studio-entry-grid studio-entry-grid-four">
-              <button type="button" className="studio-entry-card studio-entry-plain" onClick={() => { changeTemplateCategory('plain-simple'); setStudioTask('design'); setStudioEntry('workspace') }}>
-                <span className="studio-entry-art"><span><StudioIcon name="file" size={25} /></span><i>JASSAS NET</i><small>MONO · SIMPLE</small></span>
-                <strong>العادي المبسط</strong>
-                <small>صفحة مستقلة للتصميم الاقتصادي الواضح</small>
-                <span className="studio-entry-features">أبيض وأسود · إعدادات سهلة · طباعة موفرة</span>
-                <b>فتح الاستوديو المبسط ←</b>
-              </button>
-              <button type="button" className="studio-entry-card studio-entry-plain" onClick={() => { changeTemplateCategory('plain-luxury'); setStudioTask('design'); setStudioEntry('workspace') }}>
-                <span className="studio-entry-art"><span><StudioIcon name="layers" size={25} /></span><i>JASSAS NET</i><small>MONO · SIGNATURE</small></span>
-                <strong>العادي الفاخر</strong>
-                <small>كل أدوات التصميم والزخرفة دون أي ألوان</small>
-                <span className="studio-entry-features">إطارات مزدوجة · نقوش · بروز وظلال أحادية</span>
-                <b>فتح الاستوديو الفاخر ←</b>
-              </button>
-              <button type="button" className="studio-entry-card studio-entry-color" onClick={() => { changeTemplateCategory('color-simple'); setStudioTask('design'); setStudioEntry('workspace') }}>
-                <span className="studio-entry-art"><span><StudioIcon name="palette" size={25} /></span><i>JASSAS NET</i><small>COLOR · SIMPLE</small></span>
-                <strong>الملون المبسط</strong>
-                <small>ألوان متوازنة وتصميم عملي وسهل القراءة</small>
-                <span className="studio-entry-features">ثلاثة ألوان · تدرجات هادئة · خلفيات نظيفة</span>
-                <b>فتح الاستوديو الملون ←</b>
-              </button>
-              <button type="button" className="studio-entry-card studio-entry-color" onClick={() => { changeTemplateCategory('color-luxury'); setStudioTask('design'); setStudioEntry('workspace') }}>
-                <span className="studio-entry-art"><span><StudioIcon name="sparkles" size={25} /></span><i>JASSAS NET</i><small>COLOR · SIGNATURE</small></span>
-                <strong>الملون الفاخر</strong>
-                <small>استوديو كامل للتأثيرات والألوان الجريئة</small>
-                <span className="studio-entry-features">لهب · توهج · تدرج · مزيج ومخططات</span>
-                <b>فتح الاستوديو الملون الفاخر ←</b>
-              </button>
-            </div>
+            <div className="studio-entry-grid studio-entry-grid-main">
+  <button type="button" className="studio-entry-card studio-entry-plain studio-entry-main-card" onClick={() => { changeTemplateCategory('plain-simple'); setStudioTask('design'); setStudioEntry('workspace') }}>
+    <span className="studio-entry-art"><span><StudioIcon name="file" size={25} /></span><i>JASSAS NET</i><small>MONOCHROME COLLECTION</small></span>
+    <strong>الكروت العادية</strong>
+    <small>مجموعة أبيض وأسود للطباعة الاقتصادية والاحترافية، دون أي ألوان مضافة.</small>
+    <span className="studio-entry-features">عادي مبسط · عادي فاخر · قوالب حبر أسود</span>
+    <b>استعراض القوالب العادية ←</b>
+  </button>
+  <button type="button" className="studio-entry-card studio-entry-color studio-entry-main-card" onClick={() => { changeTemplateCategory('color-simple'); setStudioTask('design'); setStudioEntry('workspace') }}>
+    <span className="studio-entry-art"><span><StudioIcon name="palette" size={25} /></span><i>JASSAS NET</i><small>FULL COLOR COLLECTION</small></span>
+    <strong>الكروت الملونة</strong>
+    <small>مجموعة ألوان متناسقة وتدرجات وتأثيرات بصرية بتصاميم متنوعة.</small>
+    <span className="studio-entry-features">ملون مبسط · ملون فاخر · تدرجات وتوهج</span>
+    <b>استعراض القوالب الملونة ←</b>
+  </button>
+</div>
           </section>
         ) : (
           <>
