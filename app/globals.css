@@ -8363,3 +8363,22 @@ html[data-auth-theme="dark"] .print-cards-shell .jassas-template-category-count 
   .print-cards-shell .jassas-template-page-heading strong { font-size: 18px; }
   .print-cards-shell .jassas-template-page-controls { flex-wrap: wrap; }
 }
+
+/* Full template-library swipe surface and clear return navigation. */
+.print-cards-shell .jassas-template-engine { touch-action: pan-y pinch-zoom; }
+.print-cards-shell .jassas-template-back {
+  flex: 0 0 auto;
+  padding: 8px 11px;
+  border: 1px solid rgba(217,185,110,.42);
+  border-radius: 999px;
+  color: #f4d990;
+  background: rgba(20,45,75,.92);
+  font-size: 11px;
+  font-weight: 850;
+}
+.print-cards-shell .jassas-template-heading { align-items: center; }
+@media (max-width: 520px) {
+  .print-cards-shell .jassas-template-heading { flex-wrap: wrap; }
+  .print-cards-shell .jassas-template-back { order: 3; }
+  .print-cards-shell .jassas-template-count { margin-inline-start: auto; }
+}
