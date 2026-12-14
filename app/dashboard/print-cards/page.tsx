@@ -155,6 +155,15 @@ const CARD_DESIGN_TEMPLATES = [
   { id: 'plain-architect', name: 'هندسة جساس', note: 'عادي فاخر · تقسيم معماري وخطوط دقيقة', category: 'plain-luxury', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: 'shadow', cardShape: 'rectangle', borderWidth: 2, borderColor: '#374151', accent: '#111827', textColor: '#111827', fontFamily: 'kufi' },
   { id: 'plain-black-band', name: 'الشريط الأسود', note: 'عادي فاخر · اسم الشبكة بحبر أبيض فوق شريط أسود', category: 'plain-luxury', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: 'plain', cardShape: 'rectangle', borderWidth: 2, borderColor: '#111827', accent: '#111827', textColor: '#111827', fontFamily: 'kufi', textStyles: { network: { color: '#ffffff', background: '#111827' } } },
   { id: 'plain-editorial', name: 'تحرير صحفي', note: 'عادي فاخر · عنوان قوي ومساحات بيضاء وخطوط فاصلة', category: 'plain-luxury', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: 'shadow', cardShape: 'rectangle', borderWidth: 2, borderColor: '#111827', accent: '#111827', textColor: '#111827', fontFamily: 'serif' },
+,
+  { id: 'plain-layout-right', name: 'التوازن الجانبي', note: 'عادي مبسط · البيانات يسار والرقم يمين واسم الشبكة أسفل', category: 'plain-simple', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: 'plain', cardShape: 'rectangle', borderWidth: 2, borderColor: '#111827', accent: '#111827', textColor: '#111827', fontFamily: 'system' },
+  { id: 'plain-layout-top', name: 'سجل علوي', note: 'عادي مبسط · رقم الكرت والبيانات في تقسيم علوي', category: 'plain-simple', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: 'shadow', cardShape: 'rectangle', borderWidth: 1, borderColor: '#6b7280', accent: '#111827', textColor: '#111827', fontFamily: 'mono' },
+  { id: 'plain-layout-column', name: 'عمود المعلومات', note: 'عادي فاخر · رقم كبير يسار وبيانات مرتبة يمين', category: 'plain-luxury', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: '3d', cardShape: 'rectangle', borderWidth: 3, borderColor: '#111827', accent: '#111827', textColor: '#111827', fontFamily: 'kufi' },
+  { id: 'plain-layout-footer', name: 'توقيع سفلي', note: 'عادي فاخر · اسم الشبكة في شريط سفلي مستقل', category: 'plain-luxury', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: 'shadow', cardShape: 'rectangle', borderWidth: 2, borderColor: '#374151', accent: '#111827', textColor: '#111827', fontFamily: 'serif' },
+  { id: 'color-layout-right', name: 'تقسيم يمين ويسار', note: 'ملون مبسط · اسم الشبكة والرقم يمين وباقي التفاصيل يسار', category: 'color-simple', cardStyle: 'three-color', colorScheme: 'blue-green', cardEffect: 'gradient', cardShape: 'rectangle', borderWidth: 2, borderColor: '#67e8f9', accent: '#67e8f9', textColor: '#ffffff', fontFamily: 'sans' },
+  { id: 'color-layout-bottom', name: 'هوية سفلية', note: 'ملون مبسط · اسم الشبكة في قاعدة ملونة والبيانات بالأعلى', category: 'color-simple', cardStyle: 'three-color', colorScheme: 'white-blue', cardEffect: 'gradient', cardShape: 'rectangle', borderWidth: 2, borderColor: '#2563eb', accent: '#2563eb', textColor: '#172033', fontFamily: 'system' },
+  { id: 'color-layout-split', name: 'المحور الملكي', note: 'ملون فاخر · رقم الكرت في عمود مستقل وبيانات في العمود المقابل', category: 'color-luxury', cardStyle: 'colored', colorScheme: 'blue-gold', cardEffect: '3d', cardShape: 'rectangle', borderWidth: 3, borderColor: '#f7d77a', accent: '#f7d77a', textColor: '#ffffff', fontFamily: 'kufi' },
+  { id: 'color-layout-brand', name: 'توقيع الهوية', note: 'ملون فاخر · اسم الشبكة في شريط سفلي عريض', category: 'color-luxury', cardStyle: 'colored', colorScheme: 'black-gold', cardEffect: 'glow', cardShape: 'rectangle', borderWidth: 3, borderColor: '#d6ad55', accent: '#d6ad55', textColor: '#fff7e6', fontFamily: 'serif' }
 ] as const
 
 
@@ -269,6 +278,49 @@ const CARD_TEMPLATE_DECORATION_CSS = `
 [data-template-id="color-royal-stripes"]::after{right:0;top:0;bottom:0;width:14px;background:repeating-linear-gradient(180deg,#f7d77a 0 7px,#174ea6 7px 14px,#07152f 14px 21px)}
 [data-template-id="color-cobalt-band"]::before{inset:6px;border:2px solid #f7d77a;box-shadow:inset 0 0 0 4px rgba(255,255,255,.14)}
 [data-template-id="color-cobalt-band"]::after{left:0;top:0;bottom:0;width:12px;background:linear-gradient(180deg,#f7d77a,#174ea6,#07152f,#f7d77a)}
+
+/* Distinct composition layouts: not just a recolor of the same card. */
+[data-template-id="plain-layout-right"],[data-template-id="color-layout-right"]{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr)!important;grid-template-areas:"info username" "info username" "header header"!important;grid-template-rows:1fr 1fr auto!important;gap:5px!important}
+[data-template-id="plain-layout-right"]>div[style*="grid-area: header"],[data-template-id="color-layout-right"]>div[style*="grid-area: header"]{grid-area:header!important;flex-direction:row-reverse!important}
+[data-template-id="plain-layout-right"]>div[style*="grid-area: username"],[data-template-id="color-layout-right"]>div[style*="grid-area: username"]{grid-area:username!important;display:flex!important;flex-direction:column!important;justify-content:center!important;min-height:100%!important;border-radius:4px 16px 4px 16px!important}
+[data-template-id="plain-layout-right"]>div[style*="grid-area: info"],[data-template-id="color-layout-right"]>div[style*="grid-area: info"]{grid-area:info!important;grid-template-columns:1fr!important;align-content:center!important}
+[data-template-id="plain-layout-right"]>div[style*="grid-area: username"]>div:last-child,[data-template-id="color-layout-right"]>div[style*="grid-area: username"]>div:last-child{font-size:clamp(17px,5vw,25px)!important;letter-spacing:2px!important}
+[data-template-id="plain-layout-top"]{grid-template-columns:1fr 1fr!important;grid-template-areas:"username info" "username info" "header header"!important;grid-template-rows:1fr 1fr auto!important}
+[data-template-id="plain-layout-top"]>div[style*="grid-area: header"]{grid-area:header!important}
+[data-template-id="plain-layout-top"]>div[style*="grid-area: username"]{grid-area:username!important;display:flex!important;flex-direction:column!important;justify-content:center!important;border:2px solid #111827!important;border-radius:2px!important}
+[data-template-id="plain-layout-top"]>div[style*="grid-area: info"]{grid-area:info!important;grid-template-columns:1fr 1fr!important}
+[data-template-id="plain-layout-column"]{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)!important;grid-template-areas:"username info" "username info" "header header"!important;grid-template-rows:1fr 1fr auto!important;gap:7px!important}
+[data-template-id="plain-layout-column"]>div[style*="grid-area: username"]{grid-area:username!important;display:flex!important;flex-direction:column!important;justify-content:center!important;border:3px double #111827!important;border-radius:0!important}
+[data-template-id="plain-layout-column"]>div[style*="grid-area: username"]>div:last-child{font-size:clamp(18px,5vw,27px)!important;letter-spacing:1px!important}
+[data-template-id="plain-layout-column"]>div[style*="grid-area: info"]{grid-area:info!important;grid-template-columns:1fr!important;align-content:center!important}
+[data-template-id="plain-layout-column"]>div[style*="grid-area: header"]{grid-area:header!important}
+[data-template-id="plain-layout-footer"],[data-template-id="color-layout-bottom"],[data-template-id="color-layout-brand"]{grid-template-columns:1fr 1fr!important;grid-template-areas:"username info" "username info" "header header"!important;grid-template-rows:1fr 1fr auto!important}
+[data-template-id="plain-layout-footer"]>div[style*="grid-area: username"],[data-template-id="color-layout-bottom"]>div[style*="grid-area: username"],[data-template-id="color-layout-brand"]>div[style*="grid-area: username"]{grid-area:username!important;display:flex!important;flex-direction:column!important;justify-content:center!important}
+[data-template-id="plain-layout-footer"]>div[style*="grid-area: info"],[data-template-id="color-layout-bottom"]>div[style*="grid-area: info"],[data-template-id="color-layout-brand"]>div[style*="grid-area: info"]{grid-area:info!important;grid-template-columns:1fr 1fr!important;align-content:center!important}
+[data-template-id="plain-layout-footer"]>div[style*="grid-area: header"],[data-template-id="color-layout-bottom"]>div[style*="grid-area: header"],[data-template-id="color-layout-brand"]>div[style*="grid-area: header"]{grid-area:header!important;flex-direction:row!important}
+[data-template-id="plain-layout-footer"]>div[style*="grid-area: header"]>div:first-child{background:#111827!important;border-radius:0!important;padding:7px!important}
+[data-template-id="plain-layout-footer"]>div[style*="grid-area: header"]>div:first-child :is(div,h3){color:#fff!important}
+[data-template-id="color-layout-bottom"]>div[style*="grid-area: header"]>div:first-child,[data-template-id="color-layout-brand"]>div[style*="grid-area: header"]>div:first-child{border-radius:4px 4px 15px 15px!important;padding:8px!important}
+[data-template-id="color-layout-split"]{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-areas:"info username" "info username" "header header"!important;grid-template-rows:1fr 1fr auto!important;gap:6px!important}
+[data-template-id="color-layout-split"]>div[style*="grid-area: username"]{grid-area:username!important;display:flex!important;flex-direction:column!important;justify-content:center!important;border-radius:16px 4px 16px 4px!important;background:rgba(3,17,42,.42)!important}
+[data-template-id="color-layout-split"]>div[style*="grid-area: username"]>div:last-child{font-size:clamp(18px,5vw,27px)!important;letter-spacing:2px!important}
+[data-template-id="color-layout-split"]>div[style*="grid-area: info"]{grid-area:info!important;grid-template-columns:1fr!important;align-content:center!important}
+[data-template-id="color-layout-split"]>div[style*="grid-area: header"]{grid-area:header!important;flex-direction:row-reverse!important}
+[data-template-id^="plain-layout-"]{font-family:"Noto Kufi Arabic",Tahoma,Arial,sans-serif!important;background:#fff!important;color:#111827!important}
+[data-template-id^="color-layout-"]{font-family:"Noto Kufi Arabic",Tahoma,Arial,sans-serif!important}
+[data-template-id^="plain-layout-"]>div[style*="grid-area: info"]>div{border-radius:2px!important;border:1px solid #9ca3af!important;background:#f8fafc!important}
+[data-template-id^="color-layout-"]>div[style*="grid-area: info"]>div{border-radius:5px!important}
+[data-template-id^="plain-layout-"]>div[style*="grid-area: info"]>div>div:first-child{font-weight:800!important;font-size:10px!important}
+[data-template-id^="color-layout-"]>div[style*="grid-area: info"]>div>div:first-child{font-weight:800!important}
+[data-template-id^="plain-layout-"]::before,[data-template-id^="color-layout-"]::before{content:"";position:absolute;inset:5px;border:2px solid currentColor;opacity:.65;pointer-events:none;z-index:0}
+[data-template-id="plain-layout-right"]::after{content:"";position:absolute;right:0;top:0;bottom:0;width:6px;background:#111827;z-index:0}
+[data-template-id="plain-layout-top"]::after{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:repeating-linear-gradient(90deg,#111827 0 16px,#fff 16px 20px);z-index:0}
+[data-template-id="plain-layout-column"]::after{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:linear-gradient(180deg,#111827,#9ca3af,#111827);z-index:0}
+[data-template-id="plain-layout-footer"]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:repeating-linear-gradient(90deg,#111827 0 12px,#fff 12px 16px);z-index:0}
+[data-template-id="color-layout-right"]::after{content:"";position:absolute;right:0;top:0;bottom:0;width:8px;background:linear-gradient(180deg,#67e8f9,#1d4ed8,#67e8f9);z-index:0}
+[data-template-id="color-layout-bottom"]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:linear-gradient(90deg,#f7d77a,#2563eb,#67e8f9);z-index:0}
+[data-template-id="color-layout-split"]::after{content:"";position:absolute;left:50%;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,transparent,#f7d77a,transparent);z-index:0}
+[data-template-id="color-layout-brand"]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:linear-gradient(90deg,#d6ad55,#0f172a,#d6ad55);z-index:0}
 
 `
 
