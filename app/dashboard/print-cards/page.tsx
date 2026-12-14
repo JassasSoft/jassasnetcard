@@ -150,7 +150,7 @@ const CARD_DESIGN_TEMPLATES = [
   { id: 'color-neon-spectrum', name: 'طيف نيون', note: 'ملون فاخر · بنفسجي وأزرق بتوهج مضيء', category: 'color-luxury', cardStyle: 'colored', colorScheme: 'neon-spectrum', cardEffect: 'glow', cardShape: 'rectangle', borderWidth: 2, borderColor: '#70fff0', accent: '#70fff0', textColor: '#ffffff', fontFamily: 'sans' },
   { id: 'color-aurora', name: 'الشفق القطبي', note: 'ملون فاخر · مزيج زمردي وبنفسجي', category: 'color-luxury', cardStyle: 'colored', colorScheme: 'aurora', cardEffect: '3d', cardShape: 'rectangle', borderWidth: 3, borderColor: '#67e8f9', accent: '#a7f3d0', textColor: '#ffffff', fontFamily: 'arabic' },
   { id: 'color-royal-stripes', name: 'خطوط ملكية', note: 'ملون فاخر · شرائط هندسية أزرق وذهب', category: 'color-luxury', cardStyle: 'colored', colorScheme: 'royal-stripes', cardEffect: '3d', cardShape: 'rectangle', borderWidth: 3, borderColor: '#f7d77a', accent: '#f7d77a', textColor: '#ffffff', fontFamily: 'kufi' },
-  { id: 'color-cobalt-band', name: 'كوبالت جساس', note: 'ملون فاخر · شريط أزرق عميق وهوية ذهبية', category: 'color-luxury', cardStyle: 'colored', colorScheme: 'blue-gold', cardEffect: '3d', cardShape: 'rectangle', borderWidth: 3, borderColor: '#f7d77a', accent: '#f7d77a', textColor: '#ffffff', fontFamily: 'kufi' },
+  { id: 'color-cobalt-band', name: 'كوبالت جساس', note: 'ملون فاخر · شريط أزرق عميق وهوية ذهبية', category: 'color-luxury', cardStyle: 'colored', colorScheme: 'blue-gold', cardEffect: '3d', cardShape: 'rectangle', borderWidth: 3, borderColor: '#f7d77a', accent: '#f7d77a', textColor: '#ffffff', fontFamily: 'kufi', textStyles: { network: { color: '#ffffff', background: '#071b3a' } } },
   { id: 'plain-double-engrave', name: 'النقش المزدوج', note: 'عادي فاخر · إطاران أسودان ونقش كلاسيكي', category: 'plain-luxury', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: '3d', cardShape: 'rectangle', borderWidth: 4, borderColor: '#111827', accent: '#111827', textColor: '#111827', fontFamily: 'serif' },
   { id: 'plain-architect', name: 'هندسة جساس', note: 'عادي فاخر · تقسيم معماري وخطوط دقيقة', category: 'plain-luxury', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: 'shadow', cardShape: 'rectangle', borderWidth: 2, borderColor: '#374151', accent: '#111827', textColor: '#111827', fontFamily: 'kufi' },
   { id: 'plain-black-band', name: 'الشريط الأسود', note: 'عادي فاخر · اسم الشبكة بحبر أبيض فوق شريط أسود', category: 'plain-luxury', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: 'plain', cardShape: 'rectangle', borderWidth: 2, borderColor: '#111827', accent: '#111827', textColor: '#111827', fontFamily: 'kufi', textStyles: { network: { color: '#ffffff', background: '#111827' } } },
@@ -439,7 +439,7 @@ export default function PrintCardsPage() {
       infoColor: isPlain ? '#111827' : '#172033',
       labelColor: isPlain ? '#4b5563' : '#374151',
       borderColor: isPlain ? '#111827' : '#2563eb',
-      textStyles: normalizeTextStylesForCardStyle(isPlain ? current.textStyles : undefined, nextStyle),
+      textStyles: normalizeTextStylesForCardStyle(isPlain ? { ...current.textStyles, network: { ...current.textStyles.network, background: 'transparent', color: '#111827' } } : undefined, nextStyle),
     }))
   }
 
