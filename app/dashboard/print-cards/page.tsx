@@ -591,6 +591,7 @@ export default function PrintCardsPage() {
   const currentTemplateCategory = templateCategory
 
   const createDesignSnapshot = (source: typeof formData) => ({
+    templateId: activeDesignTemplate,
     cardStyle: source.cardStyle,
     colorScheme: source.colorScheme,
     cardEffect: source.cardEffect,
@@ -650,7 +651,7 @@ export default function PrintCardsPage() {
       cardBackgroundImage: isMonochromeCategory ? '' : current.cardBackgroundImage,
     }))
     setTemplateCategory(resolvedCategory)
-    setActiveDesignTemplate(templateId)
+    setActiveDesignTemplate(String(design.templateId || templateId))
     setActiveField('cardStyle')
   }
 
@@ -1725,7 +1726,7 @@ const fontFamilies: any = {
                 <p>العادي أبيض وأسود حصراً، والملون بنظام ألوان مستقل. اختر المبسط أو الفاخر ثم طبّق القالب أو احفظ تصميمك.</p>
               </div>
               <button type="button" className="jassas-template-back" onClick={() => setStudioEntry('choose')}>← أنواع الكروت</button>
-              <span className="jassas-template-count">{customTemplates.length}/12 قوالبك</span>
+              <span className="jassas-template-count">{customTemplates.length}/12 قوالب محفوظة</span>
             </div>
             <div className="jassas-template-page-heading">
   <span className="jassas-template-mode-label">{templateCategory.startsWith('plain-') ? 'MONOCHROME COLLECTION' : 'FULL COLOR COLLECTION'}</span>
