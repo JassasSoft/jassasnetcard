@@ -8363,3 +8363,8 @@ html[data-auth-theme="dark"] .print-cards-shell .jassas-template-category-count 
   .print-cards-shell .jassas-template-page-heading strong { font-size: 18px; }
   .print-cards-shell .jassas-template-page-controls { flex-wrap: wrap; }
 }
+/* Jassas Card Studio — prevent clipped preview and restore full card edges */
+.print-cards-shell .studio-preview-dock { max-height:none !important; overflow:visible !important; }
+.print-cards-shell .studio-preview-card { max-height:none !important; min-height:0 !important; overflow:hidden !important; }
+@media (max-width:640px) { .print-cards-shell .studio-preview-dock { max-height:none !important; overflow:visible !important; } .print-cards-shell .studio-preview-card { max-height:none !important; min-height:0 !important; } }
+@media (max-width:380px) { .print-cards-shell .studio-preview-dock, .print-cards-shell .studio-preview-card { max-height:none !important; } }
