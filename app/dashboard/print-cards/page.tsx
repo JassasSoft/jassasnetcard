@@ -1521,7 +1521,7 @@ const fontFamilies: any = {
         ) : (
           <>
 
-                    {studioTask === 'design' && <>
+                    <>
         {/* المعاينة الديناميكية - تظهر في وضع التصميم فقط */}
         <div ref={previewRef} className="print-cards-preview studio-preview-dock" style={{
           position: 'sticky', top: '4px', zIndex: 100, marginBottom: '12px',
@@ -2636,7 +2636,7 @@ const fontFamilies: any = {
             </button>
           </div>
         </div>
-          </>}
+
 
 
         {/* نافذة تأكيد الكمية */}
