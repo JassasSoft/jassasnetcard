@@ -8517,3 +8517,136 @@ html[data-auth-theme="dark"] .print-cards-shell .jassas-template-category-count 
 }
 .jassas-template-art-inner b { position:relative; z-index:2; }
 .jassas-template-art-inner strong { position:relative; z-index:2; }
+
+
+/* JASSAS Studio template layout engine v2 — each preset changes composition,
+   not only its palette. Monochrome cards stay strictly black and white. */
+.print-cards-shell .studio-preview-card[data-template-id] {
+  grid-auto-flow: row;
+}
+.print-cards-shell .studio-preview-card[data-template-id] .jassas-card-details,
+.print-cards-shell .studio-preview-card[data-template-id] .jassas-card-login,
+.print-cards-shell .studio-preview-card[data-template-id] .jassas-card-network {
+  min-width: 0;
+}
+.print-cards-shell .studio-preview-card[data-template-id="plain-black-band"],
+.print-cards-shell .studio-preview-card[data-template-id="plain-noir"] {
+  grid-template-columns: minmax(0,1fr) !important;
+  grid-template-rows: auto minmax(0,1fr) auto !important;
+  grid-template-areas: "username" "details" "network" !important;
+}
+.print-cards-shell .studio-preview-card[data-template-id="plain-black-band"] > .jassas-card-login,
+.print-cards-shell .studio-preview-card[data-template-id="plain-noir"] > .jassas-card-login {
+  grid-area: username !important;
+  min-height: 42px;
+  border-radius: 5px !important;
+  background: #111827 !important;
+  border: 2px solid #111827 !important;
+  color: #fff !important;
+}
+.print-cards-shell .studio-preview-card[data-template-id="plain-black-band"] > .jassas-card-login small,
+.print-cards-shell .studio-preview-card[data-template-id="plain-noir"] > .jassas-card-login small {
+  color: #fff !important;
+}
+.print-cards-shell .studio-preview-card[data-template-id="plain-black-band"] > .jassas-card-login strong,
+.print-cards-shell .studio-preview-card[data-template-id="plain-noir"] > .jassas-card-login strong {
+  margin-top: 3px !important;
+  padding: 4px !important;
+  color: #111827 !important;
+  background: #fff !important;
+  border: 1px solid #fff;
+}
+.print-cards-shell .studio-preview-card[data-template-id="plain-editorial"] {
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr) !important;
+  grid-template-rows: auto minmax(0,1fr) auto !important;
+  grid-template-areas: "username username" "details details" "network network" !important;
+}
+.print-cards-shell .studio-preview-card[data-template-id="plain-editorial"] > .jassas-card-login {
+  grid-area: username !important;
+  flex-direction: row !important;
+  align-items: center;
+  justify-content: space-between !important;
+  gap: 12px;
+  border: 0 !important;
+  border-bottom: 2px solid #111827 !important;
+  border-radius: 0 !important;
+  background: #fff !important;
+  text-align: right !important;
+}
+.print-cards-shell .studio-preview-card[data-template-id="plain-editorial"] > .jassas-card-login strong {
+  margin: 0 !important;
+  min-width: 42%;
+}
+.print-cards-shell .studio-preview-card[data-template-id="plain-ledger"],
+.print-cards-shell .studio-preview-card[data-template-id="plain-architect"] {
+  grid-template-columns: minmax(0,1.2fr) minmax(0,.9fr) !important;
+  grid-template-rows: minmax(0,1fr) auto !important;
+  grid-template-areas: "username details" "network network" !important;
+}
+.print-cards-shell .studio-preview-card[data-template-id="plain-ledger"] > .jassas-card-login,
+.print-cards-shell .studio-preview-card[data-template-id="plain-architect"] > .jassas-card-login {
+  grid-area: username !important;
+  border: 2px solid #111827 !important;
+  border-radius: 4px !important;
+  background: repeating-linear-gradient(0deg,#fff 0 18px,#e5e7eb 19px 20px) !important;
+}
+.print-cards-shell .studio-preview-card[data-template-id="plain-ledger"] > .jassas-card-details,
+.print-cards-shell .studio-preview-card[data-template-id="plain-architect"] > .jassas-card-details {
+  grid-area: details !important;
+  border-right: 2px solid #111827;
+  padding-right: 7px;
+}
+.print-cards-shell .studio-preview-card[data-template-id="plain-stamp"],
+.print-cards-shell .studio-preview-card[data-template-id="plain-heritage"],
+.print-cards-shell .studio-preview-card[data-template-id="plain-arch"],
+.print-cards-shell .studio-preview-card[data-template-id="plain-gold-frame"],
+.print-cards-shell .studio-preview-card[data-template-id="plain-double-engrave"],
+.print-cards-shell .studio-preview-card[data-template-id="plain-seal"] {
+  grid-template-columns: minmax(0,1fr) minmax(0,1.05fr) !important;
+  grid-template-rows: minmax(0,1fr) auto !important;
+  grid-template-areas: "details username" "network network" !important;
+}
+.print-cards-shell .studio-preview-card[data-template-id="plain-stamp"] > .jassas-card-login {
+  border-style: dashed !important;
+  border-width: 3px !important;
+  border-radius: 2px !important;
+}
+.print-cards-shell .studio-preview-card[data-template-id="plain-arch"] > .jassas-card-login,
+.print-cards-shell .studio-preview-card[data-template-id="plain-gold-frame"] > .jassas-card-login {
+  border-width: 3px !important;
+  border-radius: 28px 28px 4px 4px !important;
+}
+.print-cards-shell .studio-preview-card[data-template-id="color-cobalt-band"] {
+  grid-template-columns: minmax(0,1fr) !important;
+  grid-template-rows: auto minmax(0,1fr) auto !important;
+  grid-template-areas: "username" "details" "network" !important;
+}
+.print-cards-shell .studio-preview-card[data-template-id="color-cobalt-band"] > .jassas-card-login {
+  grid-area: username !important;
+  background: rgba(7,27,58,.94) !important;
+  border: 1px solid #f7d77a !important;
+  color: #fff !important;
+}
+.print-cards-shell .studio-preview-card[data-template-id="color-cobalt-band"] > .jassas-card-login small { color:#dbeafe !important; }
+.print-cards-shell .studio-preview-card[data-template-id="color-royal-stripes"] {
+  grid-template-columns: minmax(0,1fr) !important;
+  grid-template-rows: minmax(0,1fr) auto auto !important;
+  grid-template-areas: "details" "username" "network" !important;
+}
+.print-cards-shell .studio-preview-card[data-template-id="color-royal-stripes"] > .jassas-card-details { grid-area:details !important; }
+.print-cards-shell .studio-preview-card[data-template-id="color-royal-stripes"] > .jassas-card-login {
+  grid-area:username !important;
+  flex-direction:row !important;
+  align-items:center;
+  justify-content:space-between !important;
+  border:1px solid #f7d77a !important;
+  background:rgba(7,21,47,.88) !important;
+  color:#fff !important;
+}
+.print-cards-shell .studio-preview-card[data-template-id="color-royal-stripes"] > .jassas-card-login small { color:#f7d77a !important; }
+.print-cards-shell .studio-preview-card[data-template-id="color-royal-stripes"] > .jassas-card-login strong { margin:0 !important; }
+.print-cards-shell .studio-preview-card[data-template-id^="saved:"] { outline-offset:-6px; }
+@media (max-width:520px) {
+  .print-cards-shell .studio-preview-card[data-template-id="plain-editorial"] > .jassas-card-login { gap:6px; padding:6px !important; }
+  .print-cards-shell .studio-preview-card[data-template-id="plain-editorial"] > .jassas-card-login strong { min-width:48%; padding:7px 3px !important; }
+}
