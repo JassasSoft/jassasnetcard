@@ -8388,3 +8388,132 @@ html[data-auth-theme="dark"] .print-cards-shell .jassas-template-category-count 
 .jassas-card-offer,.jassas-card-custom,.jassas-card-warning { display:block; max-width:100%; font-size:clamp(7px,1.2vw,10px); line-height:1.35; overflow-wrap:anywhere; }
 .jassas-card-optional { padding:4px 6px; border:1px dashed #64748b; border-radius:6px; font-size:9px; overflow-wrap:anywhere; }
 @media(max-width:640px) { .jassas-card-info-grid { gap:4px; } .jassas-card-info-cell { padding:5px 3px; } .jassas-card-login { padding:7px !important; } .jassas-card-login strong { letter-spacing:.06em; } }
+
+
+/* JASSAS exclusive template engraving system — unique geometry per template */
+.jassas-template-art,
+.jassas-card-face {
+  position:relative;
+  isolation:isolate;
+  background-clip:padding-box;
+}
+.jassas-template-art::before,
+.jassas-card-face::before {
+  content:"";
+  position:absolute;
+  inset:5px;
+  z-index:0;
+  pointer-events:none;
+  border:1px solid currentColor;
+  border-radius:inherit;
+  opacity:.78;
+}
+.jassas-template-art::after,
+.jassas-card-face::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  border-radius:inherit;
+  opacity:.72;
+}
+.jassas-template-art-inner { position:relative; z-index:2; transition:transform .22s ease, box-shadow .22s ease; }
+.jassas-template-card:hover .jassas-template-art-inner { transform:translateY(-2px); }
+
+/* Monochrome — blueprint grid, editorial rules and engraved double frames */
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="plain-paper"]::before {
+  inset:7px; border:1px solid #111827; box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 4px #111827;
+}
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="plain-ink"]::before {
+  inset:6px; border:2px solid #111827; box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 3px #111827;
+}
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="plain-blueprint"]::after {
+  background:repeating-linear-gradient(0deg,transparent 0 12px,rgba(17,24,39,.15) 12px 13px),repeating-linear-gradient(90deg,transparent 0 12px,rgba(17,24,39,.15) 12px 13px);
+  opacity:.55;
+}
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="plain-ledger"]::after {
+  background:repeating-linear-gradient(90deg,transparent 0 24%,rgba(17,24,39,.3) 24.3% 24.8%,transparent 25.1% 49%,rgba(17,24,39,.3) 49.3% 49.8%,transparent 50.1%);
+}
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="plain-stamp"]::before {
+  inset:9px; border:2px dashed #374151; outline:1px solid #374151; outline-offset:3px;
+}
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="plain-gold-frame"]::before,
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="plain-double-engrave"]::before {
+  inset:5px; border:3px double #111827; box-shadow:inset 0 0 0 4px rgba(17,24,39,.12);
+}
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="plain-heritage"]::after {
+  background:repeating-conic-gradient(from 45deg at 12px 12px,rgba(17,24,39,.24) 0 8deg,transparent 8deg 16deg);
+  background-size:24px 24px; opacity:.32;
+}
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="plain-arch"]::before {
+  inset:6px 12px; border:2px solid #111827; border-radius:48% 48% 5px 5px / 22% 22% 5px 5px;
+  box-shadow:inset 0 0 0 4px rgba(17,24,39,.12);
+}
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="plain-seal"]::after {
+  background:radial-gradient(circle at 50% 50%,transparent 0 25%,rgba(17,24,39,.25) 25.5% 26.5%,transparent 27% 34%,rgba(17,24,39,.18) 34.5% 35.5%,transparent 36%);
+}
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="plain-architect"]::after {
+  background:linear-gradient(90deg,transparent 0 18%,rgba(17,24,39,.7) 18.2% 18.8%,transparent 19% 81%,rgba(17,24,39,.7) 81.2% 81.8%,transparent 82%),linear-gradient(0deg,transparent 0 18%,rgba(17,24,39,.7) 18.2% 18.8%,transparent 19% 81%,rgba(17,24,39,.7) 81.2% 81.8%,transparent 82%);
+}
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="plain-black-band"]::before {
+  inset:5px; border:2px solid #111827; box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 5px #111827;
+}
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="plain-editorial"]::after {
+  background:linear-gradient(180deg,transparent 0 28%,rgba(17,24,39,.8) 28.5% 29.5%,transparent 30% 72%,rgba(17,24,39,.55) 72.5% 73%,transparent 73.5%);
+}
+
+/* Premium color — faceted geometry, metallic pinstripes and luminous edges */
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="color-ocean"]::after,
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="color-lagoon"]::after {
+  background:linear-gradient(135deg,transparent 0 54%,rgba(255,255,255,.22) 54.2% 55%,transparent 55.2%),repeating-linear-gradient(135deg,transparent 0 18px,rgba(255,255,255,.14) 18px 20px);
+}
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="color-sky"]::before {
+  inset:6px; border:2px solid rgba(255,255,255,.9); box-shadow:inset 0 0 0 3px rgba(37,99,235,.3);
+}
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="color-emerald"]::after,
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="color-citrus"]::after {
+  background:repeating-linear-gradient(45deg,transparent 0 14px,rgba(255,255,255,.17) 14px 16px),linear-gradient(135deg,transparent 0 70%,rgba(255,255,255,.28) 70.5% 71%,transparent 71.5%);
+}
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="color-royal"]::before,
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="color-cobalt-band"]::before {
+  inset:6px; border:2px solid #f7d77a; box-shadow:inset 0 0 0 3px rgba(247,215,122,.22),0 0 12px rgba(247,215,122,.24);
+}
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="color-midnight"]::after,
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="color-obsidian"]::after {
+  background:repeating-linear-gradient(135deg,transparent 0 10px,rgba(250,204,21,.22) 10px 11px,transparent 11px 20px);
+}
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="color-amethyst"]::before {
+  inset:6px; border:1px solid #e9d5ff; box-shadow:inset 0 0 0 3px rgba(233,213,255,.18),0 0 14px rgba(216,180,254,.35);
+}
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="color-sapphire"]::after {
+  background:linear-gradient(135deg,transparent 0 30%,rgba(255,255,255,.2) 30.3% 31%,transparent 31.3% 68%,rgba(203,213,225,.3) 68.3% 69%,transparent 69.3%);
+}
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="color-firestorm"]::after {
+  background:repeating-linear-gradient(115deg,transparent 0 9px,rgba(255,209,102,.25) 9px 11px,transparent 11px 20px),linear-gradient(0deg,rgba(255,95,31,.18),transparent 65%);
+}
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="color-neon-spectrum"]::before {
+  inset:6px; border:2px solid #70fff0; box-shadow:inset 0 0 0 2px rgba(112,255,240,.2),0 0 9px #70fff0,0 0 18px rgba(124,58,237,.65);
+}
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="color-aurora"]::after {
+  background:linear-gradient(125deg,transparent 0 22%,rgba(167,243,208,.3) 22.5% 23%,transparent 23.5% 47%,rgba(216,180,254,.24) 47.5% 48%,transparent 48.5% 73%,rgba(103,232,249,.25) 73.5% 74%,transparent 74.5%);
+}
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="color-royal-stripes"]::after {
+  background:repeating-linear-gradient(135deg,transparent 0 12px,rgba(247,215,122,.55) 12px 15px,transparent 15px 28px);
+}
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="color-cobalt-band"]::after {
+  background:linear-gradient(180deg,transparent 0 37%,rgba(255,255,255,.18) 37.5% 38%,transparent 38.5% 70%,rgba(247,215,122,.6) 70.5% 72%,transparent 72.5%);
+}
+
+/* Ornament corner marks add a crafted, not stock-gradient, finish */
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="plain-gold-frame"]::after,
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="plain-double-engrave"]::after,
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="color-royal"]::after {
+  background:
+    radial-gradient(circle at 10px 10px,currentColor 0 2px,transparent 2.5px),
+    radial-gradient(circle at calc(100% - 10px) 10px,currentColor 0 2px,transparent 2.5px),
+    radial-gradient(circle at 10px calc(100% - 10px),currentColor 0 2px,transparent 2.5px),
+    radial-gradient(circle at calc(100% - 10px) calc(100% - 10px),currentColor 0 2px,transparent 2.5px);
+}
+.jassas-template-art-inner b { position:relative; z-index:2; }
+.jassas-template-art-inner strong { position:relative; z-index:2; }
