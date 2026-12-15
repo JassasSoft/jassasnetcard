@@ -1564,7 +1564,9 @@ const fontFamilies: any = {
                 {previewCard.customMessage && previewCard.textStyles?.customMessage?.show !== false && <span className="jassas-card-custom" style={getCardTextStyle(previewCard, 'customMessage')}>{previewCard.customMessage}</span>}
                 {previewCard.textStyles?.warning?.show !== false && <span className="jassas-card-warning" style={getCardTextStyle(previewCard, 'warning')}>احتفظ بهذا الكرت بعد التسجيل لاستكمال المدة والاستفادة من الباقة كاملة</span>}
               </footer>
-            </div>/>}
+            </div>
+          </div>
+        </div>
 
         <style jsx>{`
           .jassas-creative-dock{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;padding:9px;margin:12px 0 18px;border:1px solid rgba(214,173,85,.32);border-radius:18px;background:linear-gradient(135deg,rgba(12,31,62,.94),rgba(20,49,88,.88));box-shadow:0 12px 30px rgba(3,14,34,.18);scrollbar-width:thin}
