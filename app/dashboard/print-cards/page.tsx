@@ -2636,8 +2636,7 @@ const fontFamilies: any = {
             </button>
           </div>
         </div>
-          </>
-        )}
+          </>}
 
 
         {/* نافذة تأكيد الكمية */}
