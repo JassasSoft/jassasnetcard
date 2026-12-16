@@ -1539,7 +1539,7 @@ const fontFamilies: any = {
             </div>
           </div>
           <div style={{ display: 'flex', justifyContent: 'center' }}>
-            <div className="print-cards-preview-card studio-preview-card jassas-card-face" data-card-shape={previewCard.cardShape} data-card-style={previewCard.cardStyle} data-template-id={activeDesignTemplate} style={{ ...getCardStyle(previewCard, activeField !== ''), maxWidth: previewCard.cardShape === 'square' ? '360px' : '560px', width: '100%', aspectRatio: previewCard.cardShape === 'square' ? '1 / 1' : '1.78 / 1', height: 'auto', maxHeight: 'none', minHeight: 0, boxSizing: 'border-box', position: 'relative', overflow: 'hidden', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1.18fr)', gridTemplateRows: 'minmax(0, 1fr) auto', gridTemplateAreas: '"details username" "network network"', alignItems: 'stretch', gap: '8px', padding: 'clamp(10px, 2.2vw, 16px)' }}>
+            <div className="print-cards-preview-card studio-preview-card jassas-card-face" data-card-shape={previewCard.cardShape} data-card-style={previewCard.cardStyle} data-template-id={activeDesignTemplate} style={{ ...getCardStyle(previewCard, activeField !== ''), maxWidth: previewCard.cardShape === 'square' ? '360px' : '560px', width: '100%', aspectRatio: previewCard.cardShape === 'square' ? '1 / 1' : '1.78 / 1', height: 'auto', maxHeight: 'none', minHeight: 0, boxSizing: 'border-box', position: 'relative', overflow: 'hidden', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1.18fr)', gridTemplateRows: 'minmax(0, 1fr) auto', gridTemplateRows: 'auto minmax(0, 1fr)', gridTemplateAreas: '"network network" "details username"', alignItems: 'stretch', gap: '8px', padding: 'clamp(10px, 2.2vw, 16px)' }}>
               {previewCard.cardStyle !== 'plain' && <div aria-hidden="true" className="jassas-card-watermark">JASSAS NET CARD</div>}
               <section className="jassas-card-details" style={{ gridArea: 'details', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '7px', position: 'relative', zIndex: 1 }}>
                 <div className="jassas-card-qr-row">
@@ -1558,13 +1558,13 @@ const fontFamilies: any = {
                 <small>رقم الكرت / اسم المستخدم</small>
                 {previewCard.textStyles?.username?.show !== false && <strong style={getCardTextStyle(previewCard, 'username')}>{previewCard.username}</strong>}
               </section>
-              <footer className="jassas-card-network" style={{ gridArea: 'network', minWidth: 0, position: 'relative', zIndex: 1, textAlign: 'center', padding: '7px 10px' }}>
+              <header className="jassas-card-network" style={{ gridArea: 'network', minWidth: 0, position: 'relative', zIndex: 1, textAlign: 'center', padding: '9px 12px' }}>
                 <small style={{ color: previewCard.labelColor }}>◎ الشبكة</small>
                 {previewCard.textStyles?.network?.show !== false && <strong style={getCardTextStyle(previewCard, 'network')}>{previewCard.network}</strong>}
                 {previewCard.specialOffer && previewCard.textStyles?.offer?.show !== false && <span className="jassas-card-offer" style={getCardTextStyle(previewCard, 'offer')}>✦ {previewCard.specialOffer}</span>}
                 {previewCard.customMessage && previewCard.textStyles?.customMessage?.show !== false && <span className="jassas-card-custom" style={getCardTextStyle(previewCard, 'customMessage')}>{previewCard.customMessage}</span>}
                 {previewCard.textStyles?.warning?.show !== false && <span className="jassas-card-warning" style={getCardTextStyle(previewCard, 'warning')}>احتفظ بهذا الكرت بعد التسجيل لاستكمال المدة والاستفادة من الباقة كاملة</span>}
-              </footer>
+              </header>
             </div>
           </div>
         </div>
