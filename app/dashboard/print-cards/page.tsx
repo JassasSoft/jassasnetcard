@@ -56,6 +56,35 @@ const compressCardBackground = async (file: File): Promise<string> => {
   }
 }
 
+const getPrintSheetLayout = (settings: any, cardShape?: string) => {
+  const sizes: Record<string, { width: number; height: number }> = {
+    A4: { width: 210, height: 297 },
+    A5: { width: 148, height: 210 },
+    Letter: { width: 216, height: 279 },
+  }
+  const requestedSize = String(settings?.paperSize || 'A4')
+  const selectedSize = sizes[requestedSize] || sizes.A4
+  const landscape = settings?.paperOrientation === 'landscape'
+  const pageWidthMm = landscape ? selectedSize.height : selectedSize.width
+  const pageHeightMm = landscape ? selectedSize.width : selectedSize.height
+  const marginMm = Math.min(20, Math.max(4, Number(settings?.paperMarginMm) || 10))
+  const gapMm = Math.min(10, Math.max(1, Number(settings?.cardGapMm) || 3))
+  const columns = Math.min(6, Math.max(1, Math.round(Number(settings?.colsCount) || 3)))
+  const usableWidthMm = Math.max(20, pageWidthMm - marginMm * 2)
+  const usableHeightMm = Math.max(20, pageHeightMm - marginMm * 2)
+  const cardRatio = (cardShape || settings?.cardShape) === 'square' ? 1 : 1.78
+  const widthLimitedCardMm = (usableWidthMm - gapMm * (columns - 1)) / columns
+  const cardWidthMm = Math.min(widthLimitedCardMm, usableHeightMm * cardRatio)
+  const cardHeightMm = cardWidthMm / cardRatio
+  const rows = Math.max(1, Math.floor((usableHeightMm + gapMm) / (cardHeightMm + gapMm)))
+  return {
+    pageSize: sizes[requestedSize] ? requestedSize : 'A4',
+    orientation: landscape ? 'landscape' : 'portrait',
+    pageWidthMm, pageHeightMm, marginMm, gapMm, columns, rows,
+    cardWidthMm, cardHeightMm, cardsPerPage: columns * rows,
+  }
+}
+
 const createBatchIdempotencyKey = (): string => {
   if (typeof crypto === 'undefined' || !crypto.getRandomValues) {
     throw new Error('Secure random generator is unavailable')
@@ -99,17 +128,45 @@ const DEFAULT_TEXT_STYLES = {
 const CARD_DESIGN_TEMPLATES = [
   { id: 'plain-paper', name: 'ورق نقي', note: 'عادي مبسط · أبيض نقي وحبر أسود', category: 'plain-simple', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: 'plain', cardShape: 'rectangle', borderWidth: 1, borderColor: '#d1d5db', accent: '#111827', textColor: '#111827', fontFamily: 'naskh' },
   { id: 'plain-ink', name: 'حبر كلاسيكي', note: 'عادي مبسط · تباين أحادي للطباعة', category: 'plain-simple', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: 'plain', cardShape: 'rectangle', borderWidth: 1, borderColor: '#111827', accent: '#111827', textColor: '#111827', fontFamily: 'system' },
-  { id: 'plain-blueprint', name: 'شبكة هندسية', note: 'عادي مبسط · تقسيمات وخطوط سوداء', category: 'plain-simple', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: 'plain', cardShape: 'square', borderWidth: 2, borderColor: '#111827', accent: '#111827', textColor: '#111827', fontFamily: 'sans' },
+  { id: 'plain-blueprint', name: 'شبكة هندسية', note: 'عادي مبسط · تقسيمات وخطوط سوداء', category: 'plain-simple', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: 'plain', cardShape: 'rectangle', borderWidth: 2, borderColor: '#111827', accent: '#111827', textColor: '#111827', fontFamily: 'sans' },
   { id: 'plain-gold-frame', name: 'الإطار الملكي الأحادي', note: 'عادي فاخر · إطار وزخرفة بالأبيض والأسود', category: 'plain-luxury', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: '3d', cardShape: 'rectangle', borderWidth: 3, borderColor: '#111827', accent: '#111827', textColor: '#111827', fontFamily: 'kufi' },
-  { id: 'plain-noir', name: 'أسود ملكي', note: 'عادي فاخر · حبر أسود على ورق أبيض', category: 'plain-luxury', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: 'shadow', cardShape: 'square', borderWidth: 2, borderColor: '#111827', accent: '#111827', textColor: '#111827', fontFamily: 'serif' },
+  { id: 'plain-noir', name: 'أسود ملكي', note: 'عادي فاخر · حبر أسود على ورق أبيض', category: 'plain-luxury', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: 'shadow', cardShape: 'rectangle', borderWidth: 2, borderColor: '#111827', accent: '#111827', textColor: '#111827', fontFamily: 'serif' },
   { id: 'plain-heritage', name: 'تراث عربي', note: 'عادي فاخر · زخارف عربية أحادية اللون', category: 'plain-luxury', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: '3d', cardShape: 'rectangle', borderWidth: 3, borderColor: '#4b5563', accent: '#111827', textColor: '#111827', fontFamily: 'naskh' },
   { id: 'color-ocean', name: 'محيط هادئ', note: 'ملون مبسط · أزرق وتركواز', category: 'color-simple', cardStyle: 'three-color', colorScheme: 'blue-green', cardEffect: 'gradient', cardShape: 'rectangle', borderWidth: 1, borderColor: '#67e8f9', accent: '#67e8f9', textColor: '#ffffff', fontFamily: 'sans' },
-  { id: 'color-sky', name: 'سماء صافية', note: 'ملون مبسط · أبيض وأزرق', category: 'color-simple', cardStyle: 'three-color', colorScheme: 'white-blue', cardEffect: 'gradient', cardShape: 'square', borderWidth: 1, borderColor: '#60a5fa', accent: '#2563eb', textColor: '#172033', fontFamily: 'system' },
+  { id: 'color-sky', name: 'سماء صافية', note: 'ملون مبسط · أبيض وأزرق', category: 'color-simple', cardStyle: 'three-color', colorScheme: 'white-blue', cardEffect: 'gradient', cardShape: 'rectangle', borderWidth: 1, borderColor: '#60a5fa', accent: '#2563eb', textColor: '#172033', fontFamily: 'system' },
   { id: 'color-emerald', name: 'زمرد منعش', note: 'ملون مبسط · أخضر متوازن', category: 'color-simple', cardStyle: 'three-color', colorScheme: 'green-gold', cardEffect: 'gradient', cardShape: 'rectangle', borderWidth: 2, borderColor: '#a3e635', accent: '#d9f99d', textColor: '#ffffff', fontFamily: 'arabic' },
   { id: 'color-royal', name: 'الأزرق الملكي', note: 'ملون فاخر · أزرق عميق وذهب', category: 'color-luxury', cardStyle: 'colored', colorScheme: 'blue-gold', cardEffect: '3d', cardShape: 'rectangle', borderWidth: 3, borderColor: '#f7d77a', accent: '#f7d77a', textColor: '#fffaf0', fontFamily: 'kufi' },
-  { id: 'color-midnight', name: 'ليل وذهب', note: 'ملون فاخر · أسود وذهبي متوهج', category: 'color-luxury', cardStyle: 'colored', colorScheme: 'black-gold', cardEffect: 'glow', cardShape: 'square', borderWidth: 3, borderColor: '#facc15', accent: '#facc15', textColor: '#fff7d6', fontFamily: 'serif' },
+  { id: 'color-midnight', name: 'ليل وذهب', note: 'ملون فاخر · أسود وذهبي متوهج', category: 'color-luxury', cardStyle: 'colored', colorScheme: 'black-gold', cardEffect: 'glow', cardShape: 'rectangle', borderWidth: 3, borderColor: '#facc15', accent: '#facc15', textColor: '#fff7d6', fontFamily: 'serif' },
   { id: 'color-amethyst', name: 'جمشت فضي', note: 'ملون فاخر · بنفسجي وفضي', category: 'color-luxury', cardStyle: 'colored', colorScheme: 'purple-silver', cardEffect: '3d', cardShape: 'rectangle', borderWidth: 2, borderColor: '#d8b4fe', accent: '#e9d5ff', textColor: '#ffffff', fontFamily: 'arabic' },
+  { id: 'plain-ledger', name: 'سجل هندسي', note: 'عادي مبسط · شبكة معلومات دقيقة', category: 'plain-simple', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: 'plain', cardShape: 'rectangle', borderWidth: 2, borderColor: '#374151', accent: '#374151', textColor: '#111827', fontFamily: 'sans' },
+  { id: 'plain-stamp', name: 'ختم أصيل', note: 'عادي مبسط · طابع مطبوع كلاسيكي', category: 'plain-simple', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: 'shadow', cardShape: 'rectangle', borderWidth: 2, borderColor: '#4b5563', accent: '#4b5563', textColor: '#111827', fontFamily: 'serif' },
+  { id: 'plain-arch', name: 'قوس عربي', note: 'عادي فاخر · إطار معماري وزخرفة', category: 'plain-luxury', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: '3d', cardShape: 'rectangle', borderWidth: 3, borderColor: '#111827', accent: '#111827', textColor: '#111827', fontFamily: 'kufi' },
+  { id: 'plain-seal', name: 'الختم الفضي', note: 'عادي فاخر · توازن ومساحات راقية', category: 'plain-luxury', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: 'shadow', cardShape: 'rectangle', borderWidth: 3, borderColor: '#6b7280', accent: '#374151', textColor: '#111827', fontFamily: 'naskh' },
+  { id: 'color-lagoon', name: 'بحيرة استوائية', note: 'ملون مبسط · تركواز وأزرق بحري', category: 'color-simple', cardStyle: 'three-color', colorScheme: 'blue-green', cardEffect: 'gradient', cardShape: 'rectangle', borderWidth: 2, borderColor: '#5eead4', accent: '#5eead4', textColor: '#ffffff', fontFamily: 'sans' },
+  { id: 'color-citrus', name: 'حمضيات', note: 'ملون مبسط · أخضر وذهبي مشرق', category: 'color-simple', cardStyle: 'three-color', colorScheme: 'green-gold', cardEffect: 'gradient', cardShape: 'rectangle', borderWidth: 2, borderColor: '#facc15', accent: '#facc15', textColor: '#ffffff', fontFamily: 'arabic' },
+  { id: 'color-obsidian', name: 'سبج ملكي', note: 'ملون فاخر · فحمي ونحاس مصقول', category: 'color-luxury', cardStyle: 'colored', colorScheme: 'black-gold', cardEffect: 'glow', cardShape: 'rectangle', borderWidth: 3, borderColor: '#d6ad55', accent: '#d6ad55', textColor: '#fff7e6', fontFamily: 'kufi' },
+  { id: 'color-sapphire', name: 'ياقوت أزرق', note: 'ملون فاخر · أزرق ياقوتي وفضة', category: 'color-luxury', cardStyle: 'colored', colorScheme: 'blue-gold', cardEffect: '3d', cardShape: 'rectangle', borderWidth: 3, borderColor: '#cbd5e1', accent: '#bfdbfe', textColor: '#ffffff', fontFamily: 'serif' },
+  { id: 'color-firestorm', name: 'لهيب جساس', note: 'ملون فاخر · أحمر متوهج وتدرج ناري', category: 'color-luxury', cardStyle: 'colored', colorScheme: 'firestorm', cardEffect: 'glow', cardShape: 'rectangle', borderWidth: 3, borderColor: '#ff6b35', accent: '#ffd166', textColor: '#fffaf0', fontFamily: 'kufi' },
+  { id: 'color-neon-spectrum', name: 'طيف نيون', note: 'ملون فاخر · بنفسجي وأزرق بتوهج مضيء', category: 'color-luxury', cardStyle: 'colored', colorScheme: 'neon-spectrum', cardEffect: 'glow', cardShape: 'rectangle', borderWidth: 2, borderColor: '#70fff0', accent: '#70fff0', textColor: '#ffffff', fontFamily: 'sans' },
+  { id: 'color-aurora', name: 'الشفق القطبي', note: 'ملون فاخر · مزيج زمردي وبنفسجي', category: 'color-luxury', cardStyle: 'colored', colorScheme: 'aurora', cardEffect: '3d', cardShape: 'rectangle', borderWidth: 3, borderColor: '#67e8f9', accent: '#a7f3d0', textColor: '#ffffff', fontFamily: 'arabic' },
+  { id: 'color-royal-stripes', name: 'خطوط ملكية', note: 'ملون فاخر · شرائط هندسية أزرق وذهب', category: 'color-luxury', cardStyle: 'colored', colorScheme: 'royal-stripes', cardEffect: '3d', cardShape: 'rectangle', borderWidth: 3, borderColor: '#f7d77a', accent: '#f7d77a', textColor: '#ffffff', fontFamily: 'kufi' },
+  { id: 'color-cobalt-band', name: 'كوبالت جساس', note: 'ملون فاخر · شريط أزرق عميق وهوية ذهبية', category: 'color-luxury', cardStyle: 'colored', colorScheme: 'blue-gold', cardEffect: '3d', cardShape: 'rectangle', borderWidth: 3, borderColor: '#f7d77a', accent: '#f7d77a', textColor: '#ffffff', fontFamily: 'kufi', textStyles: { network: { color: '#ffffff', background: '#071b3a' } } },
+  { id: 'plain-double-engrave', name: 'النقش المزدوج', note: 'عادي فاخر · إطاران أسودان ونقش كلاسيكي', category: 'plain-luxury', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: '3d', cardShape: 'rectangle', borderWidth: 4, borderColor: '#111827', accent: '#111827', textColor: '#111827', fontFamily: 'serif' },
+  { id: 'plain-architect', name: 'هندسة جساس', note: 'عادي فاخر · تقسيم معماري وخطوط دقيقة', category: 'plain-luxury', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: 'shadow', cardShape: 'rectangle', borderWidth: 2, borderColor: '#374151', accent: '#111827', textColor: '#111827', fontFamily: 'kufi' },
+  { id: 'plain-black-band', name: 'الشريط الأسود', note: 'عادي فاخر · اسم الشبكة بحبر أبيض فوق شريط أسود', category: 'plain-luxury', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: 'plain', cardShape: 'rectangle', borderWidth: 2, borderColor: '#111827', accent: '#111827', textColor: '#111827', fontFamily: 'kufi', textStyles: { network: { color: '#ffffff', background: '#111827' } } },
+  { id: 'plain-editorial', name: 'تحرير صحفي', note: 'عادي فاخر · عنوان قوي ومساحات بيضاء وخطوط فاصلة', category: 'plain-luxury', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: 'shadow', cardShape: 'rectangle', borderWidth: 2, borderColor: '#111827', accent: '#111827', textColor: '#111827', fontFamily: 'serif' },
 ] as const
+
+const getTemplateCategoryLabel = (category: unknown) => {
+  const labels: Record<string, string> = {
+    'plain-simple': 'عادي مبسط',
+    'plain-luxury': 'عادي فاخر',
+    'color-simple': 'ملون مبسط',
+    'color-luxury': 'ملون فاخر',
+  }
+  const key = String(category ?? '')
+  return labels[key] || key
+}
 
 const sanitizeTextStyles = (value: unknown) => {
   const input = value && typeof value === 'object' && !Array.isArray(value)
@@ -160,7 +217,10 @@ const normalizeTextStylesForCardStyle = (value: unknown, cardStyle: string) => {
   const safe = sanitizeTextStyles(value)
   return Object.fromEntries(Object.entries(safe).map(([key, config]) => {
     const source = raw[key] && typeof raw[key] === 'object' ? raw[key] : {}
-    if (cardStyle === 'plain') return [key, { ...config, color: '#111827', borderColor: '#9ca3af', background: config.background === 'transparent' ? 'transparent' : '#f3f4f6' }]
+    if (cardStyle === 'plain') {
+      const networkBand = key === 'network' && source.background === '#111827'
+      return [key, { ...config, color: networkBand ? '#ffffff' : '#111827', borderColor: '#9ca3af', background: networkBand ? '#111827' : config.background === 'transparent' ? 'transparent' : '#f3f4f6' }]
+    }
     if (cardStyle === 'three-color') return [key, {
       ...config,
       color: typeof source.color === 'string' && /^#[0-9a-f]{6}$/i.test(source.color) ? source.color : '#172033',
@@ -276,17 +336,19 @@ export default function PrintCardsPage() {
   const [activeField, setActiveField] = useState('')
   const [selectedTextStyleKey, setSelectedTextStyleKey] = useState('network')
   const [activeStudioSection, setActiveStudioSection] = useState('identity')
+  const [activeToolPanel, setActiveToolPanel] = useState<'numbers' | 'typography' | 'dimensions' | null>(null)
   const [studioEntry, setStudioEntry] = useState<'choose' | 'workspace'>('choose')
   const [studioTask, setStudioTask] = useState<'design' | 'print'>('design')
-  const [activeDesignTemplate, setActiveDesignTemplate] = useState('color-royal')
-  const [templateCategory, setTemplateCategory] = useState('color-luxury')
+  const [activeDesignTemplate, setActiveDesignTemplate] = useState('plain-paper')
+  const [templateCategory, setTemplateCategory] = useState('plain-simple')
+  const templateSwipeStartX = useRef<number | null>(null)
   const [customTemplates, setCustomTemplates] = useState<any[]>([])
   const [customTemplateName, setCustomTemplateName] = useState('')
   const [customTemplateQuery, setCustomTemplateQuery] = useState('')
   const filteredCustomTemplates = useMemo(() => {
     const query = customTemplateQuery.trim().toLocaleLowerCase()
     if (!query) return customTemplates
-    return customTemplates.filter((template) => `${template.name ?? ''} ${template.category ?? ''}`.toLocaleLowerCase().includes(query))
+    return customTemplates.filter((template) => `${template.name ?? ''} ${template.category ?? ''} ${getTemplateCategoryLabel(template.category)}`.toLocaleLowerCase().includes(query))
   }, [customTemplates, customTemplateQuery])
   const filteredBatchHistory = useMemo(() => {
     const query = historyQuery.trim().toLocaleLowerCase()
@@ -322,15 +384,19 @@ export default function PrintCardsPage() {
     cardTimeType: 'hour',
     cardPrice: '500',
     distributor: '',
-    usernameColor: '#FFD700',
+    usernameColor: '#111827',
     usernameLength: 8,
     usernamePrefix: '86',
     cardsCount: 100,
     colsCount: 3,
-    cardStyle: 'colored',
+    paperSize: 'A4',
+    paperOrientation: 'portrait',
+    paperMarginMm: 10,
+    cardGapMm: 3,
+    cardStyle: 'plain',
     cardBackgroundImage: '',
-    cardEffect: 'gradient',
-    colorScheme: 'blue-gold',
+    cardEffect: 'plain',
+    colorScheme: 'white-blue',
     cardShape: 'rectangle',
     enableQR: true,
     qrSize: 55,
@@ -340,15 +406,18 @@ export default function PrintCardsPage() {
     cardNumberFontSize: 22,
     infoFontSize: 12,
     labelFontSize: 10,
-    networkColor: '#ffffff',
-    cardNumberColor: '#FFD700',
-    infoColor: '#ffffff',
-    labelColor: '#e0e0e0',
+    networkColor: '#111827',
+    cardNumberColor: '#111827',
+    infoColor: '#111827',
+    labelColor: '#4b5563',
     borderWidth: 2,
     borderStyle: 'solid',
-    borderColor: '#FFD700',
+    borderColor: '#111827',
     fontFamily: 'default'
   })
+
+  const sheetLayout = useMemo(() => getPrintSheetLayout(formData), [formData.paperSize, formData.paperOrientation, formData.paperMarginMm, formData.cardGapMm, formData.colsCount, formData.cardShape])
+  const estimatedSheetPages = Math.max(1, Math.ceil((Number(formData.cardsCount) || 1) / sheetLayout.cardsPerPage))
 
   const selectedTextStyle =
     (formData.textStyles as any)?.[selectedTextStyleKey] ||
@@ -363,14 +432,14 @@ export default function PrintCardsPage() {
     setFormData((current) => ({
       ...current, cardStyle: nextStyle,
       colorScheme: isPlain ? 'white-blue' : category === 'color-simple' ? 'blue-green' : 'blue-gold',
-      cardEffect: nextEffect, cardBackgroundImage: isPlain ? '' : current.cardBackgroundImage,
+      cardEffect: nextEffect, cardShape: 'rectangle', cardBackgroundImage: isPlain ? '' : current.cardBackgroundImage,
       usernameColor: isPlain ? '#111827' : '#FFD700',
       networkColor: isPlain ? '#111827' : '#172033',
       cardNumberColor: isPlain ? '#111827' : '#172033',
       infoColor: isPlain ? '#111827' : '#172033',
       labelColor: isPlain ? '#4b5563' : '#374151',
       borderColor: isPlain ? '#111827' : '#2563eb',
-      textStyles: normalizeTextStylesForCardStyle(isPlain ? current.textStyles : undefined, nextStyle),
+      textStyles: normalizeTextStylesForCardStyle(isPlain ? { ...current.textStyles, network: { ...current.textStyles.network, background: 'transparent', color: '#111827' } } : undefined, nextStyle),
     }))
   }
 
@@ -381,7 +450,6 @@ export default function PrintCardsPage() {
     { id: 'time', label: 'الوقت والسعر', icon: '▤', target: 'studio-field-cardTime' },
     { id: 'content', label: 'النصوص', icon: 'Aa', target: 'studio-field-customMessage' },
     { id: 'design', label: 'التصميم', icon: '◈', target: 'studio-section-design' },
-    { id: 'typography', label: 'الخطوط', icon: 'T', target: 'studio-section-typography' },
     { id: 'print', label: 'الطباعة', icon: '▣', target: 'studio-field-count' },
     { id: 'history', label: 'السجل', icon: '◫', target: 'batch-history-heading' },
   ] as const
@@ -441,7 +509,6 @@ export default function PrintCardsPage() {
       ['time', 'studio-field-cardTime'],
       ['content', 'studio-field-customMessage'],
       ['design', 'studio-section-design'],
-      ['typography', 'studio-section-typography'],
       ['print', 'studio-field-count'],
       ['history', 'batch-history-heading'],
     ] as const
@@ -524,6 +591,7 @@ export default function PrintCardsPage() {
   const currentTemplateCategory = templateCategory
 
   const createDesignSnapshot = (source: typeof formData) => ({
+    templateId: activeDesignTemplate,
     cardStyle: source.cardStyle,
     colorScheme: source.colorScheme,
     cardEffect: source.cardEffect,
@@ -583,7 +651,7 @@ export default function PrintCardsPage() {
       cardBackgroundImage: isMonochromeCategory ? '' : current.cardBackgroundImage,
     }))
     setTemplateCategory(resolvedCategory)
-    setActiveDesignTemplate(templateId)
+    setActiveDesignTemplate(String(design.templateId || templateId))
     setActiveField('cardStyle')
   }
 
@@ -646,7 +714,17 @@ export default function PrintCardsPage() {
     if (!user?.id) { alert('انتهت جلسة الدخول. سجّل الدخول ثم حاول مجدداً.'); return }
     if (customTemplates.length >= 12) { alert('وصلت إلى الحد الأقصى: 12 قالباً. احذف قالباً قديماً أولاً.'); return }
     const baseName = String(template.name || 'قالب')
-    const copyName = (baseName + ' - نسخة').slice(0, 48)
+    const existingNames = new Set(customTemplates.map((item) => String(item.name || '').trim().toLocaleLowerCase()))
+    let copyName = ''
+    for (let version = 1; version <= 12; version++) {
+      const suffix = version === 1 ? ' - نسخة' : ' - نسخة ' + version
+      const candidate = baseName.slice(0, 48 - suffix.length) + suffix
+      if (!existingNames.has(candidate.toLocaleLowerCase())) {
+        copyName = candidate
+        break
+      }
+    }
+    if (!copyName) { alert('تعذر إنشاء اسم فريد للنسخة. أعد المحاولة.'); return }
     const supabase = createClient()
     const { data, error } = await supabase
       .from('card_design_templates')
@@ -684,6 +762,10 @@ export default function PrintCardsPage() {
     'black-gold': { bg: 'linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #FFD700 100%)', accent: '#FFD700', text: '#FFD700', border: '#FFD700' },
     'white-blue': { bg: 'linear-gradient(135deg, #ffffff 0%, #e0eafc 50%, #0066cc 100%)', accent: '#0066cc', text: '#0066cc', border: '#0066cc' },
     'lime-green': { bg: 'linear-gradient(135deg, #263B16 0%, #5F8F24 45%, #B7F34A 100%)', accent: '#B7F34A', text: '#FFFFFF', border: '#D9FF83' },
+    'firestorm': { bg: 'linear-gradient(125deg, #240000 0%, #8f0b16 28%, #f04418 58%, #ffb21c 82%, #fff0a6 100%)', accent: '#ffd166', text: '#fffaf0', border: '#ff6b35' },
+    'neon-spectrum': { bg: 'linear-gradient(135deg, #09051f 0%, #5122a8 32%, #087eae 68%, #36f1cd 100%)', accent: '#70fff0', text: '#ffffff', border: '#a78bfa' },
+    'aurora': { bg: 'linear-gradient(125deg, #062b35 0%, #087f70 36%, #4c4cb8 72%, #b56bd8 100%)', accent: '#a7f3d0', text: '#ffffff', border: '#67e8f9' },
+    'royal-stripes': { bg: 'repeating-linear-gradient(135deg, #07152f 0 18px, #174ea6 18px 36px, #07152f 36px 54px, #b78a2c 54px 60px)', accent: '#f7d77a', text: '#ffffff', border: '#f7d77a' },
   }
 
   const getCardColors = (style: string, scheme: string) => {
@@ -748,13 +830,13 @@ const fontFamilies: any = {
     return {
       display: config.show === false ? 'none' : 'block',
       fontSize: Math.min(40, Math.max(8, Number(config.fontSize) || safeDefaults.fontSize)),
-      color: card.cardStyle === 'plain' ? '#111827' : (config.color || safeDefaults.color),
+      color: card.cardStyle === 'plain' ? (key === 'network' && config.background === '#111827' ? '#ffffff' : '#111827') : (config.color || safeDefaults.color),
       fontFamily: fontFamilies[config.fontFamily] || fontFamilies.default,
       textAlign: config.align || safeDefaults.align,
       border: Math.min(6, Math.max(0, Number(config.borderWidth) || 0)) + 'px ' +
         (config.borderStyle || 'solid') + ' ' + (card.cardStyle === 'plain' ? '#9ca3af' : (config.borderColor || safeDefaults.borderColor)),
       background: card.cardStyle === 'plain'
-        ? (config.background !== 'transparent' ? '#f3f4f6' : 'transparent')
+        ? (key === 'network' && config.background === '#111827' ? '#111827' : config.background !== 'transparent' ? '#f3f4f6' : 'transparent')
         : (config.background || 'transparent'),
       borderRadius: '8px',
       padding: Number(config.borderWidth) > 0 || config.background !== 'transparent'
@@ -1360,7 +1442,26 @@ const fontFamilies: any = {
     `
     cardsHTML.push(cardHTML)
     }
-    printWindow.document.write(`<!DOCTYPE html><html dir="rtl"><head><meta charset="UTF-8"><title>عينة كرت - ${escapeHtml(printSettings.networkName)}</title><style>@page { size: A4; margin: 20mm; } body { font-family: Arial, Tahoma, sans-serif; background: #f5f5f5; padding: 20px; } .no-print { background: linear-gradient(135deg, #0f172a, #1e293b); color: #fff; padding: 20px; text-align: center; margin-bottom: 20px; border-radius: 12px; } .no-print button { padding: 12px 25px; margin: 5px; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; } @media print { body { padding: 0; background: #fff; } .no-print { display: none !important; } }</style></head><body><div class="no-print"><h2>▣ عينة الكرت - طباعة PDF</h2><p>اضغط Ctrl+P ثم اختر "حفظ كـ PDF"</p><button onclick="window.print()" style="background: linear-gradient(135deg, #2563eb, #7c3aed); color: #0f172a;">️ طباعة / حفظ PDF</button><button onclick="window.close()" style="background: #ef4444; color: #fff;">إغلاق</button></div><div class="cards-grid" style="display:grid;grid-template-columns:repeat(${batch ? Math.max(1, Math.min(6, Number(printSettings.colsCount) || 3)) : 1},minmax(0,1fr));gap:12px;align-items:start;">${cardsHTML.join('')}</div></body></html>`)
+    const sheet = getPrintSheetLayout(printSettings, cardsToPrint[0]?.cardShape)
+    const pageCapacity = batch ? sheet.cardsPerPage : 1
+    const singleCardWidthMm = Math.min(sheet.pageWidthMm - sheet.marginMm * 2, (sheet.pageHeightMm - sheet.marginMm * 2) * (cardsToPrint[0]?.cardShape === 'square' ? 1 : 1.78))
+    const renderedCardWidthMm = batch ? sheet.cardWidthMm : singleCardWidthMm
+    const pageMarkup: string[] = []
+    for (let start = 0; start < cardsHTML.length; start += pageCapacity) {
+      const pageCards = cardsHTML.slice(start, start + pageCapacity)
+      pageMarkup.push('<section class="print-page"><div class="cards-grid" style="display:grid;grid-template-columns:repeat(' + (batch ? sheet.columns : 1) + ',minmax(0,' + renderedCardWidthMm + 'mm));gap:' + sheet.gapMm + 'mm;align-items:start;justify-content:start;">' + pageCards.join('') + '</div></section>')
+    }
+    const pageCount = pageMarkup.length
+    printWindow.document.write('<!DOCTYPE html><html dir="rtl"><head><meta charset="UTF-8"><title>كروت جساس - ' + escapeHtml(printSettings.networkName) + '</title><style>' +
+      '@page { size: ' + sheet.pageSize + ' ' + sheet.orientation + '; margin: ' + sheet.marginMm + 'mm; }' +
+      '* { box-sizing:border-box; } html,body { margin:0; padding:0; font-family:Arial,Tahoma,sans-serif; background:#f5f5f5; }' +
+      '.no-print { background:linear-gradient(135deg,#0f172a,#1e293b); color:#fff; padding:16px; text-align:center; margin:16px; border-radius:12px; }' +
+      '.no-print button { padding:12px 25px; margin:5px; border:0; border-radius:8px; font-size:16px; font-weight:bold; cursor:pointer; }' +
+      '.print-page { min-height:' + (sheet.pageHeightMm - sheet.marginMm * 2) + 'mm; break-after:page; page-break-after:always; }' +
+      '.print-page:last-child { break-after:auto; page-break-after:auto; } .cards-grid > div { min-width:0; width:100%; break-inside:avoid; page-break-inside:avoid; }' +
+      '@media screen { .print-page { margin:16px; padding:' + sheet.marginMm + 'mm; background:#fff; box-shadow:0 8px 30px rgba(15,23,42,.16); } }' +
+      '@media print { html,body { background:#fff; } .no-print { display:none !important; } .print-page { margin:0; padding:0; } }' +
+      '</style></head><body><div class="no-print"><h2>معاينة ورقة الطباعة — جساس نت كرت</h2><p>' + sheet.pageSize + ' · ' + (sheet.orientation === 'portrait' ? 'عمودي' : 'أفقي') + ' · ' + sheet.columns + ' أعمدة · ' + sheet.rows + ' صفوف تقريباً · ' + sheet.cardsPerPage + ' كرت في الصفحة</p><p>' + cardsHTML.length + ' كرت · ' + pageCount + ' صفحة</p><button onclick="window.print()" style="background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;">طباعة / حفظ PDF</button><button onclick="window.close()" style="background:#ef4444;color:#fff;">إغلاق</button></div>' + pageMarkup.join('') + '</body></html>')
     printWindow.document.close()
     return true
   }
@@ -1401,35 +1502,27 @@ const fontFamilies: any = {
               <h2 id="studio-entry-title">ابدأ تصميم كروتك</h2>
               <p>اختر نوع الكروت، ثم انتقل إلى التصميم أو تجهيز الطباعة.</p>
             </div>
-            <div className="studio-entry-grid">
-              <button type="button" className="studio-entry-card studio-entry-plain" onClick={() => { changeTemplateCategory('plain-simple'); setStudioTask('design'); setStudioEntry('workspace') }}>
-                <span className="studio-entry-art"><span><StudioIcon name="file" size={25} /></span><i>JASSAS NET</i><small>HOTSPOT VOUCHER</small></span>
-                <strong>الكروت العادية</strong>
-                <small>أسود وأبيض فقط؛ واضح واقتصادي للطباعة</small>
-                <span className="studio-entry-features">حبر أسود · ورق أبيض · إطارات وزخارف أحادية</span>
-                <b>اختيار الكروت العادية ←</b>
-              </button>
-              <button type="button" className="studio-entry-card studio-entry-color" onClick={() => { changeTemplateCategory('color-simple'); setStudioTask('design'); setStudioEntry('workspace') }}>
-                <span className="studio-entry-art"><span><StudioIcon name="palette" size={25} /></span><i>JASSAS NET</i><small>PREMIUM HOTSPOT</small></span>
-                <strong>الكروت الملونة</strong>
-                <small>ألوان كاملة وخلفيات وتدرجات وتأثيرات متنوعة</small>
-                <span className="studio-entry-features">تدرجات · زخارف · قوالب ملونة</span>
-                <b>اختيار الكروت الملونة ←</b>
-              </button>
-            </div>
+            <div className="studio-entry-grid studio-entry-grid-main">
+  <button type="button" className="studio-entry-card studio-entry-plain studio-entry-main-card" onClick={() => { changeTemplateCategory('plain-simple'); setStudioTask('design'); setStudioEntry('workspace') }}>
+    <span className="studio-entry-art"><span><StudioIcon name="file" size={25} /></span><i>JASSAS NET</i><small>MONOCHROME COLLECTION</small></span>
+    <strong>الكروت العادية</strong>
+    <small>مجموعة أبيض وأسود للطباعة الاقتصادية والاحترافية، دون أي ألوان مضافة.</small>
+    <span className="studio-entry-features">عادي مبسط · عادي فاخر · قوالب حبر أسود</span>
+    <b>استعراض القوالب العادية ←</b>
+  </button>
+  <button type="button" className="studio-entry-card studio-entry-color studio-entry-main-card" onClick={() => { changeTemplateCategory('color-simple'); setStudioTask('design'); setStudioEntry('workspace') }}>
+    <span className="studio-entry-art"><span><StudioIcon name="palette" size={25} /></span><i>JASSAS NET</i><small>FULL COLOR COLLECTION</small></span>
+    <strong>الكروت الملونة</strong>
+    <small>مجموعة ألوان متناسقة وتدرجات وتأثيرات بصرية بتصاميم متنوعة.</small>
+    <span className="studio-entry-features">ملون مبسط · ملون فاخر · تدرجات وتوهج</span>
+    <b>استعراض القوالب الملونة ←</b>
+  </button>
+</div>
           </section>
         ) : (
           <>
-            <div className="studio-workspace-topline studio-card-type-switch" role="group" aria-label="اختيار فئة الكروت">
-              <span className="studio-type-switch-label">فئة الكروت</span>
-              <button type="button" className={['plain','luxury'].includes(formData.cardStyle) ? 'is-active' : ''} aria-pressed={['plain','luxury'].includes(formData.cardStyle)} onClick={() => changeTemplateCategory('plain-simple')}>
-                <span aria-hidden="true"><StudioIcon name="file" size={20} /></span><strong>الكروت العادية</strong><small>أسود وأبيض</small>
-              </button>
-              <button type="button" className={['three-color','colored'].includes(formData.cardStyle) ? 'is-active' : ''} aria-pressed={['three-color','colored'].includes(formData.cardStyle)} onClick={() => changeTemplateCategory('color-simple')}>
-                <span aria-hidden="true"><StudioIcon name="palette" size={20} /></span><strong>الكروت الملونة</strong><small>ألوان كاملة</small>
-              </button>
-            </div>
-                    {studioTask === 'design' && <>
+
+                    <>
         {/* المعاينة الديناميكية - تظهر في وضع التصميم فقط */}
         <div ref={previewRef} className="print-cards-preview studio-preview-dock" style={{
           position: 'sticky', top: '4px', zIndex: 100, marginBottom: '12px',
@@ -1446,145 +1539,214 @@ const fontFamilies: any = {
             </div>
           </div>
           <div style={{ display: 'flex', justifyContent: 'center' }}>
-            <div className="print-cards-preview-card studio-preview-card" data-card-shape={previewCard.cardShape} style={{ ...getCardStyle(previewCard, activeField !== ''), maxWidth: previewCard.cardShape === 'square' ? '280px' : '440px', width: '100%', aspectRatio: previewCard.cardShape === 'square' ? '1 / 1' : '1.78 / 1', height: 'auto', maxHeight: 'none', minHeight: 0, boxSizing: 'border-box', position: 'relative', overflow: 'hidden', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1.15fr)', gridTemplateAreas: '"header header" "username info" "footer footer"', alignItems: 'start', gap: '6px', padding: '10px' }}>
-              {previewCard.cardStyle !== 'plain' && <div aria-hidden="true" style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%) rotate(-25deg)', width: '95%', textAlign: 'center', fontSize: '16px', opacity: 0.12, fontWeight: 900, whiteSpace: 'normal', lineHeight: 1.8, pointerEvents: 'none', zIndex: 0, color: previewCard.colors.accent }}>جساس نت كرت<br />JASSAS NET CARD</div>}
-              <div style={{ gridArea: 'header', minWidth: 0, display: 'flex', justifyContent: 'space-between', alignItems: 'center', position: 'relative', zIndex: 1, marginBottom: 0 }}>
-                <div style={{ flex: 1, background: previewCard.colors.panelAlt, backdropFilter: 'blur(10px)', borderRadius: '12px', padding: '10px 15px', textAlign: 'center', border: previewCard.cardStyle === 'plain' ? '0' : previewCard.borderWidth + 'px ' + previewCard.borderStyle + ' ' + previewCard.borderColor, marginRight: (previewCard.qrEnabled || previewCard.rechargeText) ? '10px' : '0', boxShadow: previewCard.cardStyle === 'plain' ? 'none' : 'inset 0 2px 10px rgba(0,0,0,0.2)' }}>
-                  <div style={{ fontSize: previewCard.labelFontSize + 'px', color: previewCard.labelColor, opacity: 0.9, marginBottom: '4px' }}>{previewCard.cardStyle === 'plain' ? 'الشبكة' : '◎ الشبكة'}</div>
-                  {previewCard.textStyles?.network?.show !== false && <h3 style={{ margin: 0, fontWeight: 'bold', lineHeight: 1.2, textShadow: '0 3px 10px rgba(0,0,0,0.4)', ...getCardTextStyle(previewCard, 'network') }}>{previewCard.network}</h3>}
+            <div className="print-cards-preview-card studio-preview-card jassas-card-face" data-card-shape={previewCard.cardShape} data-card-style={previewCard.cardStyle} data-template-id={activeDesignTemplate} style={{ ...getCardStyle(previewCard, activeField !== ''), maxWidth: previewCard.cardShape === 'square' ? '360px' : '560px', width: '100%', aspectRatio: previewCard.cardShape === 'square' ? '1 / 1' : '1.78 / 1', height: 'auto', maxHeight: 'none', minHeight: 0, boxSizing: 'border-box', position: 'relative', overflow: 'hidden', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1.18fr)', gridTemplateRows: 'minmax(0, 1fr) auto', gridTemplateAreas: '"details username" "network network"', alignItems: 'stretch', gap: '8px', padding: 'clamp(10px, 2.2vw, 16px)' }}>
+              {previewCard.cardStyle !== 'plain' && <div aria-hidden="true" className="jassas-card-watermark">JASSAS NET CARD</div>}
+              <section className="jassas-card-details" style={{ gridArea: 'details', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '7px', position: 'relative', zIndex: 1 }}>
+                <div className="jassas-card-qr-row">
+                  {previewCard.qrEnabled && <div className="jassas-card-qr"><QRCode cardNumber={previewCard.username} size={Math.min(76, Math.max(48, Number(previewCard.qrSize) || 55))} /></div>}
+                  {previewCard.rechargeText && previewCard.textStyles?.recharge?.show !== false && <div className="jassas-card-recharge" style={getCardTextStyle(previewCard, 'recharge')}>⚡ {previewCard.rechargeText}</div>}
                 </div>
-                {(previewCard.qrEnabled || previewCard.rechargeText) && (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', flexShrink: 0 }}>
-                    {previewCard.qrEnabled && (
-                      <div style={{ background: '#fff', borderRadius: '10px', padding: '4px', boxShadow: '0 4px 15px rgba(0,0,0,0.3)', border: '2px solid ' + previewCard.colors.accent }}>
-                        <QRCode cardNumber={previewCard.username} size={previewCard.qrSize} />
-                      </div>
-                    )}
-                    {previewCard.rechargeText && previewCard.textStyles?.recharge?.show !== false && (
-                      <div style={{ background: previewCard.colors.rechargeBg, borderRadius: '10px', padding: '6px 10px', boxShadow: '0 4px 15px rgba(37,99,235,0.35)', border: '1px solid ' + previewCard.colors.accent }}>
-                        <div style={{ fontWeight: 'bold', whiteSpace: 'nowrap', textShadow: '0 2px 5px rgba(0,0,0,0.3)', ...getCardTextStyle(previewCard, 'recharge') }}>⚡ {previewCard.rechargeText}</div>
-                      </div>
-                    )}
-                  </div>
-                )}
-              </div>
-              <div style={{ gridArea: 'username', minWidth: 0, alignSelf: 'stretch', background: previewCard.colors.panel, backdropFilter: 'blur(10px)', borderRadius: '12px', padding: '10px 8px', position: 'relative', zIndex: 1, border: previewCard.cardStyle === 'plain' ? '1px solid #d1d5db' : '2px dashed ' + previewCard.colors.accent, marginBottom: 0, boxShadow: previewCard.cardStyle === 'plain' ? 'none' : 'inset 0 3px 10px rgba(0,0,0,0.3)' }}>
-                <div style={{ fontSize: previewCard.labelFontSize + 'px', color: previewCard.labelColor, opacity: 0.9, textAlign: 'center', marginBottom: '5px' }}>{previewCard.cardStyle === 'plain' ? 'رقم الكرت / اسم المستخدم' : '№ رقم الكرت / اسم المستخدم'}</div>
-                {previewCard.textStyles?.username?.show !== false && <div style={{ ...getCardTextStyle(previewCard, 'username'), fontWeight: 'bold', letterSpacing: '3px', textShadow: '0 3px 10px rgba(0,0,0,0.5)' }}>{previewCard.username}</div>}
-              </div>
-              <div style={{ gridArea: 'info', minWidth: 0, fontSize: previewCard.infoFontSize + 'px', position: 'relative', zIndex: 1, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px' }}>
-                <div style={{ background: previewCard.colors.panel, padding: '8px', borderRadius: '10px', textAlign: 'center', border: '1px solid ' + previewCard.colors.accent, boxShadow: previewCard.cardStyle === 'plain' ? 'none' : 'inset 0 2px 8px rgba(0,0,0,0.2)' }}>
-                  <div style={{ fontSize: previewCard.labelFontSize + 'px', color: previewCard.labelColor, opacity: 0.8, marginBottom: '3px' }}>◷ الصلاحية</div>
-                  {previewCard.textStyles?.validity?.show !== false && <div style={{ fontWeight: 'bold', ...getCardTextStyle(previewCard, 'validity') }}>{previewCard.validity}</div>}
+                <div className="jassas-card-info-grid">
+                  <div className="jassas-card-info-cell"><small>◷ الصلاحية</small>{previewCard.textStyles?.validity?.show !== false && <strong style={getCardTextStyle(previewCard, 'validity')}>{previewCard.validity}</strong>}</div>
+                  <div className="jassas-card-info-cell"><small>▦ السعة</small>{previewCard.textStyles?.data?.show !== false && <strong style={getCardTextStyle(previewCard, 'data')}>{previewCard.dataPackage}</strong>}</div>
+                  {previewCard.textStyles?.time?.show !== false && <div className="jassas-card-info-cell"><small>◴ الوقت</small><strong style={getCardTextStyle(previewCard, 'time')}>{previewCard.cardTime}</strong></div>}
+                  {previewCard.textStyles?.price?.show !== false && <div className="jassas-card-info-cell"><small>¤ السعر</small><strong style={getCardTextStyle(previewCard, 'price')}>{previewCard.price}</strong></div>}
                 </div>
-                <div style={{ background: previewCard.colors.panel, padding: '8px', borderRadius: '10px', textAlign: 'center', border: '1px solid ' + previewCard.colors.accent, boxShadow: previewCard.cardStyle === 'plain' ? 'none' : 'inset 0 2px 8px rgba(0,0,0,0.2)' }}>
-                  <div style={{ fontSize: previewCard.labelFontSize + 'px', color: previewCard.labelColor, opacity: 0.8, marginBottom: '3px' }}>◴ الوقت</div>
-                  {previewCard.textStyles?.time?.show !== false && <div style={{ fontWeight: 'bold', ...getCardTextStyle(previewCard, 'time') }}>{previewCard.cardTime}</div>}
-                </div>
-                <div style={{ background: previewCard.colors.panel, padding: '8px', borderRadius: '10px', textAlign: 'center', border: '1px solid ' + previewCard.colors.accent, boxShadow: previewCard.cardStyle === 'plain' ? 'none' : 'inset 0 2px 8px rgba(0,0,0,0.2)' }}>
-                  <div style={{ fontSize: previewCard.labelFontSize + 'px', color: previewCard.labelColor, opacity: 0.8, marginBottom: '3px' }}>▦ البيانات</div>
-                  {previewCard.textStyles?.data?.show !== false && <div style={{ fontWeight: 'bold', ...getCardTextStyle(previewCard, 'data') }}>{previewCard.dataPackage}</div>}
-                </div>
-                <div style={{ background: previewCard.colors.panel, padding: '8px', borderRadius: '10px', textAlign: 'center', border: '1px solid ' + previewCard.colors.accent, boxShadow: previewCard.cardStyle === 'plain' ? 'none' : 'inset 0 2px 8px rgba(0,0,0,0.2)' }}>
-                  <div style={{ fontSize: previewCard.labelFontSize + 'px', color: previewCard.labelColor, opacity: 0.8, marginBottom: '3px' }}>¤ السعر</div>
-                  {previewCard.textStyles?.price?.show !== false && <div style={{ fontWeight: 'bold', ...getCardTextStyle(previewCard, 'price') }}>{previewCard.price}</div>}
-                </div>
-              </div>
-              {previewCard.distributor && previewCard.textStyles?.distributor?.show !== false && <div style={{ gridColumn: '1 / -1', marginTop: 0, position: 'relative', zIndex: 1, ...getCardTextStyle(previewCard, 'distributor') }}>الموزع: {previewCard.distributor}</div>}
-              {previewCard.specialOffer && previewCard.textStyles?.offer?.show !== false && <div style={Object.assign(
-                  {
-                    gridColumn: '1 / -1',
-                    marginTop: 0,
-                    padding: '6px',
-                    background: previewCard.colors.offerBg,
-                    borderRadius: '8px',
-                    textAlign: 'center' as const,
-                    position: 'relative' as const,
-                    zIndex: 1,
-                    border: '1px solid ' + previewCard.colors.accent,
-                  },
-                  getCardTextStyle(previewCard, 'offer'),
-                  {
-                    background: previewCard.textStyles?.offer?.background && previewCard.textStyles.offer.background !== 'transparent'
-                      ? previewCard.textStyles.offer.background
-                      : previewCard.colors.offerBg,
-                    border: Number(previewCard.textStyles?.offer?.borderWidth) > 0
-                      ? getCardTextStyle(previewCard, 'offer').border
-                      : '1px solid ' + previewCard.colors.accent,
-                  }
-                )}>✦ {previewCard.specialOffer}</div>}
-              {previewCard.customMessage && previewCard.textStyles?.customMessage?.show !== false && (
-                <div style={{ gridColumn: '1 / -1', ...getCardTextStyle(previewCard, 'customMessage'), marginTop: 0, position: 'relative', zIndex: 1 }}>
-                  {previewCard.customMessage}
-                </div>
-              )}
-                            {previewCard.textStyles?.warning?.show !== false && <div style={{ gridColumn: '1 / -1', marginTop: 0, position: 'relative', zIndex: 1, lineHeight: 1.6, fontWeight: 600, ...getCardTextStyle(previewCard, 'warning') }}>احتفظ بهذا الكرت بعد التسجيل لاستكمال المدة والاستفادة من الباقة كاملة</div>}
+                {previewCard.distributor && previewCard.textStyles?.distributor?.show !== false && <div className="jassas-card-optional" style={getCardTextStyle(previewCard, 'distributor')}>الموزع: {previewCard.distributor}</div>}
+              </section>
+              <section className="jassas-card-login" style={{ gridArea: 'username', minWidth: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center', position: 'relative', zIndex: 1, padding: '10px', textAlign: 'center' }}>
+                <small>رقم الكرت / اسم المستخدم</small>
+                {previewCard.textStyles?.username?.show !== false && <strong style={getCardTextStyle(previewCard, 'username')}>{previewCard.username}</strong>}
+              </section>
+              <footer className="jassas-card-network" style={{ gridArea: 'network', minWidth: 0, position: 'relative', zIndex: 1, textAlign: 'center', padding: '7px 10px' }}>
+                <small style={{ color: previewCard.labelColor }}>◎ الشبكة</small>
+                {previewCard.textStyles?.network?.show !== false && <strong style={getCardTextStyle(previewCard, 'network')}>{previewCard.network}</strong>}
+                {previewCard.specialOffer && previewCard.textStyles?.offer?.show !== false && <span className="jassas-card-offer" style={getCardTextStyle(previewCard, 'offer')}>✦ {previewCard.specialOffer}</span>}
+                {previewCard.customMessage && previewCard.textStyles?.customMessage?.show !== false && <span className="jassas-card-custom" style={getCardTextStyle(previewCard, 'customMessage')}>{previewCard.customMessage}</span>}
+                {previewCard.textStyles?.warning?.show !== false && <span className="jassas-card-warning" style={getCardTextStyle(previewCard, 'warning')}>احتفظ بهذا الكرت بعد التسجيل لاستكمال المدة والاستفادة من الباقة كاملة</span>}
+              </footer>
             </div>
           </div>
         </div>
 
-
-        </>}
-
-        <nav className="studio-workspace-tabs" aria-label="مساحة العمل">
-          <button type="button" className={studioTask === 'design' ? 'is-active' : ''} onClick={() => { setStudioTask('design'); goToStudioStep('identity') }}><span><StudioIcon name="palette" size={18} /></span><strong>التصميم</strong><small>القوالب والألوان والخطوط</small></button>
-          <button type="button" className={studioTask === 'print' ? 'is-active' : ''} onClick={() => { setStudioTask('print'); goToStudioStep('print') }}><span><StudioIcon name="printer" size={18} /></span><strong>الطباعة</strong><small>المقاسات والتوزيع وملف PDF</small></button>
+        <style jsx>{`
+          .jassas-creative-dock{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;padding:9px;margin:12px 0 18px;border:1px solid rgba(214,173,85,.32);border-radius:18px;background:linear-gradient(135deg,rgba(12,31,62,.94),rgba(20,49,88,.88));box-shadow:0 12px 30px rgba(3,14,34,.18);scrollbar-width:thin}
+          .jassas-creative-dock button{flex:1 0 88px;min-width:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:11px 8px;border:1px solid transparent;border-radius:13px;background:rgba(255,255,255,.055);color:#eaf1fb;cursor:pointer;transition:transform .2s ease,border-color .2s ease,background .2s ease}
+          .jassas-creative-dock button:hover{transform:translateY(-2px);border-color:rgba(214,173,85,.55);background:rgba(255,255,255,.11)}
+          .jassas-creative-dock button.is-active{background:linear-gradient(145deg,rgba(40,91,153,.8),rgba(18,48,87,.95));border-color:#d6ad55;color:#ffe7a5}
+          .jassas-creative-dock strong{font-size:12px}.jassas-creative-dock small{font-size:10px;color:#b9c8dc;white-space:nowrap}
+          .jassas-tool-overlay{position:fixed;inset:0;z-index:1000;display:flex;align-items:flex-end;justify-content:center;padding:16px;background:rgba(3,12,28,.62);backdrop-filter:blur(9px)}
+          .jassas-tool-sheet{width:min(100%,620px);max-height:min(82vh,760px);overflow:auto;padding:20px;border:1px solid rgba(214,173,85,.5);border-radius:24px 24px 18px 18px;background:linear-gradient(155deg,#f8fbff,#eaf1f9 70%,#fff);color:#142b49;box-shadow:0 25px 80px rgba(0,0,0,.34);animation:jassas-sheet-in .24s ease-out}
+          .jassas-tool-sheet-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:14px;margin-bottom:16px;border-bottom:1px solid #d5dfeb}
+          .jassas-tool-sheet-head span{font-size:10px;letter-spacing:1.5px;color:#9a742e;font-weight:900}.jassas-tool-sheet-head h2{font-size:21px;margin:5px 0 0;color:#15365f}
+          .jassas-tool-sheet-head>button{width:38px;height:38px;border:0;border-radius:12px;background:#e2eaf4;color:#17375e;font-size:25px;cursor:pointer}
+          .jassas-tool-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+          .jassas-tool-field{display:flex;flex-direction:column;gap:9px;padding:13px;border:1px solid #d8e1ec;border-radius:14px;background:#fff;font-size:13px;font-weight:700;color:#344b68;min-width:0}
+          .jassas-tool-field input:not([type=range]):not([type=color]),.jassas-tool-field select{width:100%;min-height:42px;padding:9px 11px;border:1px solid #cbd7e5;border-radius:10px;background:#f8fafc;color:#132d4e;font:inherit}
+          .jassas-tool-field input[type=range]{width:100%;accent-color:#245b9c}.jassas-tool-field input[type=color]{width:100%;height:38px;border:0;background:transparent}
+          .jassas-tool-readout{grid-column:1/-1;padding:16px;border-radius:14px;background:linear-gradient(135deg,#102b50,#24578c);color:#fff;display:flex;flex-direction:column;gap:6px}
+          .jassas-tool-readout span,.jassas-tool-readout small{color:#c7d8ec;font-size:12px}.jassas-tool-readout strong{font-size:26px;letter-spacing:2px;color:#f5d98d}
+          .jassas-shape-options{display:flex;gap:8px}.jassas-shape-options button{flex:1;min-height:42px;border:1px solid #cbd7e5;border-radius:10px;background:#f8fafc;color:#24415f;font-weight:700}.jassas-shape-options button.is-active{background:#173d6c;color:#ffe7a5;border-color:#d6ad55}
+          .jassas-tool-sheet-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px;padding-top:14px;border-top:1px solid #d5dfeb}.jassas-tool-sheet-foot span{font-size:11px;color:#62748b}.jassas-tool-sheet-foot button{min-width:90px;min-height:42px;border:0;border-radius:12px;background:linear-gradient(135deg,#1c4d83,#286aa8);color:#fff;font-weight:800}
+          @keyframes jassas-sheet-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+          #studio-section-typography{display:none!important}
+          @media(max-width:520px){.jassas-tool-grid{grid-template-columns:1fr}.jassas-tool-sheet{padding:16px}.jassas-tool-sheet-foot{align-items:stretch;flex-direction:column}.jassas-tool-sheet-foot button{width:100%}}
+        `}</style>
+        <nav className="jassas-creative-dock" aria-label="أدوات الاستوديو">
+          <button type="button" className={studioTask === 'design' ? 'is-active' : ''} onClick={() => { setStudioTask('design'); goToStudioStep('identity') }}>
+            <StudioIcon name="palette" size={19} /><strong>التصميم</strong><small>الهوية والمظهر</small>
+          </button>
+          <button type="button" onClick={() => { setStudioTask('design'); document.getElementById('studio-section-templates')?.scrollIntoView({behavior:'smooth',block:'start'}) }}>
+            <StudioIcon name="layers" size={19} /><strong>القوالب</strong><small>معرض جساس</small>
+          </button>
+          <button type="button" onClick={() => setActiveToolPanel('numbers')}>
+            <StudioIcon name="number" size={19} /><strong>الأرقام</strong><small>الطول والتوليد</small>
+          </button>
+          <button type="button" onClick={() => setActiveToolPanel('typography')}>
+            <StudioIcon name="type" size={19} /><strong>الكتابة</strong><small>الخط والتنسيق</small>
+          </button>
+          <button type="button" onClick={() => setActiveToolPanel('dimensions')}>
+            <StudioIcon name="ruler" size={19} /><strong>الأبعاد</strong><small>الشكل والإطار</small>
+          </button>
+          <button type="button" className={studioTask === 'print' ? 'is-active' : ''} onClick={() => { setStudioTask('print'); goToStudioStep('print') }}>
+            <StudioIcon name="printer" size={19} /><strong>الطباعة</strong><small>الورق وPDF</small>
+          </button>
+          <button type="button" onClick={() => document.getElementById('batch-history-heading')?.scrollIntoView({behavior:'smooth',block:'start'})}>
+            <StudioIcon name="history" size={19} /><strong>السجل</strong><small>الدفعات</small>
+          </button>
         </nav>
 
-        <div className="studio-stepper-wrap" hidden={studioTask === 'print'}>
-          <nav className="studio-section-nav" aria-label="خطوات إعداد تصميم الكرت">
-          {studioSectionSteps.map((section) => (
-            <button
-              key={section.id}
-              type="button"
-              className={`studio-section-tab${activeStudioSection === section.id ? ' is-active' : ''}`}
-              aria-current={activeStudioSection === section.id ? 'location' : undefined}
-              onClick={() => goToStudioStep(section.id)}
-            >
-              <span className="studio-section-icon" aria-hidden="true"><StudioIcon name={STUDIO_ICON_BY_GLYPH[section.icon] || 'sparkles'} size={15} /></span>
-              <span>{section.label}</span>
-            </button>
-          ))}
-          </nav>
-          <div className="studio-step-controls">
-            <button type="button" onClick={() => {
-              const index = studioSectionSteps.findIndex((item) => item.id === activeStudioSection)
-              goToStudioStep(studioSectionSteps[Math.max(0, index - 1)].id)
-            }} disabled={activeStudioSection === studioSectionSteps[0].id}>السابق</button>
-            <span>{Math.max(1, studioSectionSteps.findIndex((item) => item.id === activeStudioSection) + 1)} / {studioSectionSteps.length}</span>
-            <button type="button" onClick={() => {
-              const index = studioSectionSteps.findIndex((item) => item.id === activeStudioSection)
-              goToStudioStep(studioSectionSteps[Math.min(studioSectionSteps.length - 1, index + 1)].id)
-            }} disabled={activeStudioSection === studioSectionSteps[studioSectionSteps.length - 1].id}>التالي ←</button>
+        {activeToolPanel && (
+          <div className="jassas-tool-overlay" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setActiveToolPanel(null) }}>
+            <section className="jassas-tool-sheet" role="dialog" aria-modal="true" aria-labelledby="jassas-tool-title">
+              <div className="jassas-tool-sheet-head">
+                <div>
+                  <span>JASSAS QUICK CONTROLS</span>
+                  <h2 id="jassas-tool-title">{activeToolPanel === 'numbers' ? 'استوديو الأرقام' : activeToolPanel === 'typography' ? 'استوديو الكتابة' : 'استوديو الأبعاد'}</h2>
+                </div>
+                <button type="button" aria-label="إغلاق" onClick={() => setActiveToolPanel(null)}>×</button>
+              </div>
+
+              {activeToolPanel === 'numbers' && (
+                <div className="jassas-tool-grid">
+                  <label className="jassas-tool-field">بادئة رقم الكرت
+                    <input inputMode="numeric" value={formData.usernamePrefix} maxLength={12} onChange={(event) => setFormData({...formData, usernamePrefix:event.target.value.replace(/[^0-9]/g,'').slice(0,12)})} />
+                  </label>
+                  <label className="jassas-tool-field">طول الرقم: <b>{formData.usernameLength} أرقام</b>
+                    <input type="range" min="6" max="12" value={formData.usernameLength} onChange={(event) => setFormData({...formData, usernameLength:Number(event.target.value)})} />
+                  </label>
+                  <label className="jassas-tool-field">كمية الكروت
+                    <input type="number" min="1" max="10000" value={cardsCountDraft} onChange={(event) => setCardsCountDraft(event.target.value)} />
+                  </label>
+                  <label className="jassas-tool-field">أعمدة الورقة
+                    <select value={colsCountDraft} onChange={(event) => {setColsCountDraft(event.target.value); setFormData({...formData,colsCount:Number(event.target.value)||1})}}>
+                      {[1,2,3,4,5,6].map((n)=><option key={n} value={n}>{n} أعمدة</option>)}
+                    </select>
+                  </label>
+                  <div className="jassas-tool-readout"><span>مثال مباشر للرقم</span><strong>{previewNumber}</strong><small>تتغير المعاينة فوراً عند تعديل البادئة أو الطول.</small></div>
+                </div>
+              )}
+
+              {activeToolPanel === 'typography' && (
+                <div className="jassas-tool-grid">
+                  <label className="jassas-tool-field">العنصر المراد تنسيقه
+                    <select value={selectedTextStyleKey} onChange={(event) => setSelectedTextStyleKey(event.target.value)}>
+                      <option value="network">اسم الشبكة</option><option value="username">رقم الكرت</option><option value="validity">الصلاحية</option><option value="time">الوقت</option><option value="data">البيانات</option><option value="price">السعر</option><option value="distributor">الموزع</option><option value="offer">العرض</option><option value="recharge">نص الشحن</option><option value="customMessage">العبارة الحرة</option><option value="warning">التنبيه</option>
+                    </select>
+                  </label>
+                  <label className="jassas-tool-field">حجم الخط: <b>{selectedTextStyle.fontSize}px</b>
+                    <input type="range" min="8" max="40" value={selectedTextStyle.fontSize} onChange={(event) => setFormData({...formData,textStyles:{...formData.textStyles,[selectedTextStyleKey]:{...selectedTextStyle,fontSize:Number(event.target.value)}}})} />
+                  </label>
+                  <label className="jassas-tool-field">نوع الخط
+                    <select value={selectedTextStyle.fontFamily} onChange={(event) => setFormData({...formData,textStyles:{...formData.textStyles,[selectedTextStyleKey]:{...selectedTextStyle,fontFamily:event.target.value}}})}>
+                      <option value="default">افتراضي</option><option value="arabic">عربي واضح</option><option value="kufi">كوفي</option><option value="naskh">نسخ</option><option value="system">خط النظام</option><option value="sans">حديث</option><option value="serif">كلاسيكي</option><option value="mono">رقمي</option>
+                    </select>
+                  </label>
+                  <label className="jassas-tool-field">محاذاة الكتابة
+                    <select value={selectedTextStyle.align} onChange={(event) => setFormData({...formData,textStyles:{...formData.textStyles,[selectedTextStyleKey]:{...selectedTextStyle,align:event.target.value}}})}>
+                      <option value="right">يمين</option><option value="center">وسط</option><option value="left">يسار</option>
+                    </select>
+                  </label>
+                  <label className="jassas-tool-field">لون الكتابة
+                    <input type="color" disabled={formData.cardStyle === 'plain'} value={selectedTextStyle.color} onChange={(event) => setFormData({...formData,textStyles:{...formData.textStyles,[selectedTextStyleKey]:{...selectedTextStyle,color:event.target.value}}})} />
+                  </label>
+                  <label className="jassas-tool-field">إظهار العنصر
+                    <select value={selectedTextStyle.show === false ? 'no' : 'yes'} onChange={(event) => setFormData({...formData,textStyles:{...formData.textStyles,[selectedTextStyleKey]:{...selectedTextStyle,show:event.target.value === 'yes'}}})}>
+                      <option value="yes">ظاهر على الكرت</option><option value="no">مخفي</option>
+                    </select>
+                  </label>
+                </div>
+              )}
+
+              {activeToolPanel === 'dimensions' && (
+                <div className="jassas-tool-grid">
+                  <div className="jassas-tool-field"><span>شكل البطاقة</span>
+                    <div className="jassas-shape-options">
+                      <button type="button" className={formData.cardShape === 'rectangle' ? 'is-active' : ''} onClick={() => setFormData({...formData,cardShape:'rectangle'})}>▭ مستطيل</button>
+                      <button type="button" className={formData.cardShape === 'square' ? 'is-active' : ''} onClick={() => setFormData({...formData,cardShape:'square'})}>□ مربع</button>
+                    </div>
+                  </div>
+                  <label className="jassas-tool-field">سمك الإطار: <b>{formData.borderWidth}px</b>
+                    <input type="range" min="1" max="8" value={formData.borderWidth} onChange={(event) => setFormData({...formData,borderWidth:Number(event.target.value)})} />
+                  </label>
+                  <label className="jassas-tool-field">حجم رمز QR: <b>{formData.qrSize}px</b>
+                    <input type="range" min="40" max="80" value={formData.qrSize} onChange={(event) => setFormData({...formData,qrSize:Number(event.target.value)})} />
+                  </label>
+                  <label className="jassas-tool-field">تأثير البطاقة
+                    <select value={formData.cardEffect} onChange={(event) => setFormData({...formData,cardEffect:event.target.value})}>
+                      <option value="plain">بسيط</option><option value="gradient">تدرج لوني</option><option value="3d">بارز ثلاثي الأبعاد</option><option value="shadow">ظل ناعم</option><option value="glow">توهج</option>
+                    </select>
+                  </label>
+                </div>
+              )}
+              <div className="jassas-tool-sheet-foot">
+                <span>التغييرات تنعكس مباشرة على معاينة الكرت.</span>
+                <button type="button" onClick={() => setActiveToolPanel(null)}>تم</button>
+              </div>
+            </section>
           </div>
-        </div>
+        )}
 
         {studioTask === 'design' && (
           <div className="studio-template-area">
-          <section id="studio-section-templates" className="jassas-template-engine" aria-label="محرك قوالب جساس">
+          <section id="studio-section-templates" className="jassas-template-engine" aria-label="محرك قوالب جساس"
+            onTouchStart={(event) => { templateSwipeStartX.current = event.touches[0]?.clientX ?? null }}
+            onTouchEnd={(event) => {
+              const start = templateSwipeStartX.current;
+              const end = event.changedTouches[0]?.clientX;
+              templateSwipeStartX.current = null;
+              if (start === null || typeof end !== "number" || Math.abs(end - start) < 55) return;
+              const next = templateCategory === "plain-simple" ? "plain-luxury" : templateCategory === "plain-luxury" ? "plain-simple" : templateCategory === "color-simple" ? "color-luxury" : "color-simple";
+              changeTemplateCategory(next);
+            }}>
             <div className="jassas-template-heading">
               <div>
                 <span className="jassas-template-kicker">JASSAS TEMPLATE ENGINE PRO</span>
                 <h3>مكتبة التصميم الاحترافية</h3>
                 <p>العادي أبيض وأسود حصراً، والملون بنظام ألوان مستقل. اختر المبسط أو الفاخر ثم طبّق القالب أو احفظ تصميمك.</p>
               </div>
-              <span className="jassas-template-count">{customTemplates.length}/12 قوالبك</span>
+              <button type="button" className="jassas-template-back" onClick={() => setStudioEntry('choose')}>← أنواع الكروت</button>
+              <span className="jassas-template-count">{customTemplates.length}/12 قوالب محفوظة</span>
             </div>
-            <div className="jassas-template-categories" role="tablist" aria-label="تصنيف القوالب">
-              {([
-                { id: 'plain-simple', title: 'عادي مبسط', sub: 'نظيف واقتصادي', icon: '▤' },
-                { id: 'plain-luxury', title: 'عادي فاخر', sub: 'زخارف أحادية', icon: '♛' },
-                { id: 'color-simple', title: 'ملون مبسط', sub: 'ألوان متوازنة', icon: '◈' },
-                { id: 'color-luxury', title: 'ملون فاخر', sub: 'تأثيرات ملكية', icon: '✦' },
-              ]).map((category) => (
-                <button key={category.id} type="button" role="tab" aria-selected={templateCategory === category.id}
-                  className={templateCategory === category.id ? 'is-active' : ''}
-                  onClick={() => changeTemplateCategory(category.id)}>
-                  <span><StudioIcon name={STUDIO_ICON_BY_GLYPH[category.icon] || 'sparkles'} size={18} /></span><strong>{category.title}</strong><small>{category.sub}</small>
-                </button>
-              ))}
-            </div>
-            <div className="jassas-template-grid">
+            <div className="jassas-template-page-heading">
+  <span className="jassas-template-mode-label">{templateCategory.startsWith('plain-') ? 'MONOCHROME COLLECTION' : 'FULL COLOR COLLECTION'}</span>
+  <strong>{templateCategory.startsWith('plain-') ? 'مكتبة الكروت العادية' : 'مكتبة الكروت الملونة'}</strong>
+  <small>{templateCategory.startsWith('plain-') ? 'كل التصاميم أبيض وأسود؛ اختر مستوى البساطة أو الفخامة.' : 'اختر تصميماً عملياً هادئاً أو هوية ملونة فاخرة.'}</small>
+</div>
+<div className="jassas-template-categories jassas-template-subcategories" role="tablist" aria-label="مستوى تصميم القوالب">
+  {(templateCategory.startsWith('plain-')
+    ? [{ id: 'plain-simple', title: 'عادي مبسط', sub: 'واضح واقتصادي', icon: '▤' }, { id: 'plain-luxury', title: 'عادي فاخر', sub: 'نقوش وإطارات أحادية', icon: '♛' }]
+    : [{ id: 'color-simple', title: 'ملون مبسط', sub: 'ألوان متوازنة', icon: '◈' }, { id: 'color-luxury', title: 'ملون فاخر', sub: 'تأثيرات وتدرجات', icon: '✦' }]).map((category) => (
+    <button key={category.id} type="button" role="tab" aria-selected={templateCategory === category.id} className={templateCategory === category.id ? 'is-active' : ''} onClick={() => changeTemplateCategory(category.id)}>
+      <span><StudioIcon name={STUDIO_ICON_BY_GLYPH[category.icon] || 'sparkles'} size={18} /></span>
+      <strong>{category.title}</strong><small>{category.sub}</small>
+      <em className="jassas-template-category-count">{CARD_DESIGN_TEMPLATES.filter((template) => template.category === category.id).length} قوالب</em>
+    </button>
+  ))}
+</div>
+<div className="jassas-template-page-controls"><span>اسحب يميناً أو يساراً للتنقل بين الصفحات</span>
+  <button type="button" onClick={() => changeTemplateCategory(templateCategory === 'plain-simple' ? 'plain-luxury' : templateCategory === 'plain-luxury' ? 'plain-simple' : templateCategory === 'color-simple' ? 'color-luxury' : 'color-simple')}>التصنيف التالي ←</button>
+</div><div className="jassas-template-grid jassas-template-page-grid" key={templateCategory}>
               {CARD_DESIGN_TEMPLATES.filter((template) => template.category === templateCategory).map((template) => {
                 const selected = activeDesignTemplate === template.id
                 const swatches: Record<string,string> = {
@@ -1600,12 +1762,29 @@ const fontFamilies: any = {
                   'color-royal': 'linear-gradient(135deg,#071b3a,#2457a6,#d6ad55)',
                   'color-midnight': 'linear-gradient(135deg,#020617,#111827,#facc15)',
                   'color-amethyst': 'linear-gradient(135deg,#312e81,#8b5cf6,#e9d5ff)',
+                  'plain-ledger': 'linear-gradient(90deg,#fff 0 24%,#d1d5db 24.5% 25%,#fff 25.5% 49%,#d1d5db 49.5% 50%,#fff 50.5%),linear-gradient(#fff,#e5e7eb)',
+                  'plain-stamp': 'radial-gradient(circle at center,#fff 0 28%,#e5e7eb 29% 30%,#fff 31% 100%)',
+                  'plain-arch': 'linear-gradient(90deg,#111827 0 2%,#fff 2% 98%,#111827 98%),linear-gradient(#fff,#e5e7eb)',
+                  'plain-seal': 'radial-gradient(circle at 50% 50%,#fff 0 36%,#d1d5db 37% 39%,#fff 40%)',
+                  'color-lagoon': 'linear-gradient(135deg,#064e3b,#0e7490,#5eead4)',
+                  'color-citrus': 'linear-gradient(135deg,#14532d,#84cc16,#facc15)',
+                  'color-obsidian': 'linear-gradient(135deg,#09090b,#27272a 58%,#b45309)',
+                  'color-sapphire': 'linear-gradient(135deg,#082f49,#1d4ed8,#cbd5e1)',
+                  'color-firestorm': 'linear-gradient(125deg,#240000,#8f0b16,#f04418,#ffb21c,#fff0a6)',
+                  'color-neon-spectrum': 'linear-gradient(135deg,#09051f,#5122a8,#087eae,#36f1cd)',
+                  'color-aurora': 'linear-gradient(125deg,#062b35,#087f70,#4c4cb8,#b56bd8)',
+                  'color-royal-stripes': 'repeating-linear-gradient(135deg,#07152f 0 12px,#174ea6 12px 24px,#07152f 24px 36px,#b78a2c 36px 42px)',
+                  'plain-double-engrave': 'linear-gradient(white,white),repeating-linear-gradient(0deg,#111827 0 1px,transparent 1px 7px)',
+                  'plain-architect': 'linear-gradient(90deg,#111827 0 2%,#fff 2% 98%,#111827 98%),linear-gradient(#fff,#e5e7eb)',
+                  'plain-black-band': 'linear-gradient(180deg,#111827 0 38%,#fff 38% 100%)',
+                  'plain-editorial': 'linear-gradient(180deg,#fff 0 30%,#111827 30% 32%,#fff 32% 100%)',
+                  'color-cobalt-band': 'linear-gradient(180deg,#071b3a 0 38%,#2457a6 38% 72%,#d6ad55 72% 100%)',
                 }
                 return (
                   <button key={template.id} type="button" aria-pressed={selected}
                     className={'jassas-template-card' + (selected ? ' is-selected' : '')}
                     onClick={() => applyDesignSnapshot(template, template.id, template.category)}>
-                    <span className="jassas-template-art" data-category={template.category} style={{ background: swatches[template.id] }}>
+                    <span className="jassas-template-art" data-category={template.category} data-template-id={template.id} style={{ background: swatches[template.id] }}>
                       <span className="jassas-template-art-inner"><b>JASSAS NET</b><strong>86 123456</strong><small>INTERNET CARD</small></span>
                     </span>
                     <span className="jassas-template-meta"><strong>{template.name}</strong><small>{template.note}</small></span>
@@ -1900,6 +2079,43 @@ const fontFamilies: any = {
           </InputRow>
 
 
+
+          {studioTask === 'print' && (
+            <section className="studio-sheet-layout" aria-labelledby="studio-sheet-layout-title" style={{ margin: '18px 0', padding: '18px', borderRadius: '18px', border: '1px solid rgba(214,173,85,.45)', background: 'rgba(15,35,59,.72)' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px', flexWrap: 'wrap', marginBottom: '14px' }}>
+                <div><h3 id="studio-sheet-layout-title" style={{ color: '#f3d58a', margin: 0 }}>تخطيط ورقة الطباعة</h3><p style={{ color: '#cbd5e1', fontSize: '12px', marginTop: '5px' }}>اضبط الورق والاتجاه والهوامش ثم راجع توزيع الكروت قبل إنشاء PDF.</p></div>
+                <span style={{ color: '#f3d58a', fontWeight: 800, fontSize: '12px' }}>{sheetLayout.cardsPerPage} كرت / صفحة</span>
+              </div>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(135px,1fr))', gap: '10px' }}>
+                <label style={{ display: 'grid', gap: '6px', color: '#dbeafe', fontSize: '12px' }}>حجم الورق
+                  <select value={formData.paperSize} onChange={(e) => setFormData((current) => ({ ...current, paperSize: e.target.value }))} style={{ minHeight: '42px', borderRadius: '10px', padding: '8px', background: '#10243c', color: '#fff', border: '1px solid #526d99' }}>
+                    <option value="A4">A4 — 210 × 297 مم</option><option value="A5">A5 — 148 × 210 مم</option><option value="Letter">Letter — 216 × 279 مم</option>
+                  </select>
+                </label>
+                <label style={{ display: 'grid', gap: '6px', color: '#dbeafe', fontSize: '12px' }}>اتجاه الورق
+                  <select value={formData.paperOrientation} onChange={(e) => setFormData((current) => ({ ...current, paperOrientation: e.target.value }))} style={{ minHeight: '42px', borderRadius: '10px', padding: '8px', background: '#10243c', color: '#fff', border: '1px solid #526d99' }}>
+                    <option value="portrait">عمودي</option><option value="landscape">أفقي</option>
+                  </select>
+                </label>
+                <label style={{ display: 'grid', gap: '6px', color: '#dbeafe', fontSize: '12px' }}>الهامش (مم)
+                  <input type="number" min="4" max="20" value={formData.paperMarginMm} onChange={(e) => setFormData((current) => ({ ...current, paperMarginMm: Math.min(20, Math.max(4, Number(e.target.value) || 4)) }))} style={{ minHeight: '42px', borderRadius: '10px', padding: '8px', background: '#10243c', color: '#fff', border: '1px solid #526d99', textAlign: 'center' }} />
+                </label>
+                <label style={{ display: 'grid', gap: '6px', color: '#dbeafe', fontSize: '12px' }}>المسافة بين الكروت (مم)
+                  <input type="number" min="1" max="10" value={formData.cardGapMm} onChange={(e) => setFormData((current) => ({ ...current, cardGapMm: Math.min(10, Math.max(1, Number(e.target.value) || 1)) }))} style={{ minHeight: '42px', borderRadius: '10px', padding: '8px', background: '#10243c', color: '#fff', border: '1px solid #526d99', textAlign: 'center' }} />
+                </label>
+              </div>
+              <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr) minmax(130px,.65fr)', alignItems: 'center', gap: '16px', marginTop: '16px' }}>
+                <div style={{ minWidth: 0 }}>
+                  <strong style={{ color: '#fff', fontSize: '13px' }}>معاينة توزيع الصفحة الأولى</strong>
+                  <p style={{ color: '#cbd5e1', fontSize: '12px', lineHeight: 1.8, marginTop: '5px' }}>{sheetLayout.columns} أعمدة × {sheetLayout.rows} صفوف · {sheetLayout.cardWidthMm.toFixed(1)} × {sheetLayout.cardHeightMm.toFixed(1)} مم تقريباً لكل كرت.</p>
+                  <p style={{ color: '#f3d58a', fontSize: '12px', fontWeight: 800 }}>الكمية: {Number(formData.cardsCount).toLocaleString('en-US')} · الصفحات المقدرة: {estimatedSheetPages}</p>
+                </div>
+                <div aria-label="رسم توضيحي لتوزيع الكروت على الورقة" style={{ width: '100%', aspectRatio: sheetLayout.pageWidthMm + ' / ' + sheetLayout.pageHeightMm, padding: '8px', display: 'grid', gridTemplateColumns: 'repeat(' + sheetLayout.columns + ',minmax(0,1fr))', gridTemplateRows: 'repeat(' + sheetLayout.rows + ',minmax(0,1fr))', gap: '3px', background: '#f8fafc', border: '2px solid #d6ad55', borderRadius: '5px', boxShadow: '0 8px 20px rgba(0,0,0,.25)' }}>
+                  {Array.from({ length: Math.min(sheetLayout.cardsPerPage, 36) }, (_, index) => <span key={index} style={{ display: 'grid', placeItems: 'center', minWidth: 0, overflow: 'hidden', border: '1px solid #174f86', borderRadius: formData.cardShape === 'square' ? '3px' : '2px', background: formData.cardStyle === 'plain' ? 'linear-gradient(145deg,#fff,#e5e7eb)' : 'linear-gradient(145deg,#102f58,#1d4f88 65%,#c7a052)', color: formData.cardStyle === 'plain' ? '#17283e' : '#fff', fontSize: 'clamp(5px,1.1vw,9px)', fontWeight: 900 }}>{index + 1}</span>)}
+                </div>
+              </div>
+            </section>
+          )}
 
           <h3 id="studio-section-design" className="jassas-design-mode-heading">ضبط تفاصيل التصميم</h3>
           <p className="studio-design-guidance">تم اختيار نظام التصميم من مكتبة القوالب أعلاه. الخيارات التالية تضبط تفاصيل القالب دون تغيير فئته.</p>
@@ -2421,8 +2637,7 @@ const fontFamilies: any = {
             </button>
           </div>
         </div>
-          </>
-        )}
+
 
 
         {/* نافذة تأكيد الكمية */}
@@ -2466,6 +2681,9 @@ const fontFamilies: any = {
               </div>
             </div>
           </div>
+        )}
+          </>
+          </>
         )}
       </div>
     </div>

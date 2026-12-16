@@ -8126,3 +8126,527 @@ html[data-auth-theme="light"] .print-cards-shell .jassas-template-search input::
 @media (max-width:380px) {
   .print-cards-shell .jassas-template-search input { min-height:42px; }
 }
+
+
+/* JASSAS CARD STUDIO — four independent card experiences */
+.print-cards-shell .studio-entry-grid-four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+}
+@media (max-width: 980px) {
+  .print-cards-shell .studio-entry-grid-four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 520px) {
+  .print-cards-shell .studio-entry-grid-four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .print-cards-shell .studio-entry-grid-four .studio-entry-card {
+    padding: 10px;
+    gap: 7px;
+  }
+  .print-cards-shell .studio-entry-grid-four .studio-entry-art {
+    min-height: 86px;
+  }
+  .print-cards-shell .studio-entry-grid-four .studio-entry-card > strong {
+    font-size: 15px;
+  }
+}
+
+/* Template category counters: compact, readable on touch screens. */
+.print-cards-shell .jassas-template-category-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 20px;
+  margin-top: 3px;
+  padding: 2px 7px;
+  border: 1px solid rgba(199,160,82,.34);
+  border-radius: 999px;
+  color: #80622b;
+  background: rgba(213,179,107,.12);
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 850;
+  line-height: 1.2;
+}
+html[data-auth-theme="dark"] .print-cards-shell .jassas-template-category-count {
+  border-color: rgba(213,179,107,.38);
+  color: #f0d99e;
+  background: rgba(213,179,107,.1);
+}
+
+/* Studio preview: card ink mode is independent from the app's dark theme. */
+.print-cards-shell .studio-preview-card[data-card-style="plain"] {
+  color: #111827 !important;
+  background: #ffffff !important;
+  background-image: none !important;
+  border: 2px solid #111827 !important;
+  outline: 1px solid #9ca3af !important;
+  outline-offset: -7px;
+  box-shadow: 0 8px 20px rgba(15,23,42,.14), inset 0 1px 0 #fff !important;
+}
+.print-cards-shell .studio-preview-card[data-card-style="plain"]::before {
+  border-color: #9ca3af !important;
+}
+.print-cards-shell .studio-preview-card[data-card-style="plain"] > div[style*="grid-area: header"],
+.print-cards-shell .studio-preview-card[data-card-style="plain"] > div[style*="grid-area: username"],
+.print-cards-shell .studio-preview-card[data-card-style="plain"] > div[style*="grid-area: info"],
+.print-cards-shell .studio-preview-card[data-card-style="plain"] > div[style*="grid-area: footer"] {
+  color: #111827 !important;
+  background: #f3f4f6 !important;
+  border-color: #9ca3af !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+.print-cards-shell .studio-preview-card[data-card-style="plain"] > div[style*="grid-area: header"] > div {
+  background: #fff !important;
+  border-color: #9ca3af !important;
+  box-shadow: none !important;
+}
+.print-cards-shell .studio-preview-card[data-card-style="plain"] > div[style*="grid-area: info"] > div {
+  color: #111827 !important;
+  background: #fff !important;
+  border-color: #d1d5db !important;
+  box-shadow: none !important;
+}
+.print-cards-shell .studio-preview-card[data-card-style="plain"] :is(h3, strong, span, small, div, p) {
+  text-shadow: none !important;
+}
+.print-cards-shell .studio-preview-card[data-card-style="plain"] .studio-card-watermark {
+  display: none;
+}
+
+/* Four template families remain fully visible on narrow phone screens. */
+@media (max-width: 640px) {
+  .print-cards-shell .jassas-template-categories {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+  .print-cards-shell .jassas-template-categories > button {
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+}
+
+/* JASSAS Studio: two clear collection doors, stacked in the requested order. */
+.print-cards-shell .studio-entry-grid-main {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 14px !important;
+}
+.print-cards-shell .studio-entry-main-card {
+  width: 100%;
+  min-height: 230px;
+  padding: 16px !important;
+  border-radius: 20px !important;
+}
+.print-cards-shell .studio-entry-main-card .studio-entry-art {
+  min-height: 104px;
+}
+.print-cards-shell .studio-entry-main-card.studio-entry-plain {
+  border-color: rgba(226,232,240,.72);
+  background: linear-gradient(135deg,#f8fafc 0%,#e5e7eb 48%,#111827 48.5%,#111827 52%,#f8fafc 52.5%,#d1d5db 100%);
+  color: #111827;
+}
+.print-cards-shell .studio-entry-main-card.studio-entry-plain .studio-entry-art {
+  color: #111827;
+  border-color: #111827;
+  background: linear-gradient(180deg,#111827 0 38%,#fff 38% 100%);
+}
+.print-cards-shell .studio-entry-main-card.studio-entry-plain .studio-entry-art small,
+.print-cards-shell .studio-entry-main-card.studio-entry-plain > strong,
+.print-cards-shell .studio-entry-main-card.studio-entry-plain > small,
+.print-cards-shell .studio-entry-main-card.studio-entry-plain .studio-entry-features,
+.print-cards-shell .studio-entry-main-card.studio-entry-plain > b { color: #111827; }
+.print-cards-shell .studio-entry-main-card.studio-entry-plain .studio-entry-art small { color: #fff; }
+.print-cards-shell .studio-entry-main-card.studio-entry-color .studio-entry-art {
+  background: linear-gradient(125deg,#102c55,#2458a0,#6b42a1,#078b91);
+}
+
+/* The selected collection exposes only its own two sub-pages. */
+.print-cards-shell .jassas-template-page-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 14px 0 8px;
+  text-align: right;
+}
+.print-cards-shell .jassas-template-mode-label {
+  color: #d8b66d;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .13em;
+}
+.print-cards-shell .jassas-template-page-heading strong {
+  color: #f2d48e;
+  font-size: 20px;
+  font-weight: 950;
+}
+.print-cards-shell .jassas-template-page-heading small {
+  color: #b9c9dc;
+  font-size: 12px;
+  line-height: 1.8;
+}
+.print-cards-shell .jassas-template-subcategories {
+  grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+  gap: 10px !important;
+}
+.print-cards-shell .jassas-template-subcategories button {
+  min-height: 94px;
+  padding: 12px !important;
+}
+.print-cards-shell .jassas-template-subcategories button strong { font-size: 13px; }
+.print-cards-shell .jassas-template-subcategories button small { font-size: 10px; }
+.print-cards-shell .jassas-template-page-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 10px 0;
+  color: #aebed2;
+  font-size: 10px;
+}
+.print-cards-shell .jassas-template-page-controls button {
+  border: 1px solid rgba(217,185,110,.38);
+  border-radius: 999px;
+  padding: 7px 10px;
+  background: rgba(24,54,88,.9);
+  color: #f4d990;
+  font-size: 10px;
+  font-weight: 800;
+}
+.print-cards-shell .jassas-template-page-grid {
+  touch-action: pan-y pinch-zoom;
+  animation: jassas-template-page-in .24s ease both;
+}
+@keyframes jassas-template-page-in {
+  from { opacity: .45; transform: translateX(14px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.print-cards-shell .jassas-template-art[data-template-id="plain-black-band"] .jassas-template-art-inner {
+  background: #fff;
+  color: #111827;
+  border-color: #111827;
+  text-shadow: none;
+}
+.print-cards-shell .jassas-template-art[data-template-id="plain-black-band"] .jassas-template-art-inner b {
+  display: block;
+  width: 100%;
+  padding: 5px 2px;
+  background: #111827;
+  color: #fff;
+  text-shadow: none;
+}
+.print-cards-shell .studio-preview-card[data-template-id="plain-black-band"][data-card-style="plain"] > div[style*="grid-area: header"] > div {
+  background: #111827 !important;
+  border: 1px solid #111827 !important;
+  color: #fff !important;
+}
+.print-cards-shell .studio-preview-card[data-template-id="plain-black-band"][data-card-style="plain"] > div[style*="grid-area: header"] > div > div {
+  color: #fff !important;
+}
+.print-cards-shell .studio-preview-card[data-template-id="plain-black-band"][data-card-style="plain"] > div[style*="grid-area: header"] > div > h3 {
+  color: #fff !important;
+  background: #111827 !important;
+  padding: 5px 8px !important;
+  border-radius: 5px;
+}
+@media (max-width: 520px) {
+  .print-cards-shell .studio-entry-main-card { min-height: 205px; padding: 12px !important; }
+  .print-cards-shell .jassas-template-subcategories button { min-height: 88px; }
+  .print-cards-shell .jassas-template-page-heading strong { font-size: 18px; }
+  .print-cards-shell .jassas-template-page-controls { flex-wrap: wrap; }
+}
+/* Jassas Card Studio — prevent clipped preview and restore full card edges */
+.print-cards-shell .studio-preview-dock { max-height:none !important; overflow:visible !important; }
+.print-cards-shell .studio-preview-card { max-height:none !important; min-height:0 !important; overflow:hidden !important; }
+@media (max-width:640px) { .print-cards-shell .studio-preview-dock { max-height:none !important; overflow:visible !important; } .print-cards-shell .studio-preview-card { max-height:none !important; min-height:0 !important; } }
+@media (max-width:380px) { .print-cards-shell .studio-preview-dock, .print-cards-shell .studio-preview-card { max-height:none !important; } }
+/* JASSAS card face: clear borders, contrast blocks and optional footer fields */
+.jassas-card-face { isolation:isolate; }
+.jassas-card-watermark { position:absolute; inset:0; display:grid; place-items:center; pointer-events:none; z-index:0; font-weight:900; letter-spacing:.16em; font-size:clamp(10px,2vw,18px); opacity:.075; transform:rotate(-24deg); color:currentColor; white-space:nowrap; }
+.jassas-card-qr-row { display:flex; align-items:center; gap:7px; min-height:58px; min-width:0; }
+.jassas-card-qr { flex:0 0 auto; display:grid; place-items:center; width:clamp(48px,10vw,76px); height:clamp(48px,10vw,76px); padding:4px; background:#fff; border:2px solid #64748b; border-radius:9px; box-shadow:0 2px 8px rgba(0,0,0,.16); }
+.jassas-card-qr svg { display:block; width:100%; height:100%; }
+.jassas-card-recharge { flex:1; min-width:0; padding:5px 7px; border-radius:8px; font-size:clamp(8px,1.5vw,12px); font-weight:800; overflow-wrap:anywhere; }
+.jassas-card-info-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; min-width:0; }
+.jassas-card-info-cell { min-width:0; display:flex; flex-direction:column; justify-content:center; gap:3px; padding:7px 5px; border:1px solid #94a3b8; border-radius:8px; background:rgba(255,255,255,.9); color:#111827; text-align:center; overflow-wrap:anywhere; }
+.jassas-card-info-cell small { font-size:clamp(8px,1.35vw,11px); color:#475569; line-height:1.25; }
+.jassas-card-info-cell strong { font-size:clamp(9px,1.7vw,14px); line-height:1.3; font-weight:900; }
+.jassas-card-login { border:2px solid #111827; border-radius:10px; background:rgba(255,255,255,.96); color:#111827; overflow:hidden; }
+.jassas-card-login small { font-size:clamp(9px,1.5vw,12px); color:#475569; line-height:1.5; }
+.jassas-card-login strong { display:block; margin-top:8px; padding:10px 5px; border-radius:7px; background:#111827; color:#fff !important; font-size:clamp(15px,3vw,26px); line-height:1.2; letter-spacing:.12em; overflow-wrap:anywhere; }
+.jassas-card-network { display:flex; flex-direction:column; align-items:center; gap:3px; border-top:2px solid #111827; border-radius:0 0 7px 7px; background:rgba(255,255,255,.94); color:#111827; }
+.jassas-card-network small { font-size:clamp(8px,1.35vw,11px); }
+.jassas-card-network strong { color:#111827; font-size:clamp(12px,2.2vw,18px); line-height:1.2; font-weight:900; }
+.jassas-card-offer,.jassas-card-custom,.jassas-card-warning { display:block; max-width:100%; font-size:clamp(7px,1.2vw,10px); line-height:1.35; overflow-wrap:anywhere; }
+.jassas-card-optional { padding:4px 6px; border:1px dashed #64748b; border-radius:6px; font-size:9px; overflow-wrap:anywhere; }
+@media(max-width:640px) { .jassas-card-info-grid { gap:4px; } .jassas-card-info-cell { padding:5px 3px; } .jassas-card-login { padding:7px !important; } .jassas-card-login strong { letter-spacing:.06em; } }
+
+
+/* JASSAS exclusive template engraving system — unique geometry per template */
+.jassas-template-art,
+.jassas-card-face {
+  position:relative;
+  isolation:isolate;
+  background-clip:padding-box;
+}
+.jassas-template-art::before,
+.jassas-card-face::before {
+  content:"";
+  position:absolute;
+  inset:5px;
+  z-index:0;
+  pointer-events:none;
+  border:1px solid currentColor;
+  border-radius:inherit;
+  opacity:.78;
+}
+.jassas-template-art::after,
+.jassas-card-face::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  border-radius:inherit;
+  opacity:.72;
+}
+.jassas-template-art-inner { position:relative; z-index:2; transition:transform .22s ease, box-shadow .22s ease; }
+.jassas-template-card:hover .jassas-template-art-inner { transform:translateY(-2px); }
+
+/* Monochrome — blueprint grid, editorial rules and engraved double frames */
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="plain-paper"]::before {
+  inset:7px; border:1px solid #111827; box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 4px #111827;
+}
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="plain-ink"]::before {
+  inset:6px; border:2px solid #111827; box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 3px #111827;
+}
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="plain-blueprint"]::after {
+  background:repeating-linear-gradient(0deg,transparent 0 12px,rgba(17,24,39,.15) 12px 13px),repeating-linear-gradient(90deg,transparent 0 12px,rgba(17,24,39,.15) 12px 13px);
+  opacity:.55;
+}
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="plain-ledger"]::after {
+  background:repeating-linear-gradient(90deg,transparent 0 24%,rgba(17,24,39,.3) 24.3% 24.8%,transparent 25.1% 49%,rgba(17,24,39,.3) 49.3% 49.8%,transparent 50.1%);
+}
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="plain-stamp"]::before {
+  inset:9px; border:2px dashed #374151; outline:1px solid #374151; outline-offset:3px;
+}
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="plain-gold-frame"]::before,
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="plain-double-engrave"]::before {
+  inset:5px; border:3px double #111827; box-shadow:inset 0 0 0 4px rgba(17,24,39,.12);
+}
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="plain-heritage"]::after {
+  background:repeating-conic-gradient(from 45deg at 12px 12px,rgba(17,24,39,.24) 0 8deg,transparent 8deg 16deg);
+  background-size:24px 24px; opacity:.32;
+}
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="plain-arch"]::before {
+  inset:6px 12px; border:2px solid #111827; border-radius:48% 48% 5px 5px / 22% 22% 5px 5px;
+  box-shadow:inset 0 0 0 4px rgba(17,24,39,.12);
+}
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="plain-seal"]::after {
+  background:radial-gradient(circle at 50% 50%,transparent 0 25%,rgba(17,24,39,.25) 25.5% 26.5%,transparent 27% 34%,rgba(17,24,39,.18) 34.5% 35.5%,transparent 36%);
+}
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="plain-architect"]::after {
+  background:linear-gradient(90deg,transparent 0 18%,rgba(17,24,39,.7) 18.2% 18.8%,transparent 19% 81%,rgba(17,24,39,.7) 81.2% 81.8%,transparent 82%),linear-gradient(0deg,transparent 0 18%,rgba(17,24,39,.7) 18.2% 18.8%,transparent 19% 81%,rgba(17,24,39,.7) 81.2% 81.8%,transparent 82%);
+}
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="plain-black-band"]::before {
+  inset:5px; border:2px solid #111827; box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 5px #111827;
+}
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="plain-editorial"]::after {
+  background:linear-gradient(180deg,transparent 0 28%,rgba(17,24,39,.8) 28.5% 29.5%,transparent 30% 72%,rgba(17,24,39,.55) 72.5% 73%,transparent 73.5%);
+}
+
+/* Premium color — faceted geometry, metallic pinstripes and luminous edges */
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="color-ocean"]::after,
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="color-lagoon"]::after {
+  background:linear-gradient(135deg,transparent 0 54%,rgba(255,255,255,.22) 54.2% 55%,transparent 55.2%),repeating-linear-gradient(135deg,transparent 0 18px,rgba(255,255,255,.14) 18px 20px);
+}
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="color-sky"]::before {
+  inset:6px; border:2px solid rgba(255,255,255,.9); box-shadow:inset 0 0 0 3px rgba(37,99,235,.3);
+}
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="color-emerald"]::after,
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="color-citrus"]::after {
+  background:repeating-linear-gradient(45deg,transparent 0 14px,rgba(255,255,255,.17) 14px 16px),linear-gradient(135deg,transparent 0 70%,rgba(255,255,255,.28) 70.5% 71%,transparent 71.5%);
+}
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="color-royal"]::before,
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="color-cobalt-band"]::before {
+  inset:6px; border:2px solid #f7d77a; box-shadow:inset 0 0 0 3px rgba(247,215,122,.22),0 0 12px rgba(247,215,122,.24);
+}
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="color-midnight"]::after,
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="color-obsidian"]::after {
+  background:repeating-linear-gradient(135deg,transparent 0 10px,rgba(250,204,21,.22) 10px 11px,transparent 11px 20px);
+}
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="color-amethyst"]::before {
+  inset:6px; border:1px solid #e9d5ff; box-shadow:inset 0 0 0 3px rgba(233,213,255,.18),0 0 14px rgba(216,180,254,.35);
+}
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="color-sapphire"]::after {
+  background:linear-gradient(135deg,transparent 0 30%,rgba(255,255,255,.2) 30.3% 31%,transparent 31.3% 68%,rgba(203,213,225,.3) 68.3% 69%,transparent 69.3%);
+}
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="color-firestorm"]::after {
+  background:repeating-linear-gradient(115deg,transparent 0 9px,rgba(255,209,102,.25) 9px 11px,transparent 11px 20px),linear-gradient(0deg,rgba(255,95,31,.18),transparent 65%);
+}
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="color-neon-spectrum"]::before {
+  inset:6px; border:2px solid #70fff0; box-shadow:inset 0 0 0 2px rgba(112,255,240,.2),0 0 9px #70fff0,0 0 18px rgba(124,58,237,.65);
+}
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="color-aurora"]::after {
+  background:linear-gradient(125deg,transparent 0 22%,rgba(167,243,208,.3) 22.5% 23%,transparent 23.5% 47%,rgba(216,180,254,.24) 47.5% 48%,transparent 48.5% 73%,rgba(103,232,249,.25) 73.5% 74%,transparent 74.5%);
+}
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="color-royal-stripes"]::after {
+  background:repeating-linear-gradient(135deg,transparent 0 12px,rgba(247,215,122,.55) 12px 15px,transparent 15px 28px);
+}
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="color-cobalt-band"]::after {
+  background:linear-gradient(180deg,transparent 0 37%,rgba(255,255,255,.18) 37.5% 38%,transparent 38.5% 70%,rgba(247,215,122,.6) 70.5% 72%,transparent 72.5%);
+}
+
+/* Ornament corner marks add a crafted, not stock-gradient, finish */
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="plain-gold-frame"]::after,
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="plain-double-engrave"]::after,
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="color-royal"]::after {
+  background:
+    radial-gradient(circle at 10px 10px,currentColor 0 2px,transparent 2.5px),
+    radial-gradient(circle at calc(100% - 10px) 10px,currentColor 0 2px,transparent 2.5px),
+    radial-gradient(circle at 10px calc(100% - 10px),currentColor 0 2px,transparent 2.5px),
+    radial-gradient(circle at calc(100% - 10px) calc(100% - 10px),currentColor 0 2px,transparent 2.5px);
+}
+.jassas-template-art-inner b { position:relative; z-index:2; }
+.jassas-template-art-inner strong { position:relative; z-index:2; }
+
+
+/* JASSAS Studio template layout engine v2 — each preset changes composition,
+   not only its palette. Monochrome cards stay strictly black and white. */
+.print-cards-shell .studio-preview-card[data-template-id] {
+  grid-auto-flow: row;
+}
+.print-cards-shell .studio-preview-card[data-template-id] .jassas-card-details,
+.print-cards-shell .studio-preview-card[data-template-id] .jassas-card-login,
+.print-cards-shell .studio-preview-card[data-template-id] .jassas-card-network {
+  min-width: 0;
+}
+.print-cards-shell .studio-preview-card[data-template-id="plain-black-band"],
+.print-cards-shell .studio-preview-card[data-template-id="plain-noir"] {
+  grid-template-columns: minmax(0,1fr) !important;
+  grid-template-rows: auto minmax(0,1fr) auto !important;
+  grid-template-areas: "username" "details" "network" !important;
+}
+.print-cards-shell .studio-preview-card[data-template-id="plain-black-band"] > .jassas-card-login,
+.print-cards-shell .studio-preview-card[data-template-id="plain-noir"] > .jassas-card-login {
+  grid-area: username !important;
+  min-height: 42px;
+  border-radius: 5px !important;
+  background: #111827 !important;
+  border: 2px solid #111827 !important;
+  color: #fff !important;
+}
+.print-cards-shell .studio-preview-card[data-template-id="plain-black-band"] > .jassas-card-login small,
+.print-cards-shell .studio-preview-card[data-template-id="plain-noir"] > .jassas-card-login small {
+  color: #fff !important;
+}
+.print-cards-shell .studio-preview-card[data-template-id="plain-black-band"] > .jassas-card-login strong,
+.print-cards-shell .studio-preview-card[data-template-id="plain-noir"] > .jassas-card-login strong {
+  margin-top: 3px !important;
+  padding: 4px !important;
+  color: #111827 !important;
+  background: #fff !important;
+  border: 1px solid #fff;
+}
+.print-cards-shell .studio-preview-card[data-template-id="plain-editorial"] {
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr) !important;
+  grid-template-rows: auto minmax(0,1fr) auto !important;
+  grid-template-areas: "username username" "details details" "network network" !important;
+}
+.print-cards-shell .studio-preview-card[data-template-id="plain-editorial"] > .jassas-card-login {
+  grid-area: username !important;
+  flex-direction: row !important;
+  align-items: center;
+  justify-content: space-between !important;
+  gap: 12px;
+  border: 0 !important;
+  border-bottom: 2px solid #111827 !important;
+  border-radius: 0 !important;
+  background: #fff !important;
+  text-align: right !important;
+}
+.print-cards-shell .studio-preview-card[data-template-id="plain-editorial"] > .jassas-card-login strong {
+  margin: 0 !important;
+  min-width: 42%;
+}
+.print-cards-shell .studio-preview-card[data-template-id="plain-ledger"],
+.print-cards-shell .studio-preview-card[data-template-id="plain-architect"] {
+  grid-template-columns: minmax(0,1.2fr) minmax(0,.9fr) !important;
+  grid-template-rows: minmax(0,1fr) auto !important;
+  grid-template-areas: "username details" "network network" !important;
+}
+.print-cards-shell .studio-preview-card[data-template-id="plain-ledger"] > .jassas-card-login,
+.print-cards-shell .studio-preview-card[data-template-id="plain-architect"] > .jassas-card-login {
+  grid-area: username !important;
+  border: 2px solid #111827 !important;
+  border-radius: 4px !important;
+  background: repeating-linear-gradient(0deg,#fff 0 18px,#e5e7eb 19px 20px) !important;
+}
+.print-cards-shell .studio-preview-card[data-template-id="plain-ledger"] > .jassas-card-details,
+.print-cards-shell .studio-preview-card[data-template-id="plain-architect"] > .jassas-card-details {
+  grid-area: details !important;
+  border-right: 2px solid #111827;
+  padding-right: 7px;
+}
+.print-cards-shell .studio-preview-card[data-template-id="plain-stamp"],
+.print-cards-shell .studio-preview-card[data-template-id="plain-heritage"],
+.print-cards-shell .studio-preview-card[data-template-id="plain-arch"],
+.print-cards-shell .studio-preview-card[data-template-id="plain-gold-frame"],
+.print-cards-shell .studio-preview-card[data-template-id="plain-double-engrave"],
+.print-cards-shell .studio-preview-card[data-template-id="plain-seal"] {
+  grid-template-columns: minmax(0,1fr) minmax(0,1.05fr) !important;
+  grid-template-rows: minmax(0,1fr) auto !important;
+  grid-template-areas: "details username" "network network" !important;
+}
+.print-cards-shell .studio-preview-card[data-template-id="plain-stamp"] > .jassas-card-login {
+  border-style: dashed !important;
+  border-width: 3px !important;
+  border-radius: 2px !important;
+}
+.print-cards-shell .studio-preview-card[data-template-id="plain-arch"] > .jassas-card-login,
+.print-cards-shell .studio-preview-card[data-template-id="plain-gold-frame"] > .jassas-card-login {
+  border-width: 3px !important;
+  border-radius: 28px 28px 4px 4px !important;
+}
+.print-cards-shell .studio-preview-card[data-template-id="color-cobalt-band"] {
+  grid-template-columns: minmax(0,1fr) !important;
+  grid-template-rows: auto minmax(0,1fr) auto !important;
+  grid-template-areas: "username" "details" "network" !important;
+}
+.print-cards-shell .studio-preview-card[data-template-id="color-cobalt-band"] > .jassas-card-login {
+  grid-area: username !important;
+  background: rgba(7,27,58,.94) !important;
+  border: 1px solid #f7d77a !important;
+  color: #fff !important;
+}
+.print-cards-shell .studio-preview-card[data-template-id="color-cobalt-band"] > .jassas-card-login small { color:#dbeafe !important; }
+.print-cards-shell .studio-preview-card[data-template-id="color-royal-stripes"] {
+  grid-template-columns: minmax(0,1fr) !important;
+  grid-template-rows: minmax(0,1fr) auto auto !important;
+  grid-template-areas: "details" "username" "network" !important;
+}
+.print-cards-shell .studio-preview-card[data-template-id="color-royal-stripes"] > .jassas-card-details { grid-area:details !important; }
+.print-cards-shell .studio-preview-card[data-template-id="color-royal-stripes"] > .jassas-card-login {
+  grid-area:username !important;
+  flex-direction:row !important;
+  align-items:center;
+  justify-content:space-between !important;
+  border:1px solid #f7d77a !important;
+  background:rgba(7,21,47,.88) !important;
+  color:#fff !important;
+}
+.print-cards-shell .studio-preview-card[data-template-id="color-royal-stripes"] > .jassas-card-login small { color:#f7d77a !important; }
+.print-cards-shell .studio-preview-card[data-template-id="color-royal-stripes"] > .jassas-card-login strong { margin:0 !important; }
+.print-cards-shell .studio-preview-card[data-template-id^="saved:"] { outline-offset:-6px; }
+@media (max-width:520px) {
+  .print-cards-shell .studio-preview-card[data-template-id="plain-editorial"] > .jassas-card-login { gap:6px; padding:6px !important; }
+  .print-cards-shell .studio-preview-card[data-template-id="plain-editorial"] > .jassas-card-login strong { min-width:48%; padding:7px 3px !important; }
+}
