@@ -96,26 +96,13 @@ const DEFAULT_TEXT_STYLES = {
 };
 
 const CARD_DESIGN_TEMPLATES = [
-  // عادي مبسط — أبيض وأسود فقط
-  { id: 'plain-paper', name: 'الورقة النظيفة', group: 'عادي مبسط', note: 'مساحة بيضاء ورقم واضح للطباعة الاقتصادية', cardStyle: 'plain', colorScheme: 'blue-gold', cardEffect: 'plain', cardShape: 'rectangle', layout: 'stack', borderWidth: 1, borderColor: '#9ca3af', accent: '#111827', textColor: '#111827', fontFamily: 'naskh', swatch: 'linear-gradient(135deg,#fff 70%,#d1d5db)' },
-  { id: 'plain-grid', name: 'التقسيم الهندسي', group: 'عادي مبسط', note: 'رقم بارز وبيانات موزعة في شبكة واضحة', cardStyle: 'plain', colorScheme: 'blue-gold', cardEffect: 'plain', cardShape: 'rectangle', layout: 'split', borderWidth: 1, borderColor: '#6b7280', accent: '#111827', textColor: '#111827', fontFamily: 'system', swatch: 'linear-gradient(90deg,#fff 48%,#d1d5db 49%,#fff 52%)' },
-  { id: 'plain-ticket', name: 'قسيمة مقصوصة', group: 'عادي مبسط', note: 'تكوين تذكرة مع فاصل قص جانبي', cardStyle: 'plain', colorScheme: 'blue-gold', cardEffect: 'plain', cardShape: 'rectangle', layout: 'ticket', borderWidth: 1, borderColor: '#6b7280', accent: '#111827', textColor: '#111827', fontFamily: 'mono', swatch: 'linear-gradient(90deg,#fff 78%,#d1d5db 78%,#d1d5db 80%,#fff 80%)' },
-  { id: 'plain-editorial', name: 'التحرير السويسري', group: 'عادي مبسط', note: 'محاذاة تحريرية ومساحات بيضاء محسوبة', cardStyle: 'plain', colorScheme: 'blue-gold', cardEffect: 'plain', cardShape: 'rectangle', layout: 'editorial', borderWidth: 1, borderColor: '#9ca3af', accent: '#111827', textColor: '#111827', fontFamily: 'sans', swatch: 'linear-gradient(135deg,#fff 55%,#9ca3af 56%,#fff 60%)' },
-  // عادي فاخر — فخامة أحادية اللون دون أي ذهبي أو أزرق
-  { id: 'mono-double-frame', name: 'الإطار الملكي الأحادي', group: 'عادي فاخر', note: 'إطار مزدوج وزوايا دقيقة بالأسود والفضي', cardStyle: 'plain', colorScheme: 'blue-gold', cardEffect: 'plain', cardShape: 'rectangle', layout: 'double-frame', borderWidth: 2, borderColor: '#374151', accent: '#111827', textColor: '#111827', fontFamily: 'naskh', swatch: 'linear-gradient(135deg,#fff 78%,#374151 79%,#9ca3af 83%,#fff 84%)' },
-  { id: 'mono-arabesque', name: 'النقش العربي', group: 'عادي فاخر', note: 'زخرفة هندسية عربية أحادية حول المحتوى', cardStyle: 'plain', colorScheme: 'blue-gold', cardEffect: 'plain', cardShape: 'rectangle', layout: 'arabesque', borderWidth: 2, borderColor: '#4b5563', accent: '#111827', textColor: '#111827', fontFamily: 'kufi', swatch: 'repeating-linear-gradient(45deg,#fff 0 5px,#d1d5db 5px 7px)' },
-  { id: 'mono-guilloche', name: 'النقش الأمني', group: 'عادي فاخر', note: 'خطوط أمنية دقيقة مع مساحة رقم مركزية', cardStyle: 'plain', colorScheme: 'blue-gold', cardEffect: 'plain', cardShape: 'rectangle', layout: 'guilloche', borderWidth: 2, borderColor: '#6b7280', accent: '#111827', textColor: '#111827', fontFamily: 'mono', swatch: 'repeating-radial-gradient(circle,#fff 0 3px,#d1d5db 4px 5px)' },
-  { id: 'mono-deco', name: 'آرت ديكو', group: 'عادي فاخر', note: 'تناظر هندسي وخطوط متدرجة أحادية', cardStyle: 'plain', colorScheme: 'blue-gold', cardEffect: 'plain', cardShape: 'rectangle', layout: 'deco', borderWidth: 2, borderColor: '#374151', accent: '#111827', textColor: '#111827', fontFamily: 'serif', swatch: 'linear-gradient(135deg,#fff 42%,#9ca3af 43%,#fff 45%,#374151 46%,#fff 48%)' },
-  // ملون مبسط — ثلاث أو أربع درجات واضحة
-  { id: 'color-ocean', name: 'المحيط', group: 'ملون مبسط', note: 'أزرق سماوي وكحلي ولمسة تركواز', cardStyle: 'colored', colorScheme: 'blue-green', cardEffect: 'gradient', cardShape: 'rectangle', layout: 'split', borderWidth: 1, borderColor: '#00ffff', accent: '#00ffff', textColor: '#ffffff', fontFamily: 'system', swatch: 'linear-gradient(135deg,#0066cc,#00cc99,#00ffff)' },
-  { id: 'color-forest', name: 'الغابة', group: 'ملون مبسط', note: 'أخضر طبيعي وليموني متوازن', cardStyle: 'colored', colorScheme: 'lime-green', cardEffect: 'gradient', cardShape: 'rectangle', layout: 'stack', borderWidth: 1, borderColor: '#d9ff83', accent: '#d9ff83', textColor: '#ffffff', fontFamily: 'arabic', swatch: 'linear-gradient(135deg,#263b16,#5f8f24,#b7f34a)' },
-  { id: 'color-sky', name: 'السماء', group: 'ملون مبسط', note: 'أبيض وأزرق ملكي ولمسة سماوية', cardStyle: 'colored', colorScheme: 'white-blue', cardEffect: 'gradient', cardShape: 'rectangle', layout: 'editorial', borderWidth: 1, borderColor: '#60a5fa', accent: '#2563eb', textColor: '#172033', fontFamily: 'system', swatch: 'linear-gradient(135deg,#fff,#bfdbfe,#2563eb)' },
-  { id: 'color-sunset', name: 'الغروب', group: 'ملون مبسط', note: 'مرجاني وبرتقالي وفحمي', cardStyle: 'colored', colorScheme: 'orange-dark', cardEffect: 'gradient', cardShape: 'rectangle', layout: 'ticket', borderWidth: 1, borderColor: '#f5af19', accent: '#f5af19', textColor: '#ffffff', fontFamily: 'sans', swatch: 'linear-gradient(135deg,#f12711,#f5af19,#2c3e50)' },
-  // ملون فاخر — هويات لونية غنية وتخطيطات مميزة
-  { id: 'lux-blue-gold', name: 'الأزرق الملكي', group: 'ملون فاخر', note: 'كحلي ملكي وتفاصيل ذهبية', cardStyle: 'luxury', colorScheme: 'blue-gold', cardEffect: '3d', cardShape: 'rectangle', layout: 'double-frame', borderWidth: 3, borderColor: '#d6ad55', accent: '#f7d77a', textColor: '#fffaf0', fontFamily: 'kufi', swatch: 'linear-gradient(135deg,#071b3a,#123f78,#d6ad55)' },
-  { id: 'lux-emerald', name: 'الزمرد الملكي', group: 'ملون فاخر', note: 'زمرد عميق ولمعان ذهبي هادئ', cardStyle: 'luxury', colorScheme: 'green-gold', cardEffect: '3d', cardShape: 'rectangle', layout: 'arabesque', borderWidth: 3, borderColor: '#ffd700', accent: '#ffd700', textColor: '#ffffff', fontFamily: 'arabic', swatch: 'linear-gradient(135deg,#134e5e,#71b280,#ffd700)' },
-  { id: 'lux-midnight', name: 'منتصف الليل', group: 'ملون فاخر', note: 'أسود عميق وذهب لامع وتباين قوي', cardStyle: 'luxury', colorScheme: 'black-gold', cardEffect: 'glow', cardShape: 'rectangle', layout: 'guilloche', borderWidth: 3, borderColor: '#ffd700', accent: '#ffd700', textColor: '#fff7d6', fontFamily: 'serif', swatch: 'linear-gradient(135deg,#000,#1a1a1a,#ffd700)' },
-  { id: 'lux-purple', name: 'البنفسجي الفضي', group: 'ملون فاخر', note: 'بنفسجي غني مع فضي بارد', cardStyle: 'luxury', colorScheme: 'purple-silver', cardEffect: '3d', cardShape: 'rectangle', layout: 'deco', borderWidth: 3, borderColor: '#c0c0c0', accent: '#e5e7eb', textColor: '#ffffff', fontFamily: 'sans', swatch: 'linear-gradient(135deg,#312e81,#8b5cf6,#cbd5e1)' },
+  { id: 'royal-blue', name: 'الأزرق الملكي', note: 'أزرق عميق ولمسات ذهبية', cardStyle: 'colored', colorScheme: 'blue-gold', cardEffect: 'gradient', cardShape: 'rectangle', borderWidth: 2, borderColor: '#f7d77a', accent: '#f7d77a', textColor: '#fffaf0', fontFamily: 'kufi' },
+  { id: 'emerald-gold', name: 'زمرد وذهب', note: 'أخضر راقٍ وهوية دافئة', cardStyle: 'colored', colorScheme: 'green-gold', cardEffect: '3d', cardShape: 'square', borderWidth: 2, borderColor: '#facc15', accent: '#facc15', textColor: '#ffffff', fontFamily: 'arabic' },
+  { id: 'purple-silver', name: 'بنفسجي فضي', note: 'طابع عصري هادئ', cardStyle: 'colored', colorScheme: 'purple-silver', cardEffect: 'gradient', cardShape: 'square', borderWidth: 2, borderColor: '#c0c0c0', accent: '#e5e7eb', textColor: '#ffffff', fontFamily: 'sans' },
+  { id: 'midnight-gold', name: 'أسود وذهبي', note: 'مظهر فاخر بتباين قوي', cardStyle: 'colored', colorScheme: 'black-gold', cardEffect: 'glow', cardShape: 'rectangle', borderWidth: 2, borderColor: '#facc15', accent: '#facc15', textColor: '#fff7d6', fontFamily: 'serif' },
+  { id: 'sky-minimal', name: 'سماء هادئة', note: 'مساحة بيضاء وأزرق واضح', cardStyle: 'three-color', colorScheme: 'white-blue', cardEffect: 'gradient', cardShape: 'square', borderWidth: 1, borderColor: '#60a5fa', accent: '#2563eb', textColor: '#172033', fontFamily: 'system' },
+  { id: 'classic-clean', name: 'كلاسيكي بسيط', note: 'اقتصادي وواضح للطباعة', cardStyle: 'plain', colorScheme: 'blue-gold', cardEffect: 'plain', cardShape: 'rectangle', borderWidth: 1, borderColor: '#9ca3af', accent: '#374151', textColor: '#111827', fontFamily: 'naskh' },
+  { id: 'royal-luxury', name: 'ملكي فاخر', note: 'إطار ملكي ولمسات ذهبية', cardStyle: 'luxury', colorScheme: 'blue-gold', cardEffect: '3d', cardShape: 'square', borderWidth: 3, borderColor: '#d6ad55', accent: '#f7d77a', textColor: '#fffaf0', fontFamily: 'kufi' },
 ] as const
 
 const sanitizeTextStyles = (value: unknown) => {
@@ -217,8 +204,7 @@ export default function PrintCardsPage() {
   const [activeStudioSection, setActiveStudioSection] = useState('identity')
   const [studioEntry, setStudioEntry] = useState<'choose' | 'workspace'>('choose')
   const [studioTask, setStudioTask] = useState<'design' | 'print'>('design')
-  const [activeDesignTemplate, setActiveDesignTemplate] = useState('lux-blue-gold')
-  const [activeTemplateGroup, setActiveTemplateGroup] = useState('ملون فاخر')
+  const [activeDesignTemplate, setActiveDesignTemplate] = useState('royal-blue')
   const [cardsCountDraft, setCardsCountDraft] = useState('100')
   const [colsCountDraft, setColsCountDraft] = useState('3')
   const [previewCardMarkup, setPreviewCardMarkup] = useState('')
@@ -244,8 +230,7 @@ export default function PrintCardsPage() {
     usernamePrefix: '86',
     cardsCount: 100,
     colsCount: 3,
-    cardStyle: 'luxury',
-    layout: 'double-frame',
+    cardStyle: 'colored',
     cardBackgroundImage: '',
     cardEffect: 'gradient',
     colorScheme: 'blue-gold',
@@ -437,7 +422,12 @@ export default function PrintCardsPage() {
     style === "plain"
       ? { bg: "#ffffff", accent: "#374151", text: "#111827", border: "#9ca3af" }
       : style === "luxury"
-      ? (colorSchemes[scheme] || { bg: "linear-gradient(135deg, #071b3a 0%, #123f78 48%, #172b4d 75%, #8b6a28 100%)", accent: "#f7d77a", text: "#fffaf0", border: "#d6ad55" })
+      ? {
+          bg: "linear-gradient(135deg, #071b3a 0%, #123f78 48%, #172b4d 75%, #8b6a28 100%)",
+          accent: "#f7d77a",
+          text: "#fffaf0",
+          border: "#d6ad55",
+        }
       : style === "three-color"
       ? {
           bg: "linear-gradient(135deg, #ffffff 0%, #eef2ff 58%, #dbeafe 78%, #7c3aed 100%)",
@@ -754,7 +744,6 @@ const fontFamilies: any = {
     cardBackgroundImage: formData.cardBackgroundImage,
     cardEffect: formData.cardEffect,
     cardShape: formData.cardShape,
-    layout: formData.layout,
     colors: getCardColors(formData.cardStyle, formData.colorScheme),
     usernameColor: formData.usernameColor,
     networkFontSize: formData.networkFontSize,
@@ -831,7 +820,6 @@ const fontFamilies: any = {
         cardStyle: formData.cardStyle,
         cardEffect: formData.cardEffect,
         cardShape: formData.cardShape,
-        layout: formData.layout,
         colors: colors,
         usernameColor: formData.usernameColor,
         networkFontSize: formData.networkFontSize,
@@ -972,27 +960,6 @@ const fontFamilies: any = {
     const c = card.colors
     let bg = c.bg
     const shapeStyle = getCardShapeStyle(card.cardShape)
-    const layout = ['stack','split','ticket','editorial','double-frame','arabesque','guilloche','deco'].includes(card.layout) ? card.layout : 'split'
-    const layoutGrid = ({
-      stack: "grid-template-columns:minmax(0,1fr);grid-template-areas:'header' 'username' 'info' 'footer';",
-      split: "grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-areas:'header header' 'username info' 'footer footer';",
-      ticket: "grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:'header header' 'username username' 'info info' 'footer footer';",
-      editorial: "grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:'header header' 'info username' 'footer footer';",
-      'double-frame': "grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-areas:'header header' 'username info' 'footer footer';",
-      arabesque: "grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-areas:'header header' 'username info' 'footer footer';",
-      guilloche: "grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-areas:'header header' 'username info' 'footer footer';",
-      deco: "grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-areas:'header header' 'username info' 'footer footer';",
-    } as Record<string,string>)[layout]
-    const layoutDecoration = ({
-      ticket: '<div style="position:absolute;top:0;bottom:0;right:13px;border-right:1px dashed currentColor;opacity:.45;pointer-events:none"></div><div style="position:absolute;top:50%;right:-9px;width:18px;height:18px;border-radius:50%;background:#fff;transform:translateY(-50%);box-shadow:0 0 0 1px #9ca3af"></div>',
-      'double-frame': '<div style="position:absolute;inset:5px;border:1px solid currentColor;opacity:.42;pointer-events:none"></div><div style="position:absolute;inset:10px;border:1px solid currentColor;opacity:.22;pointer-events:none"></div>',
-      arabesque: '<div style="position:absolute;inset:5px;border:2px double currentColor;opacity:.38;pointer-events:none;background:repeating-linear-gradient(45deg,transparent 0 9px,currentColor 10px 11px,transparent 12px 20px);mask-image:linear-gradient(#000,transparent 22%,transparent 78%,#000)"></div>',
-      guilloche: '<div style="position:absolute;inset:0;opacity:.13;pointer-events:none;background:repeating-radial-gradient(ellipse at center,transparent 0 5px,currentColor 6px 7px,transparent 8px 12px)"></div>',
-      deco: '<div style="position:absolute;inset:7px;border:1px solid currentColor;opacity:.4;pointer-events:none;clip-path:polygon(0 0,22% 0,22% 2%,78% 2%,78% 0,100% 0,100% 100%,78% 100%,78% 98%,22% 98%,22% 100%,0 100%)"></div>',
-      editorial: '<div style="position:absolute;top:0;left:0;width:7px;height:100%;background:currentColor;opacity:.16;pointer-events:none"></div>',
-      split: '<div style="position:absolute;top:12px;bottom:12px;left:50%;border-left:1px solid currentColor;opacity:.13;pointer-events:none"></div>',
-      stack: '<div style="position:absolute;top:0;right:0;left:0;height:5px;background:currentColor;opacity:.18;pointer-events:none"></div>',
-    } as Record<string,string>)[layout]
 
     let shadow = card.cardStyle === 'plain' ? 'none' : '0 10px 30px rgba(0,0,0,0.3)'
     let border = card.cardStyle === 'plain' ? '1px solid #d1d5db' : card.borderWidth + 'px ' + card.borderStyle + ' ' + c.border
@@ -1013,8 +980,7 @@ const fontFamilies: any = {
       : fontFamilies.default
 
     const cardHTML = `
-      <div style="position: relative; overflow: hidden; display: grid; ${layoutGrid} align-items: start; gap: 8px; background: ${bg}; ${getCardBackgroundImage(card) ? 'background-image: ' + getCardBackgroundImage(card) + '; background-size:cover; background-position:center;' : ''} border-radius: ${shapeStyle.borderRadius}; aspect-ratio: ${shapeStyle.aspectRatio}; border: ${border}; padding: 12px; width: 100%; box-sizing: border-box; color: ${c.text}; margin: 0; break-inside: avoid; page-break-inside: avoid; box-shadow: ${shadow}; font-family: ${fontFamily};">
-            ${layoutDecoration}
+      <div style="position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); grid-template-areas: 'header header' 'username info' 'footer footer'; align-items: start; gap: 8px; background: ${bg}; ${getCardBackgroundImage(card) ? 'background-image: ' + getCardBackgroundImage(card) + '; background-size:cover; background-position:center;' : ''} border-radius: ${shapeStyle.borderRadius}; aspect-ratio: ${shapeStyle.aspectRatio}; border: ${border}; padding: 12px; width: 100%; box-sizing: border-box; color: ${c.text}; margin: 0; break-inside: avoid; page-break-inside: avoid; box-shadow: ${shadow}; font-family: ${fontFamily};">
             ${card.cardStyle !== 'plain' ? `<div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%) rotate(-25deg); width:95%; text-align:center; font-size:16px; line-height:1.8; font-weight:900; color:${c.accent}; opacity:0.12; pointer-events:none; z-index:0;">جساس نت كرت<br>JASSAS NET CARD</div>` : ''}
         <div style="grid-area:header; display:flex; justify-content:space-between; align-items:center; position:relative; z-index:1; min-width:0; margin-bottom:0;">
           <div style="flex:1; background:${c.panelAlt}; border-radius:12px; padding:10px 15px; text-align:center; border:${card.cardStyle === 'plain' ? '0' : card.borderWidth + 'px ' + card.borderStyle + ' ' + card.borderColor}; margin-right:${card.qrEnabled || card.rechargeText ? '10px' : '0'}; box-shadow:${card.cardStyle === 'plain' ? 'none' : 'inset 0 2px 10px rgba(0,0,0,0.2)'};">
@@ -1373,21 +1339,25 @@ const fontFamilies: any = {
           <section id="studio-section-templates" aria-label="مكتبة قوالب التصميم" style={{ margin: '18px 0 22px', padding: '14px', borderRadius: '16px', background: 'rgba(15,23,42,.42)', border: '1px solid rgba(214,173,85,.35)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', flexWrap: 'wrap', marginBottom: '5px' }}>
               <h3 style={{ margin: 0, color: '#f3d58a', fontSize: '16px', fontWeight: 800 }}>✦ مكتبة قوالب جساس</h3>
-              <span style={{ color: '#94a3b8', fontSize: '11px' }}>16 قالباً بأربعة أقسام</span>
+              <span style={{ color: '#94a3b8', fontSize: '11px' }}>قوالب جاهزة قابلة للتعديل</span>
             </div>
             <p style={{ margin: '0 0 12px', color: '#cbd5e1', fontSize: '12px', lineHeight: 1.7 }}>اختر نقطة بداية، ثم عدّل الألوان والخطوط والخانات بحرية. القالب يغيّر المظهر فقط ولا يغيّر بيانات الشبكة أو إعدادات إنشاء الكروت.</p>
-            <div role="tablist" aria-label="تصنيف القوالب" style={{ display: 'grid', gridTemplateColumns: 'repeat(2,minmax(0,1fr))', gap: '7px', marginBottom: '12px' }}>
-              {(['عادي مبسط', 'عادي فاخر', 'ملون مبسط', 'ملون فاخر'] as const).map((group) => (
-                <button key={group} type="button" role="tab" aria-selected={activeTemplateGroup === group}
-                  onClick={() => setActiveTemplateGroup(group)}
-                  style={{ minHeight: '38px', padding: '8px 6px', borderRadius: '10px', border: activeTemplateGroup === group ? '1px solid #d6ad55' : '1px solid rgba(148,163,184,.25)', background: activeTemplateGroup === group ? 'rgba(214,173,85,.16)' : 'rgba(15,23,42,.5)', color: activeTemplateGroup === group ? '#f7d77a' : '#cbd5e1', fontSize: '11px', fontWeight: 800, cursor: 'pointer' }}>
-                  {group}
-                </button>
-              ))}
-            </div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2,minmax(0,1fr))', gap: '8px' }}>
-              {CARD_DESIGN_TEMPLATES.filter((template) => template.group === activeTemplateGroup).map((template) => {
+              {CARD_DESIGN_TEMPLATES.map((template) => {
                 const selected = activeDesignTemplate === template.id
+                const swatch = template.id === 'classic-clean'
+                  ? 'linear-gradient(135deg,#fff,#e5e7eb)'
+                  : template.id === 'sky-minimal'
+                    ? 'linear-gradient(135deg,#fff,#bfdbfe,#2563eb)'
+                    : template.id === 'emerald-gold'
+                      ? 'linear-gradient(135deg,#134e4a,#65a30d,#facc15)'
+                      : template.id === 'purple-silver'
+                        ? 'linear-gradient(135deg,#312e81,#8b5cf6,#cbd5e1)'
+                        : template.id === 'midnight-gold'
+                          ? 'linear-gradient(135deg,#020617,#1e293b,#facc15)'
+                          : template.id === 'royal-luxury'
+                            ? 'linear-gradient(135deg,#071b3a,#123f78,#d6ad55)'
+                            : 'linear-gradient(135deg,#1e3c72,#2a5298,#d4af37)'
                 return (
                   <button key={template.id} type="button" aria-pressed={selected}
                     onClick={() => {
@@ -1397,7 +1367,6 @@ const fontFamilies: any = {
                         colorScheme: template.colorScheme,
                         cardEffect: template.cardEffect,
                         cardShape: template.cardShape,
-                        layout: template.layout,
                         borderWidth: template.borderWidth,
                         borderColor: template.borderColor,
                         usernameColor: template.accent,
@@ -1412,9 +1381,8 @@ const fontFamilies: any = {
                       setActiveField('cardStyle')
                     }}
                     style={{ display: 'flex', alignItems: 'center', gap: '9px', minWidth: 0, minHeight: '64px', padding: '9px', textAlign: 'right', borderRadius: '12px', border: selected ? '2px solid #f7d77a' : '1px solid rgba(148,163,184,.28)', background: selected ? 'rgba(37,99,235,.2)' : 'rgba(15,23,42,.58)', color: '#f8fafc', cursor: 'pointer' }}>
-                    <span aria-hidden="true" style={{ width: '32px', height: '32px', flex: '0 0 32px', borderRadius: '9px', background: template.swatch, border: '1px solid rgba(255,255,255,.35)' }} />
+                    <span aria-hidden="true" style={{ width: '32px', height: '32px', flex: '0 0 32px', borderRadius: '9px', background: swatch, border: '1px solid rgba(255,255,255,.35)' }} />
                     <span style={{ display: 'flex', flexDirection: 'column', gap: '3px', minWidth: 0 }}>
-                      <small style={{ color: '#d6ad55', fontSize: '9px', fontWeight: 800 }}>{template.group}</small>
                       <strong style={{ fontSize: '12px', lineHeight: 1.4 }}>{template.name}</strong>
                       <small style={{ color: '#cbd5e1', fontSize: '10px', lineHeight: 1.4 }}>{template.note}</small>
                     </span>
