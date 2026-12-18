@@ -155,6 +155,14 @@ const CARD_DESIGN_TEMPLATES = [
   { id: 'plain-architect', name: 'هندسة جساس', note: 'عادي فاخر · تقسيم معماري وخطوط دقيقة', category: 'plain-luxury', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: 'shadow', cardShape: 'rectangle', borderWidth: 2, borderColor: '#374151', accent: '#111827', textColor: '#111827', fontFamily: 'kufi' },
   { id: 'plain-black-band', name: 'الشريط الأسود', note: 'عادي فاخر · اسم الشبكة بحبر أبيض فوق شريط أسود', category: 'plain-luxury', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: 'plain', cardShape: 'rectangle', borderWidth: 2, borderColor: '#111827', accent: '#111827', textColor: '#111827', fontFamily: 'kufi', textStyles: { network: { color: '#ffffff', background: '#111827' } } },
   { id: 'plain-editorial', name: 'تحرير صحفي', note: 'عادي فاخر · عنوان قوي ومساحات بيضاء وخطوط فاصلة', category: 'plain-luxury', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: 'shadow', cardShape: 'rectangle', borderWidth: 2, borderColor: '#111827', accent: '#111827', textColor: '#111827', fontFamily: 'serif' },
+  { id: 'plain-ticket-grid', name: 'قسيمة الشبكة', note: 'عادي مبسط · تقسيم واضح لرقم الدخول وبيانات الباقة', category: 'plain-simple', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: 'plain', cardShape: 'rectangle', borderWidth: 2, borderColor: '#111827', accent: '#111827', textColor: '#111827', fontFamily: 'sans' },
+  { id: 'plain-serial-strip', name: 'الرقم المتسلسل', note: 'عادي مبسط · رقم بارز مع شريط قص وفصل واضح', category: 'plain-simple', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: 'plain', cardShape: 'rectangle', borderWidth: 2, borderColor: '#111827', accent: '#111827', textColor: '#111827', fontFamily: 'mono' },
+  { id: 'plain-artdeco', name: 'آرت ديكو', note: 'عادي فاخر · هندسة متناظرة وزوايا محفورة أحادية', category: 'plain-luxury', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: '3d', cardShape: 'rectangle', borderWidth: 3, borderColor: '#111827', accent: '#111827', textColor: '#111827', fontFamily: 'kufi' },
+  { id: 'plain-mosaic', name: 'فسيفساء الحبر', note: 'عادي فاخر · زخرفة هندسية دقيقة دون استهلاك ألوان', category: 'plain-luxury', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: 'shadow', cardShape: 'rectangle', borderWidth: 2, borderColor: '#111827', accent: '#111827', textColor: '#111827', fontFamily: 'naskh' },
+  { id: 'color-cyan-wave', name: 'موجة سماوية', note: 'ملون مبسط · تدرج بحري هادئ ومساحة قراءة نظيفة', category: 'color-simple', cardStyle: 'three-color', colorScheme: 'blue-green', cardEffect: 'gradient', cardShape: 'rectangle', borderWidth: 2, borderColor: '#67e8f9', accent: '#67e8f9', textColor: '#ffffff', fontFamily: 'sans' },
+  { id: 'color-sunset-minimal', name: 'غروب مرجاني', note: 'ملون مبسط · مرجاني وبرتقالي مع تباين واضح', category: 'color-simple', cardStyle: 'three-color', colorScheme: 'firestorm', cardEffect: 'gradient', cardShape: 'rectangle', borderWidth: 2, borderColor: '#fdba74', accent: '#fed7aa', textColor: '#ffffff', fontFamily: 'arabic' },
+  { id: 'color-prism', name: 'منشور كريستالي', note: 'ملون فاخر · أوجه زجاجية متداخلة ولمعان متزن', category: 'color-luxury', cardStyle: 'colored', colorScheme: 'neon-spectrum', cardEffect: '3d', cardShape: 'rectangle', borderWidth: 3, borderColor: '#a5f3fc', accent: '#a5f3fc', textColor: '#ffffff', fontFamily: 'kufi' },
+  { id: 'color-royal-emblem', name: 'شعار جساس الملكي', note: 'ملون فاخر · إطار ملكي وشريط هوية أزرق وذهبي', category: 'color-luxury', cardStyle: 'colored', colorScheme: 'blue-gold', cardEffect: '3d', cardShape: 'rectangle', borderWidth: 3, borderColor: '#f7d77a', accent: '#f7d77a', textColor: '#fffaf0', fontFamily: 'kufi' },
 ] as const
 
 const getTemplateCategoryLabel = (category: unknown) => {
@@ -1780,6 +1788,14 @@ const fontFamilies: any = {
                   'plain-black-band': 'linear-gradient(180deg,#111827 0 38%,#fff 38% 100%)',
                   'plain-editorial': 'linear-gradient(180deg,#fff 0 30%,#111827 30% 32%,#fff 32% 100%)',
                   'color-cobalt-band': 'linear-gradient(180deg,#071b3a 0 38%,#2457a6 38% 72%,#d6ad55 72% 100%)',
+                   'plain-ticket-grid': 'linear-gradient(90deg,#111827 0 2%,#fff 2% 98%,#111827 98%),repeating-linear-gradient(0deg,#fff 0 18px,#d1d5db 19px 20px)',
+                   'plain-serial-strip': 'linear-gradient(180deg,#fff 0 58%,#111827 58% 62%,#fff 62% 100%)',
+                   'plain-artdeco': 'repeating-linear-gradient(45deg,#fff 0 12px,#e5e7eb 12px 13px,#fff 13px 24px)',
+                   'plain-mosaic': 'repeating-conic-gradient(#fff 0 25%,#e5e7eb 0 50%) 0 / 18px 18px',
+                   'color-cyan-wave': 'linear-gradient(145deg,#082f49 0%,#0891b2 55%,#67e8f9 100%)',
+                   'color-sunset-minimal': 'linear-gradient(135deg,#7c2d12 0%,#ea580c 52%,#fb7185 100%)',
+                   'color-prism': 'linear-gradient(125deg,#172554 0%,#6d28d9 38%,#0891b2 72%,#a5f3fc 100%)',
+                   'color-royal-emblem': 'linear-gradient(135deg,#061b3b 0%,#174b86 58%,#d6ad55 100%)',
                 }
                 return (
                   <button key={template.id} type="button" aria-pressed={selected}
