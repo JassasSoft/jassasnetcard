@@ -216,7 +216,9 @@ const normalizeTextStylesForCardStyle = (value: unknown, cardStyle: string) => {
   const raw = value && typeof value === 'object' && !Array.isArray(value) ? value as Record<string, any> : {}
   const safe = sanitizeTextStyles(value)
   return Object.fromEntries(Object.entries(safe).map(([key, config]) => {
+    // The login/card number is mandatory credential data and must never be hidden by a style preset.
     const source = raw[key] && typeof raw[key] === 'object' ? raw[key] : {}
+    if (key === 'username') config = { ...config, show: true }
     if (cardStyle === 'plain') {
       const networkBand = key === 'network' && source.background === '#111827'
       return [key, { ...config, color: networkBand ? '#ffffff' : '#111827', borderColor: '#9ca3af', background: networkBand ? '#111827' : config.background === 'transparent' ? 'transparent' : '#f3f4f6' }]
@@ -1096,7 +1098,7 @@ const fontFamilies: any = {
   const previewCard = {
     username: previewNumber,
     customMessage: formData.customMessage,
-    textStyles: formData.textStyles,
+    textStyles: { ...formData.textStyles, username: { ...formData.textStyles.username, show: true } },
     validity: formData.validity + ' ' + validityLabels[formData.validityType],
     userDuration: formData.userDuration + ' ' + validityLabels[formData.userDurationType],
     dataPackage: formData.dataPackage === 'unlimited' ? 'بدون حد' : formData.dataAmount + ' ' + formData.dataUnit,
@@ -1237,7 +1239,7 @@ const fontFamilies: any = {
         rechargeText: formData.rechargeText,
         specialOffer: formData.specialOffer,
         customMessage: formData.customMessage,
-        textStyles: normalizeTextStylesForCardStyle(formData.textStyles, formData.cardStyle),
+        textStyles: { ...normalizeTextStylesForCardStyle(formData.textStyles, formData.cardStyle), username: { ...normalizeTextStylesForCardStyle(formData.textStyles, formData.cardStyle).username, show: true } },
         cardBackgroundImage: formData.cardStyle === 'plain' ? '' : formData.cardBackgroundImage,
         cardStyle: formData.cardStyle,
         cardEffect: formData.cardStyle === 'plain' && !['plain', '3d', 'shadow'].includes(formData.cardEffect) ? 'plain' : formData.cardEffect,
@@ -1413,7 +1415,7 @@ const fontFamilies: any = {
         </div>
         <div style="grid-area:username; min-width:0; align-self:stretch; background: ${c.panel}; border-radius: 12px; padding: 10px 8px; margin:0; border: ${card.cardStyle === 'plain' ? '1px solid #d1d5db' : '2px dashed ' + c.accent}; text-align: center;">
           <div style="font-size: ${card.labelFontSize}px; color: ${card.labelColor}; margin-bottom: 5px;">${card.cardStyle === 'plain' ? 'رقم الكرت / بيانات الدخول' : '№ رقم الكرت / بيانات الدخول'}</div>
-          ${card.textStyles?.username?.show !== false ? `<div style="${getCardTextCss(card, 'username')}font-weight:bold;letter-spacing:3px;text-shadow:0 3px 10px rgba(0,0,0,0.5);">${escapeHtml(card.username)}</div>` : ''}
+          <div style="${getCardTextCss(card, 'username')}font-weight:bold;letter-spacing:3px;text-shadow:0 3px 10px rgba(0,0,0,0.5);">${escapeHtml(card.username)}</div>
         </div>
         <div style="grid-area:info; min-width:0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: ${card.infoFontSize}px;">
           <div style="background: ${c.panel}; padding: 8px; border-radius: 10px; text-align: center; border: 1px solid ${c.accent};">
@@ -1553,7 +1555,7 @@ const fontFamilies: any = {
               </section>
               <section className="jassas-card-login" style={{ gridArea: 'username', minWidth: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center', position: 'relative', zIndex: 1, padding: '6px 10px', textAlign: 'center' }}>
                 <small>رقم الكرت / اسم المستخدم</small>
-                {previewCard.textStyles?.username?.show !== false && <strong style={getCardTextStyle(previewCard, 'username')}>{previewCard.username}</strong>}
+                <strong style={getCardTextStyle(previewCard, 'username')}>{previewCard.username}</strong>
               </section>
               <header className="jassas-card-network" style={{ gridArea: 'network', minWidth: 0, position: 'relative', zIndex: 1, display: 'flex', flexDirection: 'row', alignItems: 'stretch', gap: '8px', textAlign: 'center', padding: '5px', background: previewCard.cardStyle === 'plain' ? '#111827' : previewCard.colors.panelAlt, color: previewCard.cardStyle === 'plain' ? '#fff' : previewCard.colors.text, borderRadius: '10px' }}>
                 {previewCard.qrEnabled && <div className="jassas-card-qr"><QRCode cardNumber={previewCard.username} size={Math.min(76, Math.max(48, Number(previewCard.qrSize) || 55))} /></div>}
