@@ -1395,7 +1395,7 @@ const fontFamilies: any = {
       : fontFamilies.default
 
     const cardHTML = `
-      <div style="position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: 'header' 'username' 'info' 'footer'; grid-auto-rows: auto; align-items: stretch; gap: 6px; background: ${bg}; ${getCardBackgroundImage(card) ? 'background-image: ' + getCardBackgroundImage(card) + '; background-size:cover; background-position:center;' : ''} border-radius: ${shapeStyle.borderRadius}; aspect-ratio: ${shapeStyle.aspectRatio}; border: ${border}; padding: 12px; width: 100%; box-sizing: border-box; color: ${c.text}; margin: 0; break-inside: avoid; page-break-inside: avoid; box-shadow: ${shadow}; font-family: ${fontFamily};">
+      <div style="position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); grid-template-rows: auto minmax(0, 1fr); grid-template-areas: 'header header' 'info username'; grid-auto-rows: minmax(0, 1fr); align-items: stretch; gap: 6px; background: ${bg}; ${getCardBackgroundImage(card) ? 'background-image: ' + getCardBackgroundImage(card) + '; background-size:cover; background-position:center;' : ''} border-radius: ${shapeStyle.borderRadius}; aspect-ratio: ${shapeStyle.aspectRatio}; border: ${border}; padding: 12px; width: 100%; box-sizing: border-box; color: ${c.text}; margin: 0; break-inside: avoid; page-break-inside: avoid; box-shadow: ${shadow}; font-family: ${fontFamily};">
             ${card.cardStyle !== 'plain' ? `<div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%) rotate(-25deg); width:95%; text-align:center; font-size:16px; line-height:1.8; font-weight:900; color:${c.accent}; opacity:0.12; pointer-events:none; z-index:0;">جساس نت كرت<br>JASSAS NET CARD</div>` : ''}
         <div style="grid-area:header; display:flex; justify-content:space-between; align-items:center; position:relative; z-index:1; min-width:0; margin-bottom:0;">
           <div style="flex:1; background:${c.panelAlt}; border-radius:12px; padding:10px 15px; text-align:center; border:${card.cardStyle === 'plain' ? '0' : card.borderWidth + 'px ' + card.borderStyle + ' ' + card.borderColor}; margin-right:${card.qrEnabled || card.rechargeText ? '10px' : '0'}; box-shadow:${card.cardStyle === 'plain' ? 'none' : 'inset 0 2px 10px rgba(0,0,0,0.2)'};">
@@ -1539,13 +1539,10 @@ const fontFamilies: any = {
             </div>
           </div>
           <div style={{ display: 'flex', justifyContent: 'center' }}>
-            <div className="print-cards-preview-card studio-preview-card jassas-card-face" data-card-shape={previewCard.cardShape} data-card-style={previewCard.cardStyle} data-template-id={activeDesignTemplate} style={{ ...getCardStyle(previewCard, activeField !== ''), maxWidth: previewCard.cardShape === 'square' ? '360px' : '560px', width: '100%', aspectRatio: previewCard.cardShape === 'square' ? '1 / 1' : '1.78 / 1', height: 'auto', maxHeight: 'none', minHeight: 0, boxSizing: 'border-box', position: 'relative', overflow: 'hidden', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gridTemplateRows: 'auto auto minmax(0, 1fr)', gridTemplateAreas: '"network" "username" "details"', alignItems: 'stretch', gap: '8px', padding: 'clamp(10px, 2.2vw, 16px)' }}>
+            <div className="print-cards-preview-card studio-preview-card jassas-card-face" data-card-shape={previewCard.cardShape} data-card-style={previewCard.cardStyle} data-template-id={activeDesignTemplate} style={{ ...getCardStyle(previewCard, activeField !== ''), maxWidth: previewCard.cardShape === 'square' ? '360px' : '560px', width: '100%', aspectRatio: previewCard.cardShape === 'square' ? '1 / 1' : '1.78 / 1', height: 'auto', maxHeight: 'none', minHeight: 0, boxSizing: 'border-box', position: 'relative', overflow: 'hidden', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1.15fr)', gridTemplateRows: 'auto minmax(0, 1fr)', gridTemplateAreas: '"network network" "details username"', alignItems: 'stretch', gap: '8px', padding: 'clamp(10px, 2.2vw, 16px)' }}>
               {previewCard.cardStyle !== 'plain' && <div aria-hidden="true" className="jassas-card-watermark">JASSAS NET CARD</div>}
               <section className="jassas-card-details" style={{ gridArea: 'details', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '7px', position: 'relative', zIndex: 1 }}>
-                <div className="jassas-card-qr-row">
-                  {previewCard.qrEnabled && <div className="jassas-card-qr"><QRCode cardNumber={previewCard.username} size={Math.min(76, Math.max(48, Number(previewCard.qrSize) || 55))} /></div>}
-                  {previewCard.rechargeText && previewCard.textStyles?.recharge?.show !== false && <div className="jassas-card-recharge" style={getCardTextStyle(previewCard, 'recharge')}>⚡ {previewCard.rechargeText}</div>}
-                </div>
+                {previewCard.rechargeText && previewCard.textStyles?.recharge?.show !== false && <div className="jassas-card-recharge" style={getCardTextStyle(previewCard, 'recharge')}>⚡ {previewCard.rechargeText}</div>}
                 <div className="jassas-card-info-grid">
                   <div className="jassas-card-info-cell"><small>◷ الصلاحية</small>{previewCard.textStyles?.validity?.show !== false && <strong style={getCardTextStyle(previewCard, 'validity')}>{previewCard.validity}</strong>}</div>
                   <div className="jassas-card-info-cell"><small>▦ السعة</small>{previewCard.textStyles?.data?.show !== false && <strong style={getCardTextStyle(previewCard, 'data')}>{previewCard.dataPackage}</strong>}</div>
@@ -1558,12 +1555,14 @@ const fontFamilies: any = {
                 <small>رقم الكرت / اسم المستخدم</small>
                 {previewCard.textStyles?.username?.show !== false && <strong style={getCardTextStyle(previewCard, 'username')}>{previewCard.username}</strong>}
               </section>
-              <header className="jassas-card-network" style={{ gridArea: 'network', minWidth: 0, position: 'relative', zIndex: 1, textAlign: 'center', padding: '9px 12px' }}>
-                <small style={{ color: previewCard.labelColor }}>◎ الشبكة</small>
-                {previewCard.textStyles?.network?.show !== false && <strong style={getCardTextStyle(previewCard, 'network')}>{previewCard.network}</strong>}
-                {previewCard.specialOffer && previewCard.textStyles?.offer?.show !== false && <span className="jassas-card-offer" style={getCardTextStyle(previewCard, 'offer')}>✦ {previewCard.specialOffer}</span>}
-                {previewCard.customMessage && previewCard.textStyles?.customMessage?.show !== false && <span className="jassas-card-custom" style={getCardTextStyle(previewCard, 'customMessage')}>{previewCard.customMessage}</span>}
-                {previewCard.textStyles?.warning?.show !== false && <span className="jassas-card-warning" style={getCardTextStyle(previewCard, 'warning')}>احتفظ بهذا الكرت بعد التسجيل لاستكمال المدة والاستفادة من الباقة كاملة</span>}
+              <header className="jassas-card-network" style={{ gridArea: 'network', minWidth: 0, position: 'relative', zIndex: 1, display: 'flex', flexDirection: 'row', alignItems: 'stretch', gap: '8px', textAlign: 'center', padding: '5px', background: previewCard.cardStyle === 'plain' ? '#111827' : previewCard.colors.panelAlt, color: previewCard.cardStyle === 'plain' ? '#fff' : previewCard.colors.text, borderRadius: '10px' }}>
+                {previewCard.qrEnabled && <div className="jassas-card-qr"><QRCode cardNumber={previewCard.username} size={Math.min(76, Math.max(48, Number(previewCard.qrSize) || 55))} /></div>}
+                <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', gap: '3px' }}>
+                  <small style={{ color: previewCard.cardStyle === 'plain' ? '#fff' : previewCard.labelColor }}>◎ الشبكة</small>
+                  {previewCard.textStyles?.network?.show !== false && <strong style={{ ...getCardTextStyle(previewCard, 'network'), color: previewCard.cardStyle === 'plain' ? '#fff' : previewCard.colors.text }}>{previewCard.network}</strong>}
+                  {previewCard.specialOffer && previewCard.textStyles?.offer?.show !== false && <span className="jassas-card-offer" style={getCardTextStyle(previewCard, 'offer')}>✦ {previewCard.specialOffer}</span>}
+                  {previewCard.customMessage && previewCard.textStyles?.customMessage?.show !== false && <span className="jassas-card-custom" style={getCardTextStyle(previewCard, 'customMessage')}>{previewCard.customMessage}</span>}
+                </div>
               </header>
             </div>
           </div>
