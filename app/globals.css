@@ -8739,3 +8739,111 @@ html[data-auth-theme="dark"] .print-cards-shell .jassas-template-category-count 
     min-height: 50px !important;
   }
 }
+
+
+/* JASSAS TEMPLATE LIBRARY REFRESH — distinct silhouettes + readable monochrome previews */
+.print-cards-shell .jassas-template-art[data-category^="plain-"] .jassas-template-art-inner {
+  color:#111827 !important;
+  background:rgba(255,255,255,.88);
+  border:1px solid #111827;
+  text-shadow:none;
+  box-shadow:none;
+}
+.print-cards-shell .jassas-template-art[data-category^="plain-"] .jassas-template-art-inner b,
+.print-cards-shell .jassas-template-art[data-category^="plain-"] .jassas-template-art-inner small { color:#374151; }
+.print-cards-shell .jassas-template-art[data-category^="plain-"] .jassas-template-art-inner strong {
+  color:#fff;
+  background:#111827;
+  padding:2px 7px;
+  border-radius:2px;
+  text-shadow:none;
+}
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="plain-ticket-grid"]::after {
+  background:repeating-linear-gradient(0deg,transparent 0 18px,rgba(17,24,39,.18) 18px 19px),linear-gradient(90deg,transparent 0 68%,rgba(17,24,39,.16) 68.2% 68.8%,transparent 69%);
+}
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="plain-serial-strip"]::after {
+  background:linear-gradient(180deg,transparent 0 56%,rgba(17,24,39,.95) 56% 59%,transparent 59.5%),repeating-linear-gradient(90deg,transparent 0 13px,rgba(17,24,39,.2) 13px 14px);
+}
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="plain-artdeco"]::before {
+  inset:7px;border:3px double #111827;border-radius:0;
+  box-shadow:inset 0 0 0 5px #fff,inset 0 0 0 6px #111827;
+}
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="plain-artdeco"]::after {
+  background:linear-gradient(135deg,transparent 0 12%,rgba(17,24,39,.7) 12.2% 12.8%,transparent 13%),linear-gradient(225deg,transparent 0 12%,rgba(17,24,39,.7) 12.2% 12.8%,transparent 13%);
+}
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="plain-mosaic"]::after {
+  background:repeating-linear-gradient(45deg,transparent 0 9px,rgba(17,24,39,.16) 9px 10px),repeating-linear-gradient(-45deg,transparent 0 9px,rgba(17,24,39,.12) 9px 10px);
+}
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="color-cyan-wave"]::after {
+  background:radial-gradient(ellipse at 100% 100%,rgba(103,232,249,.55) 0 18%,transparent 19%),linear-gradient(155deg,transparent 0 56%,rgba(255,255,255,.2) 56.5% 58%,transparent 58.5%);
+}
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="color-sunset-minimal"]::after {
+  background:radial-gradient(ellipse at 100% 0,rgba(255,237,213,.3) 0 24%,transparent 25%),linear-gradient(145deg,transparent 0 64%,rgba(255,255,255,.2) 64.5% 66%,transparent 66.5%);
+}
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="color-prism"]::after {
+  background:linear-gradient(135deg,transparent 0 25%,rgba(255,255,255,.25) 25.5% 26%,transparent 26.5% 50%,rgba(165,243,252,.25) 50.5% 51%,transparent 51.5% 75%,rgba(216,180,254,.2) 75.5% 76%,transparent 76.5%);
+}
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="color-royal-emblem"]::before {
+  inset:7px;border:2px solid #f7d77a;
+  box-shadow:inset 0 0 0 4px rgba(247,215,122,.2),0 0 14px rgba(247,215,122,.22);
+}
+:is(.jassas-template-art,.jassas-card-face)[data-template-id="color-royal-emblem"]::after {
+  background:radial-gradient(circle at 50% 12%,rgba(247,215,122,.38) 0 8%,transparent 8.5%),linear-gradient(180deg,transparent 0 24%,rgba(247,215,122,.24) 24.5% 25.5%,transparent 26%);
+}
+/* Layout identities for the new voucher families */
+.print-cards-shell .studio-preview-card[data-template-id="plain-ticket-grid"] {
+  grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr) !important;
+  grid-template-rows:minmax(0,1fr) auto !important;
+  grid-template-areas:"details username" "network network" !important;
+}
+.print-cards-shell .studio-preview-card[data-template-id="plain-ticket-grid"] > .jassas-card-login {
+  grid-area:username !important;border:2px dashed #111827 !important;border-radius:3px !important;background:#fff !important;
+}
+.print-cards-shell .studio-preview-card[data-template-id="plain-serial-strip"] {
+  grid-template-columns:minmax(0,1fr) !important;
+  grid-template-rows:auto minmax(0,1fr) auto !important;
+  grid-template-areas:"network" "username" "details" !important;
+}
+.print-cards-shell .studio-preview-card[data-template-id="plain-serial-strip"] > .jassas-card-login {
+  grid-area:username !important;border:2px solid #111827 !important;border-radius:2px !important;background:linear-gradient(180deg,#fff 0 72%,#f3f4f6 72%) !important;
+}
+.print-cards-shell .studio-preview-card[data-template-id="plain-artdeco"],
+.print-cards-shell .studio-preview-card[data-template-id="plain-mosaic"] {
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;
+  grid-template-rows:auto minmax(0,1fr) !important;
+  grid-template-areas:"network network" "username details" !important;
+}
+.print-cards-shell .studio-preview-card[data-template-id="plain-artdeco"] > .jassas-card-login,
+.print-cards-shell .studio-preview-card[data-template-id="plain-mosaic"] > .jassas-card-login {
+  grid-area:username !important;border:3px double #111827 !important;border-radius:0 !important;background:#fff !important;
+}
+.print-cards-shell .studio-preview-card[data-template-id="color-cyan-wave"],
+.print-cards-shell .studio-preview-card[data-template-id="color-sunset-minimal"] {
+  grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr) !important;
+  grid-template-rows:auto minmax(0,1fr) !important;
+  grid-template-areas:"network network" "details username" !important;
+}
+.print-cards-shell .studio-preview-card[data-template-id="color-cyan-wave"] > .jassas-card-login {
+  grid-area:username !important;border:1px solid #a5f3fc !important;background:rgba(8,47,73,.78) !important;
+}
+.print-cards-shell .studio-preview-card[data-template-id="color-sunset-minimal"] > .jassas-card-login {
+  grid-area:username !important;border:1px solid #fed7aa !important;background:rgba(124,45,18,.72) !important;
+}
+.print-cards-shell .studio-preview-card[data-template-id="color-prism"],
+.print-cards-shell .studio-preview-card[data-template-id="color-royal-emblem"] {
+  grid-template-columns:minmax(0,1fr) !important;
+  grid-template-rows:auto minmax(0,1fr) auto !important;
+  grid-template-areas:"network" "username" "details" !important;
+}
+.print-cards-shell .studio-preview-card[data-template-id="color-prism"] > .jassas-card-login,
+.print-cards-shell .studio-preview-card[data-template-id="color-royal-emblem"] > .jassas-card-login {
+  grid-area:username !important;border:2px solid rgba(255,255,255,.75) !important;background:rgba(15,23,42,.48) !important;
+}
+@media (max-width:520px) {
+  .print-cards-shell .studio-preview-card[data-template-id="plain-serial-strip"],
+  .print-cards-shell .studio-preview-card[data-template-id="color-prism"],
+  .print-cards-shell .studio-preview-card[data-template-id="color-royal-emblem"] {
+    grid-template-columns:minmax(0,1fr) !important;
+    grid-template-rows:auto minmax(0,1fr) auto !important;
+  }
+}
