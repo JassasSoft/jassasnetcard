@@ -8847,3 +8847,104 @@ html[data-auth-theme="dark"] .print-cards-shell .jassas-template-category-count 
     grid-template-rows:auto minmax(0,1fr) auto !important;
   }
 }
+
+
+/* JASSAS TEMPLATE ENGINE — layout families are structural, not palette-only.
+   Keep this block last so it wins over legacy template experiments. */
+.print-cards-shell .studio-preview-card[data-template-id="plain-ticket-grid"],
+.print-cards-shell .studio-preview-card[data-template-id="plain-artdeco"],
+.print-cards-shell .studio-preview-card[data-template-id="plain-mosaic"],
+.print-cards-shell .studio-preview-card[data-template-id="color-prism"],
+.print-cards-shell .studio-preview-card[data-template-id="color-royal-emblem"] {
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;
+  grid-template-rows:auto minmax(0,1fr) !important;
+  grid-template-areas:"network network" "username details" !important;
+}
+.print-cards-shell .studio-preview-card[data-template-id="plain-serial-strip"],
+.print-cards-shell .studio-preview-card[data-template-id="color-cyan-wave"],
+.print-cards-shell .studio-preview-card[data-template-id="color-sunset-minimal"],
+.print-cards-shell .studio-preview-card[data-template-id="plain-black-band"],
+.print-cards-shell .studio-preview-card[data-template-id="color-cobalt-band"] {
+  grid-template-columns:minmax(0,1fr) !important;
+  grid-template-rows:auto minmax(0,1fr) auto !important;
+  grid-template-areas:"network" "username" "details" !important;
+}
+.print-cards-shell .studio-preview-card[data-template-id="plain-editorial"],
+.print-cards-shell .studio-preview-card[data-template-id="plain-ledger"],
+.print-cards-shell .studio-preview-card[data-template-id="plain-blueprint"],
+.print-cards-shell .studio-preview-card[data-template-id="color-royal"],
+.print-cards-shell .studio-preview-card[data-template-id="color-sapphire"],
+.print-cards-shell .studio-preview-card[data-template-id="color-ocean"] {
+  grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr) !important;
+  grid-template-rows:minmax(0,1fr) auto !important;
+  grid-template-areas:"details username" "network network" !important;
+}
+.print-cards-shell .studio-preview-card[data-template-id="plain-ticket-grid"] .jassas-card-login,
+.print-cards-shell .studio-preview-card[data-template-id="plain-serial-strip"] .jassas-card-login,
+.print-cards-shell .studio-preview-card[data-template-id="plain-artdeco"] .jassas-card-login,
+.print-cards-shell .studio-preview-card[data-template-id="plain-mosaic"] .jassas-card-login {
+  background:#fff !important;
+  color:#111827 !important;
+  border:2px solid #111827 !important;
+  border-radius:2px !important;
+  box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 4px #111827 !important;
+}
+.print-cards-shell .studio-preview-card[data-template-id="plain-serial-strip"] .jassas-card-login strong,
+.print-cards-shell .studio-preview-card[data-template-id="plain-ticket-grid"] .jassas-card-login strong {
+  display:block;
+  color:#fff !important;
+  background:#111827 !important;
+  padding:5px 7px;
+  letter-spacing:2px;
+}
+.print-cards-shell .studio-preview-card[data-template-id="color-cyan-wave"] .jassas-card-login,
+.print-cards-shell .studio-preview-card[data-template-id="color-sunset-minimal"] .jassas-card-login,
+.print-cards-shell .studio-preview-card[data-template-id="color-prism"] .jassas-card-login,
+.print-cards-shell .studio-preview-card[data-template-id="color-royal-emblem"] .jassas-card-login {
+  background:rgba(3,18,40,.58) !important;
+  color:#fff !important;
+  border:2px solid rgba(255,255,255,.82) !important;
+  border-radius:4px !important;
+  box-shadow:0 8px 24px rgba(0,0,0,.22),inset 0 0 18px rgba(255,255,255,.08) !important;
+}
+.print-cards-shell .studio-preview-card[data-template-id="plain-artdeco"]::before,
+.print-cards-shell .studio-preview-card[data-template-id="plain-mosaic"]::before {
+  content:"";position:absolute;inset:7px;pointer-events:none;z-index:0;
+  border:3px double #111827;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 5px #111827;
+}
+.print-cards-shell .studio-preview-card[data-template-id="plain-artdeco"]::after {
+  content:"";position:absolute;inset:13px;pointer-events:none;z-index:0;
+  background:linear-gradient(135deg,transparent 0 13%,rgba(17,24,39,.22) 13.2% 13.8%,transparent 14%),linear-gradient(225deg,transparent 0 13%,rgba(17,24,39,.22) 13.2% 13.8%,transparent 14%);
+}
+.print-cards-shell .studio-preview-card[data-template-id="plain-mosaic"]::after {
+  content:"";position:absolute;inset:12px;pointer-events:none;z-index:0;
+  background:repeating-linear-gradient(45deg,transparent 0 8px,rgba(17,24,39,.09) 8px 9px),repeating-linear-gradient(-45deg,transparent 0 8px,rgba(17,24,39,.09) 8px 9px);
+}
+.print-cards-shell .studio-preview-card[data-template-id="plain-ticket-grid"]::before,
+.print-cards-shell .studio-preview-card[data-template-id="plain-serial-strip"]::before {
+  content:"";position:absolute;inset:8px;pointer-events:none;z-index:0;border:1px dashed #111827;
+}
+.print-cards-shell .studio-preview-card[data-template-id="color-prism"]::after {
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:linear-gradient(135deg,transparent 0 25%,rgba(255,255,255,.22) 25.5% 26%,transparent 26.5% 50%,rgba(165,243,252,.22) 50.5% 51%,transparent 51.5% 75%,rgba(216,180,254,.2) 75.5% 76%,transparent 76.5%);
+}
+.print-cards-shell .studio-preview-card[data-template-id="color-royal-emblem"]::before {
+  content:"";position:absolute;inset:7px;pointer-events:none;z-index:0;border:2px solid #f7d77a;
+  box-shadow:inset 0 0 0 4px rgba(247,215,122,.22);
+}
+.print-cards-shell .studio-preview-card[data-template-id="color-cyan-wave"]::after,
+.print-cards-shell .studio-preview-card[data-template-id="color-sunset-minimal"]::after {
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse at 100% 100%,rgba(255,255,255,.22) 0 18%,transparent 19%),linear-gradient(155deg,transparent 0 58%,rgba(255,255,255,.18) 58.5% 60%,transparent 60.5%);
+}
+/* Miniatures show the same layout families, so a template is distinguishable before applying it. */
+.jassas-template-art[data-template-id="plain-ticket-grid"] .jassas-template-art-inner,
+.jassas-template-art[data-template-id="plain-serial-strip"] .jassas-template-art-inner,
+.jassas-template-art[data-template-id="plain-artdeco"] .jassas-template-art-inner,
+.jassas-template-art[data-template-id="plain-mosaic"] .jassas-template-art-inner { color:#111827!important;background:#fff!important;border:2px solid #111827;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 4px #111827; }
+.jassas-template-art[data-template-id="plain-ticket-grid"] .jassas-template-art-inner strong,
+.jassas-template-art[data-template-id="plain-serial-strip"] .jassas-template-art-inner strong { color:#fff!important;background:#111827;padding:2px 6px; }
+.jassas-template-art[data-template-id="plain-artdeco"] { outline:3px double #111827;outline-offset:-5px; }
+.jassas-template-art[data-template-id="plain-mosaic"] { background-image:repeating-linear-gradient(45deg,#fff 0 7px,#d1d5db 7px 8px),repeating-linear-gradient(-45deg,transparent 0 7px,#e5e7eb 7px 8px)!important; }
+.jassas-template-art[data-template-id="color-prism"] { background-image:linear-gradient(135deg,transparent 0 25%,#ffffff55 25.5% 26%,transparent 26.5% 50%,#a5f3fc55 50.5% 51%,transparent 51.5%),linear-gradient(125deg,#172554,#6d28d9 38%,#0891b2 72%,#a5f3fc)!important; }
+.jassas-template-art[data-template-id="color-royal-emblem"] { outline:2px solid #f7d77a;outline-offset:-5px; }
