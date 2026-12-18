@@ -640,6 +640,7 @@ export default function PrintCardsPage() {
     const allowedFonts = Object.keys(fontFamilies)
     setFormData((current) => ({
       ...current,
+      templateId: String(templateId),
       cardStyle: resolvedCardStyle,
       colorScheme: isMonochromeCategory ? 'white-blue' : allowedSchemes.includes(design.colorScheme) ? design.colorScheme : current.colorScheme,
       cardEffect: isMonochromeCategory ? (['plain', '3d', 'shadow'].includes(design.cardEffect) ? design.cardEffect : resolvedCategory === 'plain-luxury' ? '3d' : 'plain') : allowedEffects.includes(design.cardEffect) ? design.cardEffect : current.cardEffect,
@@ -1235,6 +1236,7 @@ const fontFamilies: any = {
       usedNumbers.add(username)
       cards.push({
         id: 'JNC-' + Date.now() + '-' + i,
+        templateId: activeDesignTemplate,
         username: username,
         validity: formData.validity + ' ' + validityLabels[formData.validityType],
         dataPackage: formData.dataPackage === 'unlimited' ? 'بدون حد' : formData.dataAmount + ' ' + formData.dataUnit,
@@ -1403,9 +1405,16 @@ const fontFamilies: any = {
     const fontFamily = allowedFontFamilies.includes(card.fontFamily)
       ? card.fontFamily
       : fontFamilies.default
+    const templateId = String(card.templateId || printSettings.templateId || 'plain-paper')
+    const pdfLayout = (() => {
+      if (['plain-ticket-grid','plain-artdeco','plain-mosaic','color-prism','color-royal-emblem'].includes(templateId)) return { columns: 'minmax(0,1fr) minmax(0,1fr)', rows: 'auto minmax(0,1fr)', areas: "'header header' 'username info'" }
+      if (['plain-serial-strip','color-cyan-wave','color-sunset-minimal','plain-black-band','color-cobalt-band'].includes(templateId)) return { columns: 'minmax(0,1fr)', rows: 'auto minmax(0,1fr) auto', areas: "'header' 'username' 'info'" }
+      if (['plain-editorial','plain-ledger','plain-blueprint','color-royal','color-sapphire','color-ocean'].includes(templateId)) return { columns: 'minmax(0,1.3fr) minmax(0,.7fr)', rows: 'minmax(0,1fr) auto', areas: "'info username' 'header header'" }
+      return { columns: 'minmax(0,1fr) minmax(0,1.15fr)', rows: 'auto minmax(0,1fr)', areas: "'header header' 'info username'" }
+    })()
 
     const cardHTML = `
-      <div style="position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); grid-template-rows: auto minmax(0, 1fr); grid-template-areas: 'header header' 'info username'; grid-auto-rows: minmax(0, 1fr); align-items: stretch; gap: 6px; background: ${bg}; ${getCardBackgroundImage(card) ? 'background-image: ' + getCardBackgroundImage(card) + '; background-size:cover; background-position:center;' : ''} border-radius: ${shapeStyle.borderRadius}; aspect-ratio: ${shapeStyle.aspectRatio}; border: ${border}; padding: 12px; width: 100%; box-sizing: border-box; color: ${c.text}; margin: 0; break-inside: avoid; page-break-inside: avoid; box-shadow: ${shadow}; font-family: ${fontFamily};">
+      <div data-template-id="${escapeHtml(templateId)}" style="position: relative; overflow: hidden; display: grid; grid-template-columns: ${pdfLayout.columns}; grid-template-rows: ${pdfLayout.rows}; grid-template-areas: ${pdfLayout.areas}; grid-auto-rows: minmax(0, 1fr); align-items: stretch; gap: 6px; background: ${bg}; ${getCardBackgroundImage(card) ? 'background-image: ' + getCardBackgroundImage(card) + '; background-size:cover; background-position:center;' : ''} border-radius: ${shapeStyle.borderRadius}; aspect-ratio: ${shapeStyle.aspectRatio}; border: ${border}; padding: 12px; width: 100%; box-sizing: border-box; color: ${c.text}; margin: 0; break-inside: avoid; page-break-inside: avoid; box-shadow: ${shadow}; font-family: ${fontFamily};">
             ${card.cardStyle !== 'plain' ? `<div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%) rotate(-25deg); width:95%; text-align:center; font-size:16px; line-height:1.8; font-weight:900; color:${c.accent}; opacity:0.12; pointer-events:none; z-index:0;">جساس نت كرت<br>JASSAS NET CARD</div>` : ''}
         <div style="grid-area:header; display:flex; justify-content:space-between; align-items:center; position:relative; z-index:1; min-width:0; margin-bottom:0;">
           <div style="flex:1; background:${c.panelAlt}; border-radius:12px; padding:10px 15px; text-align:center; border:${card.cardStyle === 'plain' ? '0' : card.borderWidth + 'px ' + card.borderStyle + ' ' + card.borderColor}; margin-right:${card.qrEnabled || card.rechargeText ? '10px' : '0'}; box-shadow:${card.cardStyle === 'plain' ? 'none' : 'inset 0 2px 10px rgba(0,0,0,0.2)'};">
