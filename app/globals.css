@@ -8680,3 +8680,62 @@ html[data-auth-theme="dark"] .print-cards-shell .jassas-template-category-count 
   .print-cards-shell .studio-preview-card[data-template-id] > .jassas-card-network { min-height: 50px; }
   .print-cards-shell .studio-preview-card[data-template-id] .jassas-card-info-cell { padding: 5px 3px; }
 }
+
+
+/* JASSAS CARD STUDIO — canonical card layout.
+   Keep every template's visual skin, but lock the information geometry
+   to the proven network-header / details-left / username-right layout. */
+.print-cards-shell .studio-preview-card.jassas-card-face[data-template-id] {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) !important;
+  grid-template-rows: auto minmax(0, 1fr) !important;
+  grid-template-areas: "network network" "details username" !important;
+  grid-auto-rows: unset !important;
+  align-items: stretch !important;
+  gap: 8px !important;
+}
+.print-cards-shell .studio-preview-card.jassas-card-face[data-template-id] > .jassas-card-network {
+  grid-area: network !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: stretch !important;
+  justify-content: stretch !important;
+  min-width: 0 !important;
+  min-height: 58px !important;
+  opacity: 1 !important;
+}
+.print-cards-shell .studio-preview-card.jassas-card-face[data-template-id] > .jassas-card-details {
+  grid-area: details !important;
+  display: flex !important;
+  flex-direction: column !important;
+  min-width: 0 !important;
+  opacity: 1 !important;
+}
+.print-cards-shell .studio-preview-card.jassas-card-face[data-template-id] > .jassas-card-login {
+  grid-area: username !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  min-width: 0 !important;
+  opacity: 1 !important;
+}
+.print-cards-shell .studio-preview-card.jassas-card-face[data-template-id] .jassas-card-qr {
+  flex: 0 0 auto !important;
+  align-self: stretch !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  opacity: 1 !important;
+}
+@media (max-width: 520px) {
+  .print-cards-shell .studio-preview-card.jassas-card-face[data-template-id] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) !important;
+    grid-template-rows: auto minmax(0, 1fr) !important;
+    grid-template-areas: "network network" "details username" !important;
+    gap: 5px !important;
+    padding: 8px !important;
+  }
+  .print-cards-shell .studio-preview-card.jassas-card-face[data-template-id] > .jassas-card-network {
+    min-height: 50px !important;
+  }
+}
