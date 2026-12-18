@@ -218,6 +218,7 @@ export default function PrintCardsPage() {
   const [studioEntry, setStudioEntry] = useState<'choose' | 'workspace'>('choose')
   const [studioTask, setStudioTask] = useState<'design' | 'print'>('design')
   const [activeDesignTemplate, setActiveDesignTemplate] = useState('lux-blue-gold')
+  const [activeTemplateGroup, setActiveTemplateGroup] = useState('ملون فاخر')
   const [cardsCountDraft, setCardsCountDraft] = useState('100')
   const [colsCountDraft, setColsCountDraft] = useState('3')
   const [previewCardMarkup, setPreviewCardMarkup] = useState('')
@@ -1375,8 +1376,17 @@ const fontFamilies: any = {
               <span style={{ color: '#94a3b8', fontSize: '11px' }}>16 قالباً بأربعة أقسام</span>
             </div>
             <p style={{ margin: '0 0 12px', color: '#cbd5e1', fontSize: '12px', lineHeight: 1.7 }}>اختر نقطة بداية، ثم عدّل الألوان والخطوط والخانات بحرية. القالب يغيّر المظهر فقط ولا يغيّر بيانات الشبكة أو إعدادات إنشاء الكروت.</p>
+            <div role="tablist" aria-label="تصنيف القوالب" style={{ display: 'grid', gridTemplateColumns: 'repeat(2,minmax(0,1fr))', gap: '7px', marginBottom: '12px' }}>
+              {(['عادي مبسط', 'عادي فاخر', 'ملون مبسط', 'ملون فاخر'] as const).map((group) => (
+                <button key={group} type="button" role="tab" aria-selected={activeTemplateGroup === group}
+                  onClick={() => setActiveTemplateGroup(group)}
+                  style={{ minHeight: '38px', padding: '8px 6px', borderRadius: '10px', border: activeTemplateGroup === group ? '1px solid #d6ad55' : '1px solid rgba(148,163,184,.25)', background: activeTemplateGroup === group ? 'rgba(214,173,85,.16)' : 'rgba(15,23,42,.5)', color: activeTemplateGroup === group ? '#f7d77a' : '#cbd5e1', fontSize: '11px', fontWeight: 800, cursor: 'pointer' }}>
+                  {group}
+                </button>
+              ))}
+            </div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2,minmax(0,1fr))', gap: '8px' }}>
-              {CARD_DESIGN_TEMPLATES.map((template) => {
+              {CARD_DESIGN_TEMPLATES.filter((template) => template.group === activeTemplateGroup).map((template) => {
                 const selected = activeDesignTemplate === template.id
                 return (
                   <button key={template.id} type="button" aria-pressed={selected}
