@@ -1372,7 +1372,7 @@ const fontFamilies: any = {
           <section id="studio-section-templates" aria-label="مكتبة قوالب التصميم" style={{ margin: '18px 0 22px', padding: '14px', borderRadius: '16px', background: 'rgba(15,23,42,.42)', border: '1px solid rgba(214,173,85,.35)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', flexWrap: 'wrap', marginBottom: '5px' }}>
               <h3 style={{ margin: 0, color: '#f3d58a', fontSize: '16px', fontWeight: 800 }}>✦ مكتبة قوالب جساس</h3>
-              <span style={{ color: '#94a3b8', fontSize: '11px' }}>قوالب جاهزة قابلة للتعديل</span>
+              <span style={{ color: '#94a3b8', fontSize: '11px' }}>16 قالباً بأربعة أقسام</span>
             </div>
             <p style={{ margin: '0 0 12px', color: '#cbd5e1', fontSize: '12px', lineHeight: 1.7 }}>اختر نقطة بداية، ثم عدّل الألوان والخطوط والخانات بحرية. القالب يغيّر المظهر فقط ولا يغيّر بيانات الشبكة أو إعدادات إنشاء الكروت.</p>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2,minmax(0,1fr))', gap: '8px' }}>
@@ -1404,6 +1404,7 @@ const fontFamilies: any = {
                     style={{ display: 'flex', alignItems: 'center', gap: '9px', minWidth: 0, minHeight: '64px', padding: '9px', textAlign: 'right', borderRadius: '12px', border: selected ? '2px solid #f7d77a' : '1px solid rgba(148,163,184,.28)', background: selected ? 'rgba(37,99,235,.2)' : 'rgba(15,23,42,.58)', color: '#f8fafc', cursor: 'pointer' }}>
                     <span aria-hidden="true" style={{ width: '32px', height: '32px', flex: '0 0 32px', borderRadius: '9px', background: template.swatch, border: '1px solid rgba(255,255,255,.35)' }} />
                     <span style={{ display: 'flex', flexDirection: 'column', gap: '3px', minWidth: 0 }}>
+                      <small style={{ color: '#d6ad55', fontSize: '9px', fontWeight: 800 }}>{template.group}</small>
                       <strong style={{ fontSize: '12px', lineHeight: 1.4 }}>{template.name}</strong>
                       <small style={{ color: '#cbd5e1', fontSize: '10px', lineHeight: 1.4 }}>{template.note}</small>
                     </span>
