@@ -6984,7 +6984,7 @@ html[data-auth-theme="dark"] .print-cards-shell .print-cards-settings > .print-c
 }
 .print-cards-shell > div { max-width: 1280px !important; }
 .print-cards-shell,
-.print-cards-shell * {
+.print-cards-shell *:not(.studio-preview-card):not(.studio-preview-card *) {
   font-family: "Cairo","Noto Sans Arabic","Noto Kufi Arabic","Segoe UI",Tahoma,Arial,sans-serif !important;
 }
 .print-cards-shell button,
