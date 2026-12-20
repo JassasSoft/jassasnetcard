@@ -910,11 +910,10 @@ const fontFamilies: any = {
           : fallback
       }
 
-      const rawBackgroundImage = snapshot.template &&
-        typeof snapshot.template === 'object' &&
-        typeof (snapshot.template as Record<string, unknown>).cardBackgroundImage === 'string'
-          ? (snapshot.template as Record<string, unknown>).cardBackgroundImage as string
-          : ''
+      const template = snapshot.template
+      const rawBackgroundImage = typeof template.cardBackgroundImage === 'string'
+        ? template.cardBackgroundImage
+        : ''
       const safeBackgroundImage = /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(rawBackgroundImage) &&
         rawBackgroundImage.length <= 200000 ? rawBackgroundImage : ''
 
@@ -958,17 +957,16 @@ const fontFamilies: any = {
         cardNumberFontSize: clamp(rawSettings.cardNumberFontSize, 22, 8, 40),
         infoFontSize: clamp(rawSettings.infoFontSize, 12, 8, 30),
         labelFontSize: clamp(rawSettings.labelFontSize, 10, 8, 24),
-        usernameColor: safeHex(rawSettings.usernameColor, '#FFD700'),
+        usernameColor: safeHex(template.textStyles?.username?.color, safeHex(rawSettings.usernameColor, '#f7d77a')),
         networkColor: safeHex(rawSettings.networkColor, '#ffffff'),
         cardNumberColor: safeHex(rawSettings.cardNumberColor, '#FFD700'),
         infoColor: safeHex(rawSettings.infoColor, '#ffffff'),
         labelColor: safeHex(rawSettings.labelColor, '#e0e0e0'),
         borderColor: safeHex(rawSettings.borderColor, '#FFD700'),
         customMessage: String(rawSettings.customMessage ?? '').slice(0, 240),
-        textStyles: sanitizeTextStyles(rawSettings.textStyles),
+        textStyles: sanitizeTextStyles(template.textStyles ?? rawSettings.textStyles),
       }
 
-      const template = snapshot.template
       const fallbackColors = getCardColors(safeSettings.cardStyle, safeSettings.colorScheme)
 
       // Preserve the exact palette saved with the original print batch.
