@@ -1296,7 +1296,7 @@ const fontFamilies: any = {
 
     const monochrome = card.cardStyle === 'plain'
     let shadow = monochrome ? 'none' : '0 10px 30px rgba(0,0,0,0.3)'
-    let border = monochrome ? '1px solid #9ca3af' : card.borderWidth + 'px ' + card.borderStyle + ' ' + (/^#[0-9a-f]{6}$/i.test(String(card.borderColor)) ? card.borderColor : c.border)
+    let border = monochrome ? '1px solid #111827' : card.borderWidth + 'px ' + card.borderStyle + ' ' + (/^#[0-9a-f]{6}$/i.test(String(card.borderColor)) ? card.borderColor : c.border)
     if (card.cardEffect === '3d') {
       shadow = monochrome ? '0 5px 0 rgba(17,24,39,.14), inset 0 1px 0 #ffffff, inset 0 -2px 0 rgba(17,24,39,.12)' : '0 20px 50px rgba(0,0,0,0.5), inset 0 2px 10px rgba(255,255,255,0.3), inset 0 -2px 10px rgba(0,0,0,0.2)'
       border = (card.borderWidth + 2) + 'px ' + card.borderStyle + ' ' + (monochrome ? '#111827' : c.accent)
