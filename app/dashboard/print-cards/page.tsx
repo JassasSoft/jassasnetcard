@@ -155,7 +155,7 @@ const sanitizeTextStyles = (value: unknown) => {
   ) as typeof DEFAULT_TEXT_STYLES;
 };
 
-const normalizeTextStylesForCardStyle = (value: unknown, cardStyle: string) => {
+const normalizeTextStylesForCardStyle = (value: unknown, cardStyle: string, colorScheme = 'blue-green') => {
   const raw = value && typeof value === 'object' && !Array.isArray(value) ? value as Record<string, any> : {}
   const safe = sanitizeTextStyles(value)
   return Object.fromEntries(Object.entries(safe).map(([key, config]) => {
@@ -163,8 +163,12 @@ const normalizeTextStylesForCardStyle = (value: unknown, cardStyle: string) => {
     if (cardStyle === 'plain') return [key, { ...config, color: '#111827', borderColor: '#9ca3af', background: config.background === 'transparent' ? 'transparent' : '#f3f4f6' }]
     if (cardStyle === 'three-color') return [key, {
       ...config,
-      color: typeof source.color === 'string' && /^#[0-9a-f]{6}$/i.test(source.color) ? source.color : '#172033',
-      borderColor: typeof source.borderColor === 'string' && /^#[0-9a-f]{6}$/i.test(source.borderColor) ? source.borderColor : '#9ca3af',
+      color: typeof source.color === 'string' && /^#[0-9a-f]{6}$/i.test(source.color)
+        ? source.color
+        : colorScheme === 'white-blue' ? '#172033' : '#ffffff',
+      borderColor: typeof source.borderColor === 'string' && /^#[0-9a-f]{6}$/i.test(source.borderColor)
+        ? source.borderColor
+        : colorScheme === 'white-blue' ? '#2563eb' : '#ffffff',
     }]
     return [key, config]
   })) as typeof DEFAULT_TEXT_STYLES
@@ -370,7 +374,11 @@ export default function PrintCardsPage() {
       infoColor: isPlain ? '#111827' : '#172033',
       labelColor: isPlain ? '#4b5563' : '#374151',
       borderColor: isPlain ? '#111827' : '#2563eb',
-      textStyles: normalizeTextStylesForCardStyle(isPlain ? current.textStyles : undefined, nextStyle),
+      textStyles: normalizeTextStylesForCardStyle(
+        isPlain ? current.textStyles : undefined,
+        nextStyle,
+        isPlain ? 'white-blue' : category === 'color-simple' ? 'blue-green' : 'blue-gold'
+      ),
     }))
   }
 
@@ -560,26 +568,53 @@ export default function PrintCardsPage() {
     const allowedEffects = ['plain', 'gradient', '3d', 'shadow', 'glow']
     const allowedShapes = ['rectangle', 'square']
     const allowedFonts = Object.keys(fontFamilies)
+    const resolvedColorScheme = isMonochromeCategory
+      ? 'white-blue'
+      : allowedSchemes.includes(design.colorScheme) ? design.colorScheme : 'blue-gold'
+    const schemePalette = colorSchemes[resolvedColorScheme] || colorSchemes['blue-gold']
+    const safeDesignColor = (value: unknown, fallback: string) =>
+      typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value) ? value : fallback
+    const resolvedTextColor = isMonochromeCategory
+      ? '#111827'
+      : safeDesignColor(design.textColor, schemePalette.text)
+    const resolvedAccent = isMonochromeCategory
+      ? '#111827'
+      : safeDesignColor(design.accent, safeDesignColor(design.borderColor, schemePalette.accent))
+    const normalizedStyles = normalizeTextStylesForCardStyle(
+      design.textStyles,
+      resolvedCardStyle,
+      resolvedColorScheme
+    )
+    const resolvedTextStyles = Object.fromEntries(
+      Object.entries(normalizedStyles).map(([key, config]) => {
+        const source = design.textStyles?.[key] || {}
+        return [key, {
+          ...config,
+          color: isMonochromeCategory ? '#111827' : safeDesignColor(source.color, resolvedTextColor),
+          borderColor: isMonochromeCategory ? '#9ca3af' : safeDesignColor(source.borderColor, resolvedAccent),
+        }]
+      })
+    )
     setFormData((current) => ({
       ...current,
       cardStyle: resolvedCardStyle,
-      colorScheme: isMonochromeCategory ? 'white-blue' : allowedSchemes.includes(design.colorScheme) ? design.colorScheme : current.colorScheme,
+      colorScheme: resolvedColorScheme,
       cardEffect: isMonochromeCategory ? (['plain', '3d', 'shadow'].includes(design.cardEffect) ? design.cardEffect : resolvedCategory === 'plain-luxury' ? '3d' : 'plain') : allowedEffects.includes(design.cardEffect) ? design.cardEffect : current.cardEffect,
       cardShape: allowedShapes.includes(design.cardShape) ? design.cardShape : current.cardShape,
       borderWidth: Number.isFinite(Number(design.borderWidth)) ? Math.min(8, Math.max(1, Number(design.borderWidth))) : current.borderWidth,
       borderStyle: ['solid', 'dashed', 'dotted'].includes(design.borderStyle) ? design.borderStyle : current.borderStyle,
       borderColor: isMonochromeCategory ? '#111827' : /^#[0-9a-f]{6}$/i.test(String(design.borderColor)) ? design.borderColor : current.borderColor,
       fontFamily: allowedFonts.includes(design.fontFamily) ? design.fontFamily : current.fontFamily,
-      usernameColor: isMonochromeCategory ? '#111827' : /^#[0-9a-f]{6}$/i.test(String(design.usernameColor)) ? design.usernameColor : current.usernameColor,
+      usernameColor: isMonochromeCategory ? '#111827' : safeDesignColor(design.usernameColor, resolvedTextColor),
       networkFontSize: Number.isFinite(Number(design.networkFontSize)) ? Math.min(40, Math.max(8, Number(design.networkFontSize))) : current.networkFontSize,
       cardNumberFontSize: Number.isFinite(Number(design.cardNumberFontSize)) ? Math.min(40, Math.max(8, Number(design.cardNumberFontSize))) : current.cardNumberFontSize,
       infoFontSize: Number.isFinite(Number(design.infoFontSize)) ? Math.min(30, Math.max(8, Number(design.infoFontSize))) : current.infoFontSize,
       labelFontSize: Number.isFinite(Number(design.labelFontSize)) ? Math.min(24, Math.max(8, Number(design.labelFontSize))) : current.labelFontSize,
-      networkColor: isMonochromeCategory ? '#111827' : /^#[0-9a-f]{6}$/i.test(String(design.networkColor)) ? design.networkColor : current.networkColor,
-      cardNumberColor: isMonochromeCategory ? '#111827' : /^#[0-9a-f]{6}$/i.test(String(design.cardNumberColor)) ? design.cardNumberColor : current.cardNumberColor,
-      infoColor: isMonochromeCategory ? '#111827' : /^#[0-9a-f]{6}$/i.test(String(design.infoColor)) ? design.infoColor : current.infoColor,
-      labelColor: isMonochromeCategory ? '#4b5563' : /^#[0-9a-f]{6}$/i.test(String(design.labelColor)) ? design.labelColor : current.labelColor,
-      textStyles: normalizeTextStylesForCardStyle(design.textStyles, resolvedCardStyle),
+      networkColor: isMonochromeCategory ? '#111827' : safeDesignColor(design.networkColor, resolvedTextColor),
+      cardNumberColor: isMonochromeCategory ? '#111827' : safeDesignColor(design.cardNumberColor, resolvedTextColor),
+      infoColor: isMonochromeCategory ? '#111827' : safeDesignColor(design.infoColor, resolvedTextColor),
+      labelColor: isMonochromeCategory ? '#4b5563' : safeDesignColor(design.labelColor, resolvedTextColor),
+      textStyles: resolvedTextStyles,
       cardBackgroundImage: isMonochromeCategory ? '' : current.cardBackgroundImage,
     }))
     setTemplateCategory(resolvedCategory)
@@ -701,12 +736,12 @@ export default function PrintCardsPage() {
       ? {
           bg: (colorSchemes[scheme] || colorSchemes["blue-green"]).bg,
           accent: (colorSchemes[scheme] || colorSchemes["blue-green"]).accent,
-          text: "#172033",
+          text: (colorSchemes[scheme] || colorSchemes["blue-green"]).text,
           border: (colorSchemes[scheme] || colorSchemes["blue-green"]).border,
         }
       : (colorSchemes[scheme] || colorSchemes["blue-gold"]);
 
-  const light = style === "plain" || style === "three-color";
+  const light = style === "plain" || (style === "three-color" && scheme === "white-blue");
 
   return {
     ...base,
@@ -1372,7 +1407,7 @@ const fontFamilies: any = {
 
 
   return (
-    <div className="print-cards-shell" style={{ minHeight: '100vh', padding: '15px', fontFamily: 'Segoe UI, Tahoma' }}>
+    <div className="print-cards-shell" data-card-style={formData.cardStyle} data-template-category={templateCategory} style={{ minHeight: '100vh', padding: '15px', fontFamily: 'Segoe UI, Tahoma' }}>
       <div style={{ maxWidth: '1120px', width: '100%', margin: '0 auto' }}>
         
         <header className="print-cards-header">
@@ -1451,7 +1486,7 @@ const fontFamilies: any = {
               <div style={{ gridArea: 'header', minWidth: 0, display: 'flex', justifyContent: 'space-between', alignItems: 'center', position: 'relative', zIndex: 1, marginBottom: 0 }}>
                 <div style={{ flex: 1, background: previewCard.colors.panelAlt, backdropFilter: 'blur(10px)', borderRadius: '12px', padding: '10px 15px', textAlign: 'center', border: previewCard.cardStyle === 'plain' ? '0' : previewCard.borderWidth + 'px ' + previewCard.borderStyle + ' ' + previewCard.borderColor, marginRight: (previewCard.qrEnabled || previewCard.rechargeText) ? '10px' : '0', boxShadow: previewCard.cardStyle === 'plain' ? 'none' : 'inset 0 2px 10px rgba(0,0,0,0.2)' }}>
                   <div style={{ fontSize: previewCard.labelFontSize + 'px', color: previewCard.labelColor, opacity: 0.9, marginBottom: '4px' }}>{previewCard.cardStyle === 'plain' ? 'الشبكة' : '◎ الشبكة'}</div>
-                  {previewCard.textStyles?.network?.show !== false && <h3 style={{ margin: 0, fontWeight: 'bold', lineHeight: 1.2, textShadow: '0 3px 10px rgba(0,0,0,0.4)', ...getCardTextStyle(previewCard, 'network') }}>{previewCard.network}</h3>}
+                  {previewCard.textStyles?.network?.show !== false && <h3 style={{ margin: 0, fontWeight: 'bold', lineHeight: 1.2, textShadow: previewCard.cardStyle === 'plain' ? 'none' : '0 3px 10px rgba(0,0,0,0.4)', ...getCardTextStyle(previewCard, 'network') }}>{previewCard.network}</h3>}
                 </div>
                 {(previewCard.qrEnabled || previewCard.rechargeText) && (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', flexShrink: 0 }}>
@@ -1470,7 +1505,7 @@ const fontFamilies: any = {
               </div>
               <div style={{ gridArea: 'username', minWidth: 0, alignSelf: 'stretch', background: previewCard.colors.panel, backdropFilter: 'blur(10px)', borderRadius: '12px', padding: '10px 8px', position: 'relative', zIndex: 1, border: previewCard.cardStyle === 'plain' ? '1px solid #d1d5db' : '2px dashed ' + previewCard.colors.accent, marginBottom: 0, boxShadow: previewCard.cardStyle === 'plain' ? 'none' : 'inset 0 3px 10px rgba(0,0,0,0.3)' }}>
                 <div style={{ fontSize: previewCard.labelFontSize + 'px', color: previewCard.labelColor, opacity: 0.9, textAlign: 'center', marginBottom: '5px' }}>{previewCard.cardStyle === 'plain' ? 'رقم الكرت / اسم المستخدم' : '№ رقم الكرت / اسم المستخدم'}</div>
-                {previewCard.textStyles?.username?.show !== false && <div style={{ ...getCardTextStyle(previewCard, 'username'), fontWeight: 'bold', letterSpacing: '3px', textShadow: '0 3px 10px rgba(0,0,0,0.5)' }}>{previewCard.username}</div>}
+                {previewCard.textStyles?.username?.show !== false && <div style={{ ...getCardTextStyle(previewCard, 'username'), fontWeight: 'bold', letterSpacing: '3px', textShadow: previewCard.cardStyle === 'plain' ? 'none' : '0 3px 10px rgba(0,0,0,0.5)' }}>{previewCard.username}</div>}
               </div>
               <div style={{ gridArea: 'info', minWidth: 0, fontSize: previewCard.infoFontSize + 'px', position: 'relative', zIndex: 1, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px' }}>
                 <div style={{ background: previewCard.colors.panel, padding: '8px', borderRadius: '10px', textAlign: 'center', border: '1px solid ' + previewCard.colors.accent, boxShadow: previewCard.cardStyle === 'plain' ? 'none' : 'inset 0 2px 8px rgba(0,0,0,0.2)' }}>
