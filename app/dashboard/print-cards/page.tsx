@@ -1190,7 +1190,7 @@ const fontFamilies: any = {
       shadow = monochrome
         ? '0 5px 0 rgba(17,24,39,.14), inset 0 1px 0 #ffffff, inset 0 -2px 0 rgba(17,24,39,.12)'
         : '0 20px 50px rgba(0,0,0,0.5), inset 0 2px 10px rgba(255,255,255,0.3), inset 0 -2px 10px rgba(0,0,0,0.2)'
-      border = (card.borderWidth + 2) + 'px ' + card.borderStyle + ' ' + (monochrome ? card.borderColor : c.accent)
+      border = (card.borderWidth + 2) + 'px ' + card.borderStyle + ' ' + card.borderColor
     } else if (card.cardEffect === 'shadow') {
       shadow = monochrome
         ? '0 12px 28px rgba(17,24,39,.16), 0 3px 7px rgba(17,24,39,.08)'
@@ -1450,7 +1450,7 @@ const fontFamilies: any = {
     let border = monochrome ? card.borderWidth + 'px ' + card.borderStyle + ' ' + card.borderColor : card.borderWidth + 'px ' + card.borderStyle + ' ' + (/^#[0-9a-f]{6}$/i.test(String(card.borderColor)) ? card.borderColor : c.border)
     if (card.cardEffect === '3d') {
       shadow = monochrome ? '0 5px 0 rgba(17,24,39,.14), inset 0 1px 0 #ffffff, inset 0 -2px 0 rgba(17,24,39,.12)' : '0 20px 50px rgba(0,0,0,0.5), inset 0 2px 10px rgba(255,255,255,0.3), inset 0 -2px 10px rgba(0,0,0,0.2)'
-      border = (card.borderWidth + 2) + 'px ' + card.borderStyle + ' ' + (monochrome ? card.borderColor : c.accent)
+      border = (card.borderWidth + 2) + 'px ' + card.borderStyle + ' ' + card.borderColor
     } else if (card.cardEffect === 'shadow') {
       shadow = monochrome ? '0 12px 28px rgba(17,24,39,.16), 0 3px 7px rgba(17,24,39,.08)' : '0 25px 60px rgba(0,0,0,0.6), 0 15px 40px rgba(0,0,0,0.4)'
     } else if (!monochrome && card.cardEffect === 'glow') {
