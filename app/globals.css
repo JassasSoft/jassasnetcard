@@ -7133,14 +7133,6 @@ html[data-auth-theme="dark"] .print-cards-shell .print-cards-settings > .print-c
 .print-cards-shell .studio-preview-card {
   max-width: min(100%,520px) !important;
   min-height: 0 !important;
-  border: 2px solid #caa45b !important;
-  border-radius: 20px !important;
-  outline: 1px solid rgba(240,213,142,.7);
-  outline-offset: -7px;
-  background:
-    radial-gradient(circle at 90% 0%,rgba(73,130,185,.35),transparent 34%),
-    linear-gradient(145deg,#143d67 0%,#0b213b 56%,#102e4d 100%) !important;
-  box-shadow: 0 16px 34px rgba(5,24,43,.32),inset 0 1px 0 rgba(255,255,255,.2),inset 0 -14px 30px rgba(0,0,0,.12) !important;
   padding: clamp(12px,2.2vw,20px) !important;
   animation: studio-card-enter .5s cubic-bezier(.2,.8,.2,1) both;
 }
@@ -7153,20 +7145,24 @@ html[data-auth-theme="dark"] .print-cards-shell .print-cards-settings > .print-c
   border: 1px solid rgba(240,213,142,.48);
   border-radius: 12px;
 }
-.print-cards-shell .studio-preview-card > div[style*="grid-area: header"],
-.print-cards-shell .studio-preview-card > div[style*="grid-area: username"],
-.print-cards-shell .studio-preview-card > div[style*="grid-area: info"] {
-  border: 1px solid rgba(238,211,151,.42) !important;
-  border-radius: 13px !important;
-  background: rgba(255,255,255,.075) !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.1),0 5px 14px rgba(0,0,0,.12) !important;
-  backdrop-filter: none !important;
+.print-cards-shell .studio-preview-card[data-card-style="plain"]::before {
+  border-color: #6b7280 !important;
+  outline: none !important;
 }
-.print-cards-shell .studio-preview-card > div[style*="grid-area: header"] > div,
-.print-cards-shell .studio-preview-card > div[style*="grid-area: username"],
-.print-cards-shell .studio-preview-card > div[style*="grid-area: info"] > div {
-  border-radius: 9px !important;
-  background: rgba(3,17,33,.25) !important;
+.print-cards-shell .studio-preview-card[data-card-style="plain"] > div[style*="grid-area: header"] {
+  border: 1px solid #d1d5db !important;
+  background: #f8fafc !important;
+  box-shadow: none !important;
+}
+.print-cards-shell .studio-preview-card[data-card-style="plain"] > div[style*="grid-area: username"] {
+  border: 1px solid #d1d5db !important;
+  background: #f3f4f6 !important;
+  box-shadow: none !important;
+}
+.print-cards-shell .studio-preview-card[data-card-style="plain"] > div[style*="grid-area: info"] > div {
+  border-color: #d1d5db !important;
+  background: #f3f4f6 !important;
+  box-shadow: none !important;
 }
 .print-cards-shell .studio-preview-card h3,
 .print-cards-shell .studio-preview-card > div { font-family: inherit !important; }
