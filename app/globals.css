@@ -8126,3 +8126,31 @@ html[data-auth-theme="light"] .print-cards-shell .jassas-template-search input::
 @media (max-width:380px) {
   .print-cards-shell .jassas-template-search input { min-height:42px; }
 }
+
+
+/* Studio mobile preview recovery: keep the complete card visible */
+@media (max-width: 640px) {
+  .print-cards-shell .studio-preview-dock {
+    max-height: none !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+  .print-cards-shell .studio-preview-toolbar h2 {
+    color: #dbeafe !important;
+    opacity: 1 !important;
+  }
+  .print-cards-shell .studio-preview-card {
+    max-height: none !important;
+    height: auto !important;
+    width: min(100%, 440px) !important;
+    flex: 0 1 440px;
+  }
+}
+@media (max-width: 380px) {
+  .print-cards-shell .studio-preview-dock {
+    max-height: none !important;
+  }
+  .print-cards-shell .studio-preview-card {
+    max-height: none !important;
+  }
+}
