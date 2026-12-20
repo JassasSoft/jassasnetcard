@@ -596,7 +596,7 @@ export default function PrintCardsPage() {
           fontFamily: allowedFonts.includes(source.fontFamily) ? source.fontFamily : (allowedFonts.includes(design.fontFamily) ? design.fontFamily : config.fontFamily),
         }]
       })
-    )
+    ) as typeof DEFAULT_TEXT_STYLES
     setFormData((current) => ({
       ...current,
       cardStyle: resolvedCardStyle,
