@@ -722,7 +722,7 @@ html[data-auth-theme="dark"] .admin-service-row > div small { color:#8da2b9; }
   .print-cards-shell .studio-workspace-topline.studio-card-type-switch { grid-template-columns:1fr 1fr !important; }
   .print-cards-shell .studio-type-switch-label { grid-column:1 / -1; }
   .print-cards-shell .studio-preview-dock { top:3px !important; padding:8px !important; border-radius:15px !important; }
-  .print-cards-shell .studio-preview-card { max-width:min(100%,440px) !important; max-height:36svh !important; padding:8px !important; }
+  .print-cards-shell .studio-preview-card { max-width:min(100%,440px) !important; max-height:36svh !important; padding:10px !important; }
   .print-cards-shell .studio-template-area { margin-bottom:10px !important; }
   .print-cards-shell .jassas-template-categories { display:flex !important; overflow-x:auto !important; scrollbar-width:none; }
   .print-cards-shell .jassas-template-categories button { flex:0 0 142px !important; }
