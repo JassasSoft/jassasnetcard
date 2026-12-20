@@ -1876,12 +1876,17 @@ const fontFamilies: any = {
             <span style={{ fontSize: '28px' }}>⚙️</span> إعدادات الكرت
           </h2>
 
-          <InputRow activeField={activeField} label="البروفايل" icon="◉" fieldId="profile">
-            <select value={formData.profile} onChange={(e) => { setFormData({...formData, profile: e.target.value}); setActiveField('profile') }} style={{ flex: 1, padding: '12px', background: 'rgba(0,0,0,0.5)', border: '2px solid rgba(124,58,237,0.45)', borderRadius: '10px', color: '#fff', fontSize: '15px', textAlign: 'center' }}>
-              <option value="DEFAULT">DEFAULT</option>
-              <option value="PREMIUM">PREMIUM</option>
-              <option value="BASIC">BASIC</option>
-            </select>
+          <InputRow activeField={activeField} label="بروفايل MikroTik" icon="◉" fieldId="profile">
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', flex: 1, minWidth: 0 }}>
+              <select value={formData.profile} onChange={(e) => { setFormData({...formData, profile: e.target.value}); setActiveField('profile') }} style={{ width: '100%', padding: '12px', background: 'rgba(0,0,0,0.5)', border: '2px solid rgba(124,58,237,0.45)', borderRadius: '10px', color: '#fff', fontSize: '15px', textAlign: 'center' }}>
+                <option value="DEFAULT">DEFAULT</option>
+                <option value="PREMIUM">PREMIUM</option>
+                <option value="BASIC">BASIC</option>
+              </select>
+              <small style={{ color: '#cbd5e1', fontSize: '11px', lineHeight: 1.6 }}>
+                يُحفظ مع بيانات الدفعة للتوثيق؛ لا يطبّق إعدادات الراوتر تلقائياً من صفحة الطباعة.
+              </small>
+            </div>
           </InputRow>
 
           <InputRow activeField={activeField} label="الصلاحية" icon="✓" fieldId="validity">
