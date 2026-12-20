@@ -8162,6 +8162,10 @@ html[data-auth-theme="light"] .print-cards-shell .jassas-template-search input::
 .print-cards-shell[data-card-style="plain"] .print-cards-row > div:last-child {
   color: #111827 !important;
 }
+.print-cards-shell[data-card-style="plain"] .print-cards-row span,
+.print-cards-shell[data-card-style="plain"] .print-cards-row small {
+  color: #4b5563 !important;
+}
 .print-cards-shell[data-card-style="plain"] .print-cards-row input:not([type="checkbox"]):not([type="range"]),
 .print-cards-shell[data-card-style="plain"] .print-cards-row select,
 .print-cards-shell[data-card-style="plain"] .print-cards-row textarea {
