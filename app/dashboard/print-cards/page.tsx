@@ -953,18 +953,18 @@ const fontFamilies: any = {
         rechargeText: String(rawSettings.rechargeText ?? '').slice(0, 160),
         specialOffer: String(rawSettings.specialOffer ?? '').slice(0, 160),
         usernamePrefix: String(rawSettings.usernamePrefix ?? '86').replace(/[^0-9]/g, '').slice(0, 5),
-        usernameLength: clamp(rawSettings.usernameLength, 8, 6, 20),
-        cardsCount: clamp(rawSettings.cardsCount, 100, 1, 10000),
+        usernameLength: Math.floor(clamp(rawSettings.usernameLength, 8, 6, 20)),
+        cardsCount: Math.floor(clamp(rawSettings.cardsCount, 100, 1, 10000)),
         enableQR: typeof rawSettings.enableQR === 'boolean' ? rawSettings.enableQR : template.qrEnabled === true,
-        colsCount: clamp(rawSettings.colsCount, 3, 1, 6),
+        colsCount: Math.floor(clamp(rawSettings.colsCount, 3, 1, 6)),
         paperSize: ['A4', 'A5', 'Letter'].includes(String(rawSettings.paperSize)) ? String(rawSettings.paperSize) : 'A4',
-        cardWidthMm: clamp(rawSettings.cardWidthMm, 70, 50, 100),
-        qrSize: clamp(rawSettings.qrSize, 55, 40, 80),
-        borderWidth: clamp(rawSettings.borderWidth, 2, 1, 8),
-        networkFontSize: clamp(rawSettings.networkFontSize, 20, 8, 40),
-        cardNumberFontSize: clamp(rawSettings.cardNumberFontSize, 22, 8, 40),
-        infoFontSize: clamp(rawSettings.infoFontSize, 12, 8, 30),
-        labelFontSize: clamp(rawSettings.labelFontSize, 10, 8, 24),
+        cardWidthMm: Math.floor(clamp(rawSettings.cardWidthMm, 70, 50, 100)),
+        qrSize: Math.floor(clamp(rawSettings.qrSize, 55, 40, 80)),
+        borderWidth: Math.floor(clamp(rawSettings.borderWidth, 2, 1, 8)),
+        networkFontSize: Math.floor(clamp(rawSettings.networkFontSize, 20, 8, 40)),
+        cardNumberFontSize: Math.floor(clamp(rawSettings.cardNumberFontSize, 22, 8, 40)),
+        infoFontSize: Math.floor(clamp(rawSettings.infoFontSize, 12, 8, 30)),
+        labelFontSize: Math.floor(clamp(rawSettings.labelFontSize, 10, 8, 24)),
         usernameColor: safeHex(template.textStyles?.username?.color, safeHex(rawSettings.usernameColor, '#f7d77a')),
         networkColor: safeHex(rawSettings.networkColor, '#ffffff'),
         cardNumberColor: safeHex(rawSettings.cardNumberColor, '#FFD700'),
@@ -1394,7 +1394,7 @@ const fontFamilies: any = {
     const cardsHTML: string[] = []
     const safePaperSize = ['A4', 'A5', 'Letter'].includes(String(printSettings.paperSize)) ? String(printSettings.paperSize) : 'A4'
     const safePaperMargin = safePaperSize === 'A5' ? '8mm' : '15mm'
-    const safeColumns = batch ? Math.max(1, Math.min(6, Number(printSettings.colsCount) || 3)) : 1
+    const safeColumns = batch ? Math.floor(Math.max(1, Math.min(6, Number(printSettings.colsCount) || 3))) : 1
     const safeCardWidthMm = getEffectiveCardWidthMm(safePaperSize, Number(printSettings.cardWidthMm) || 70, safeColumns)
 
     for (const card of cardsToPrint) {
