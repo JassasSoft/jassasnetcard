@@ -1607,6 +1607,9 @@ const fontFamilies: any = {
                 </div>
               )}
                             {previewCard.textStyles?.warning?.show !== false && <div style={{ gridColumn: '1 / -1', marginTop: 0, position: 'relative', zIndex: 1, lineHeight: 1.6, fontWeight: 600, ...getCardTextStyle(previewCard, 'warning') }}>احتفظ بهذا الكرت بعد التسجيل لاستكمال المدة والاستفادة من الباقة كاملة</div>}
+              <div style={{ gridColumn: '1 / -1', position: 'relative', zIndex: 1, textAlign: 'center', marginTop: 0, paddingTop: '6px', borderTop: '1px solid ' + previewCard.colors.accent, fontSize: '10px', opacity: 0.8, color: previewCard.colors.text }}>
+                جساس نت كرت – JASSAS NET CARD
+              </div>
             </div>
           </div>
         </div>
