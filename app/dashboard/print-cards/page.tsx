@@ -1067,7 +1067,6 @@ const fontFamilies: any = {
     customMessage: formData.customMessage,
     textStyles: formData.textStyles,
     validity: formData.validity + ' ' + validityLabels[formData.validityType],
-    userDuration: formData.userDuration + ' ' + validityLabels[formData.userDurationType],
     dataPackage: formData.dataPackage === 'unlimited' ? 'بدون حد' : formData.dataAmount + ' ' + formData.dataUnit,
     network: formData.networkName,
     cardTime: formData.cardTime + ' ' + timeLabels[formData.cardTimeType],
@@ -1840,19 +1839,6 @@ const fontFamilies: any = {
             <div style={{ display: 'flex', gap: '8px', flex: 1 }}>
               <input type="text" inputMode="numeric" pattern="[0-9]*" autoComplete="off" value={formData.validity} onChange={(e) => { setFormData({...formData, validity: e.target.value.replace(/[^0-9]/g, '')}); setActiveField('validity') }} style={{ flex: 1, padding: '10px', background: 'rgba(0,0,0,0.5)', border: '2px solid rgba(124,58,237,0.45)', borderRadius: '8px', color: '#fff', fontSize: '14px', textAlign: 'center' }} />
               <select value={formData.validityType} onChange={(e) => { setFormData({...formData, validityType: e.target.value}); setActiveField('validity') }} style={{ flex: 2, padding: '10px', background: 'rgba(0,0,0,0.5)', border: '2px solid rgba(124,58,237,0.45)', borderRadius: '8px', color: '#fff', fontSize: '14px', textAlign: 'center' }}>
-                <option value="no-expiry">بدون مدة</option>
-                <option value="hour">ساعة</option>
-                <option value="day">يوم</option>
-                <option value="week">أسبوع</option>
-                <option value="month">شهر</option>
-              </select>
-            </div>
-          </InputRow>
-
-          <InputRow activeField={activeField} label="مدة المستخدم" icon="◷" fieldId="userDuration">
-            <div style={{ display: 'flex', gap: '8px', flex: 1 }}>
-              <input type="text" inputMode="numeric" pattern="[0-9]*" autoComplete="off" value={formData.userDuration} onChange={(e) => { setFormData({...formData, userDuration: e.target.value.replace(/[^0-9]/g, '')}); setActiveField('userDuration') }} style={{ flex: 1, padding: '10px', background: 'rgba(0,0,0,0.5)', border: '2px solid rgba(124,58,237,0.45)', borderRadius: '8px', color: '#fff', fontSize: '14px', textAlign: 'center' }} />
-              <select value={formData.userDurationType} onChange={(e) => { setFormData({...formData, userDurationType: e.target.value}); setActiveField('userDuration') }} style={{ flex: 2, padding: '10px', background: 'rgba(0,0,0,0.5)', border: '2px solid rgba(124,58,237,0.45)', borderRadius: '8px', color: '#fff', fontSize: '14px', textAlign: 'center' }}>
                 <option value="no-expiry">بدون مدة</option>
                 <option value="hour">ساعة</option>
                 <option value="day">يوم</option>
