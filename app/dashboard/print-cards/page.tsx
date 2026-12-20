@@ -1654,7 +1654,7 @@ const fontFamilies: any = {
           </div>
           <div className="studio-preview-caption" aria-label="مقاسات الطباعة" style={{ direction: 'rtl' }}>
             <span>الورق: {formData.paperSize}</span>
-            <span>العرض الفعلي: {getEffectiveCardWidthMm(formData.paperSize, formData.cardWidthMm, formData.colsCount)} مم</span>
+            <span>عرض الكرت في الدفعة: {getEffectiveCardWidthMm(formData.paperSize, formData.cardWidthMm, formData.colsCount)} مم</span>
             <span>الأعمدة: {formData.colsCount}</span>
           </div>
         </div>
