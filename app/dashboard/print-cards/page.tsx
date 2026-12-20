@@ -961,22 +961,24 @@ const fontFamilies: any = {
           ? value.trim()
           : fallback
 
-      const colors = {
-        bg: safeCssColor(savedColors.bg, fallbackColors.bg),
-        accent: safeCssColor(savedColors.accent, fallbackColors.accent),
-        text: safeCssColor(savedColors.text, fallbackColors.text),
-        border: safeCssColor(savedColors.border, fallbackColors.border),
-        panel: safeCssColor(savedColors.panel, fallbackColors.panel),
-        panelStrong: safeCssColor(savedColors.panelStrong, fallbackColors.panelStrong),
-        panelAlt: safeCssColor(savedColors.panelAlt, fallbackColors.panelAlt),
-        labelText: safeCssColor(savedColors.labelText, fallbackColors.labelText),
-        infoText: safeCssColor(savedColors.infoText, fallbackColors.infoText),
-        numberText: safeCssColor(savedColors.numberText, fallbackColors.numberText),
-        offerBg: safeCssColor(savedColors.offerBg, fallbackColors.offerBg),
-        offerText: safeCssColor(savedColors.offerText, fallbackColors.offerText),
-        rechargeBg: safeCssColor(savedColors.rechargeBg, fallbackColors.rechargeBg),
-        rechargeText: safeCssColor(savedColors.rechargeText, fallbackColors.rechargeText),
-      }
+      const colors = safeSettings.cardStyle === 'plain'
+        ? fallbackColors
+        : {
+            bg: safeCssColor(savedColors.bg, fallbackColors.bg),
+            accent: safeCssColor(savedColors.accent, fallbackColors.accent),
+            text: safeCssColor(savedColors.text, fallbackColors.text),
+            border: safeCssColor(savedColors.border, fallbackColors.border),
+            panel: safeCssColor(savedColors.panel, fallbackColors.panel),
+            panelStrong: safeCssColor(savedColors.panelStrong, fallbackColors.panelStrong),
+            panelAlt: safeCssColor(savedColors.panelAlt, fallbackColors.panelAlt),
+            labelText: safeCssColor(savedColors.labelText, fallbackColors.labelText),
+            infoText: safeCssColor(savedColors.infoText, fallbackColors.infoText),
+            numberText: safeCssColor(savedColors.numberText, fallbackColors.numberText),
+            offerBg: safeCssColor(savedColors.offerBg, fallbackColors.offerBg),
+            offerText: safeCssColor(savedColors.offerText, fallbackColors.offerText),
+            rechargeBg: safeCssColor(savedColors.rechargeBg, fallbackColors.rechargeBg),
+            rechargeText: safeCssColor(savedColors.rechargeText, fallbackColors.rechargeText),
+          }
       const restoredCards = snapshot.usernames.map((rawUsername: unknown, index: number) => {
         const username = String(rawUsername)
         if (!/^\d{1,32}$/.test(username)) {
@@ -986,6 +988,8 @@ const fontFamilies: any = {
         return {
           ...template,
           textStyles: safeSettings.textStyles,
+          cardStyle: safeSettings.cardStyle,
+          cardEffect: safeSettings.cardEffect,
           cardBackgroundImage: safeSettings.cardBackgroundImage,
           customMessage: String(template.customMessage ?? safeSettings.customMessage ?? '').slice(0, 240),
           id: 'restored-' + index + '-' + username,
@@ -1004,7 +1008,7 @@ const fontFamilies: any = {
           borderStyle: safeSettings.borderStyle,
           borderWidth: safeSettings.borderWidth,
           borderColor: safeSettings.borderColor,
-          qrEnabled: template.qrEnabled === true,
+          qrEnabled: safeSettings.enableQR,
           qrSize: safeSettings.qrSize,
           networkFontSize: safeSettings.networkFontSize,
           cardNumberFontSize: safeSettings.cardNumberFontSize,
