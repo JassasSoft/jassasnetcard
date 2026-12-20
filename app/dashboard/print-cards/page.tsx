@@ -1259,7 +1259,7 @@ const fontFamilies: any = {
       return
     }
 
-    const colors = getCardColors(formData.cardStyle, formData.colorScheme)
+    const colors = getCardColors(formData.cardStyle, formData.colorScheme, formData.borderColor, formData.labelColor)
     const usedNumbers = new Set<string>()
 
     for (let i = 0; i < qty; i++) {
