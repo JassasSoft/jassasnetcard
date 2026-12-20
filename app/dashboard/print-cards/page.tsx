@@ -568,7 +568,9 @@ export default function PrintCardsPage() {
   const applyDesignSnapshot = (design: any, templateId: string, categoryOverride?: string) => {
     if (!design || typeof design !== 'object' || Array.isArray(design)) return
     const allowedStyles = ['plain', 'luxury', 'three-color', 'colored']
-    const resolvedCategory = categoryOverride || templateCategory
+    const allowedCategories = ['plain-simple', 'plain-luxury', 'color-simple', 'color-luxury']
+    const requestedCategory = categoryOverride || templateCategory
+    const resolvedCategory = allowedCategories.includes(requestedCategory) ? requestedCategory : templateCategory
     const isMonochromeCategory = resolvedCategory.startsWith('plain-')
     const resolvedCardStyle = isMonochromeCategory
       ? 'plain'
