@@ -999,11 +999,11 @@ const fontFamilies: any = {
         networkColor: safeHex(rawSettings.networkColor, '#ffffff'),
         cardNumberColor: safeHex(rawSettings.cardNumberColor, '#FFD700'),
         infoColor: safeHex(rawSettings.infoColor, '#ffffff'),
-        labelColor: rawSettings.cardStyle === 'plain' ? '#4b5563' : safeHex(rawSettings.labelColor, (colorSchemes[rawSettings.colorScheme] || colorSchemes['blue-gold']).text),
-        accentColor: rawSettings.cardStyle === 'plain' ? '#111827' : safeHex(rawSettings.accentColor, (colorSchemes[rawSettings.colorScheme] || colorSchemes['blue-gold']).accent),
-        borderColor: rawSettings.cardStyle === 'plain'
-          ? (['#111827', '#4b5563', '#6b7280', '#9ca3af', '#d1d5db'].includes(String(rawSettings.borderColor).toLowerCase()) ? rawSettings.borderColor : '#111827')
-          : safeHex(rawSettings.borderColor, (colorSchemes[rawSettings.colorScheme] || colorSchemes['blue-gold']).border),
+        labelColor: restoredCardStyle === 'plain' ? '#4b5563' : safeHex(rawSettings.labelColor, safeHex(template.labelColor, safeHex(template.colors?.text, (colorSchemes[restoredColorScheme] || colorSchemes['blue-gold']).text))),
+        accentColor: restoredCardStyle === 'plain' ? '#111827' : safeHex(rawSettings.accentColor, safeHex(template.colors?.accent, (colorSchemes[restoredColorScheme] || colorSchemes['blue-gold']).accent)),
+        borderColor: restoredCardStyle === 'plain'
+          ? (['#111827', '#4b5563', '#6b7280', '#9ca3af', '#d1d5db'].includes(String(rawSettings.borderColor ?? template.borderColor).toLowerCase()) ? (rawSettings.borderColor ?? template.borderColor) : '#111827')
+          : safeHex(rawSettings.borderColor, safeHex(template.borderColor, (colorSchemes[restoredColorScheme] || colorSchemes['blue-gold']).border)),
         customMessage: String(rawSettings.customMessage ?? '').slice(0, 240),
         textStyles: restoredTextStyles,
       }
