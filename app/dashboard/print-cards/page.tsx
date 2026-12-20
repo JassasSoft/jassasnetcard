@@ -945,7 +945,7 @@ const fontFamilies: any = {
         usernamePrefix: String(rawSettings.usernamePrefix ?? '86').replace(/[^0-9]/g, '').slice(0, 5),
         usernameLength: clamp(rawSettings.usernameLength, 8, 6, 20),
         cardsCount: clamp(rawSettings.cardsCount, 100, 1, 10000),
-        enableQR: rawSettings.enableQR === true,
+        enableQR: typeof rawSettings.enableQR === 'boolean' ? rawSettings.enableQR : template.qrEnabled === true,
         colsCount: clamp(rawSettings.colsCount, 3, 1, 6),
         paperSize: ['A4', 'A5', 'Letter'].includes(String(rawSettings.paperSize)) ? String(rawSettings.paperSize) : 'A4',
         cardWidthMm: clamp(rawSettings.cardWidthMm, 70, 50, 100),
