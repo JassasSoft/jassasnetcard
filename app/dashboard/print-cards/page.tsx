@@ -359,39 +359,11 @@ export default function PrintCardsPage() {
     (DEFAULT_TEXT_STYLES as any)[selectedTextStyleKey]
 
   const changeTemplateCategory = (category: string) => {
-    const isPlain = category.startsWith('plain-')
-    const nextStyle = isPlain ? 'plain' : category === 'color-simple' ? 'three-color' : 'colored'
-    const nextEffect = category === 'plain-simple' ? 'plain' : category === 'plain-luxury' ? '3d' : category === 'color-simple' ? 'gradient' : '3d'
-    setTemplateCategory(category)
-    setActiveDesignTemplate('')
-    const nextScheme = isPlain ? 'white-blue' : category === 'color-simple' ? 'blue-green' : 'blue-gold'
-    const nextPalette = colorSchemes[nextScheme] || colorSchemes['blue-gold']
-    setFormData((current) => {
-      const normalized = normalizeTextStylesForCardStyle(current.textStyles, nextStyle, nextScheme)
-      const nextTextStyles = Object.fromEntries(Object.entries(normalized).map(([key, config]) => [
-        key,
-        {
-          ...config,
-          color: isPlain ? '#111827' : nextPalette.text,
-          borderColor: isPlain ? '#9ca3af' : nextPalette.accent,
-          background: isPlain ? (config.background === 'transparent' ? 'transparent' : '#f3f4f6') : 'transparent',
-        },
-      ])) as typeof DEFAULT_TEXT_STYLES
-      return {
-        ...current,
-        cardStyle: nextStyle,
-        colorScheme: nextScheme,
-        cardEffect: nextEffect,
-        cardBackgroundImage: isPlain ? '' : current.cardBackgroundImage,
-        usernameColor: isPlain ? '#111827' : nextPalette.text,
-        networkColor: isPlain ? '#111827' : nextPalette.text,
-        cardNumberColor: isPlain ? '#111827' : nextPalette.text,
-        infoColor: isPlain ? '#111827' : nextPalette.text,
-        labelColor: isPlain ? '#4b5563' : nextPalette.text,
-        borderColor: isPlain ? '#111827' : nextPalette.accent,
-        textStyles: nextTextStyles,
-      }
-    })
+    // Apply a complete starter template so category changes cannot retain
+    // the previous category's shape, border, typography, or visual effects.
+    const firstTemplate = CARD_DESIGN_TEMPLATES.find((template) => template.category === category)
+    if (!firstTemplate) return
+    applyDesignSnapshot(firstTemplate, firstTemplate.id, category)
   }
 
   const studioSectionSteps = [
@@ -1370,12 +1342,12 @@ const fontFamilies: any = {
       : fontFamilies.default
 
     const cardHTML = `
-      <div style="position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); grid-template-areas: 'header header' 'username info' 'footer footer'; align-items: start; gap: 8px; background: ${bg}; ${getCardBackgroundImage(card) ? 'background-image: ' + getCardBackgroundImage(card) + '; background-size:cover; background-position:center;' : ''} border-radius: ${shapeStyle.borderRadius}; aspect-ratio: ${shapeStyle.aspectRatio}; border: ${border}; padding: 12px; width: 100%; box-sizing: border-box; color: ${c.text}; margin: 0; break-inside: avoid; page-break-inside: avoid; box-shadow: ${shadow}; font-family: ${fontFamily};">
+      <div style="position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); grid-template-areas: 'header header' 'username info' 'footer footer'; align-items: start; gap: 6px; background: ${bg}; ${getCardBackgroundImage(card) ? 'background-image: ' + getCardBackgroundImage(card) + '; background-size:cover; background-position:center;' : ''} border-radius: ${shapeStyle.borderRadius}; aspect-ratio: ${shapeStyle.aspectRatio}; border: ${border}; padding: 10px; width: 100%; box-sizing: border-box; color: ${c.text}; margin: 0; break-inside: avoid; page-break-inside: avoid; box-shadow: ${shadow}; font-family: ${fontFamily};">
             ${card.cardStyle !== 'plain' ? `<div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%) rotate(-25deg); width:95%; text-align:center; font-size:16px; line-height:1.8; font-weight:900; color:${c.accent}; opacity:0.12; pointer-events:none; z-index:0;">جساس نت كرت<br>JASSAS NET CARD</div>` : ''}
         <div style="grid-area:header; display:flex; justify-content:space-between; align-items:center; position:relative; z-index:1; min-width:0; margin-bottom:0;">
           <div style="flex:1; background:${c.panelAlt}; border-radius:12px; padding:10px 15px; text-align:center; border:${card.cardStyle === 'plain' ? '0' : card.borderWidth + 'px ' + card.borderStyle + ' ' + card.borderColor}; margin-right:${card.qrEnabled || card.rechargeText ? '10px' : '0'}; box-shadow:${card.cardStyle === 'plain' ? 'none' : 'inset 0 2px 10px rgba(0,0,0,0.2)'};">
             <div style="font-size:${card.labelFontSize}px; color:${card.labelColor}; opacity:0.9; margin-bottom:4px;">${card.cardStyle === 'plain' ? 'الشبكة' : '◎ الشبكة'}</div>
-            ${card.textStyles?.network?.show !== false ? `<div style="${getCardTextCss(card, 'network')}font-weight:bold;line-height:1.2;text-shadow:0 3px 10px rgba(0,0,0,0.4);">${escapeHtml(card.network)}</div>` : ''}
+            ${card.textStyles?.network?.show !== false ? `<div style="${getCardTextCss(card, 'network')}font-weight:bold;line-height:1.2;text-shadow:${card.cardStyle === 'plain' ? 'none' : '0 3px 10px rgba(0,0,0,0.4)'};">${escapeHtml(card.network)}</div>` : ''}
           </div>
           ${(card.qrEnabled || card.rechargeText) ? `<div style="display:flex; flex-direction:column; gap:6px; flex-shrink:0;">
             ${card.qrEnabled ? `<div style="background:#fff; border-radius:10px; padding:4px; box-shadow:0 4px 15px rgba(0,0,0,0.3); border:2px solid ${c.accent};">
@@ -1387,8 +1359,8 @@ const fontFamilies: any = {
           </div>` : ''}
         </div>
         <div style="grid-area:username; min-width:0; align-self:stretch; background: ${c.panel}; border-radius: 12px; padding: 10px 8px; margin:0; border: ${card.cardStyle === 'plain' ? '1px solid #d1d5db' : '2px dashed ' + c.accent}; text-align: center;">
-          <div style="font-size: ${card.labelFontSize}px; color: ${card.labelColor}; margin-bottom: 5px;">${card.cardStyle === 'plain' ? 'رقم الكرت / بيانات الدخول' : '№ رقم الكرت / بيانات الدخول'}</div>
-          ${card.textStyles?.username?.show !== false ? `<div style="${getCardTextCss(card, 'username')}font-weight:bold;letter-spacing:3px;text-shadow:0 3px 10px rgba(0,0,0,0.5);">${escapeHtml(card.username)}</div>` : ''}
+          <div style="font-size: ${card.labelFontSize}px; color: ${card.labelColor}; margin-bottom: 5px;">${card.cardStyle === 'plain' ? 'رقم الكرت / اسم المستخدم' : '№ رقم الكرت / بيانات الدخول'}</div>
+          ${card.textStyles?.username?.show !== false ? `<div style="${getCardTextCss(card, 'username')}font-weight:bold;letter-spacing:3px;text-shadow:${card.cardStyle === 'plain' ? 'none' : '0 3px 10px rgba(0,0,0,0.5)'};">${escapeHtml(card.username)}</div>` : ''}
         </div>
         <div style="grid-area:info; min-width:0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: ${card.infoFontSize}px;">
           <div style="background: ${c.panel}; padding: 8px; border-radius: 10px; text-align: center; border: 1px solid ${c.accent};">
