@@ -945,7 +945,9 @@ const fontFamilies: any = {
         : ''
       const safeBackgroundImage = /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(rawBackgroundImage) &&
         rawBackgroundImage.length <= 200000 ? rawBackgroundImage : ''
-      const restoredCardStyle = allowedStyles.includes(rawSettings.cardStyle) ? rawSettings.cardStyle : 'colored'
+      const restoredCardStyle = allowedStyles.includes(rawSettings.cardStyle)
+        ? rawSettings.cardStyle
+        : allowedStyles.includes(template.cardStyle) ? template.cardStyle : 'colored'
       const restoredColorScheme = Object.prototype.hasOwnProperty.call(colorSchemes, rawSettings.colorScheme)
         ? rawSettings.colorScheme
         : 'blue-gold'
