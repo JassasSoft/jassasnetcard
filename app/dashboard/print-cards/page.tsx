@@ -373,6 +373,8 @@ export default function PrintCardsPage() {
     (DEFAULT_TEXT_STYLES as any)[selectedTextStyleKey]
 
   const changeTemplateCategory = (category: string) => {
+    // Keep edits intact when the active category is tapped again.
+    if (category === templateCategory) return
     // Apply a complete starter template so category changes cannot retain
     // the previous category's shape, border, typography, or visual effects.
     const firstTemplate = CARD_DESIGN_TEMPLATES.find((template) => template.category === category)
