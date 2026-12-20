@@ -8239,3 +8239,10 @@ html[data-auth-theme="light"] .print-cards-shell .jassas-template-search input::
 .print-cards-shell[data-card-style="plain"] .print-cards-row input[type="range"]::-moz-range-thumb {
   background: #111827 !important;
 }
+
+.print-cards-shell[data-card-style="plain"] .studio-preview-caption {
+  color: #4b5563 !important;
+}
+.print-cards-shell[data-card-style="plain"] .studio-preview-caption span {
+  color: #111827 !important;
+}
