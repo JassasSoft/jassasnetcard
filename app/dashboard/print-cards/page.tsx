@@ -364,22 +364,34 @@ export default function PrintCardsPage() {
     const nextEffect = category === 'plain-simple' ? 'plain' : category === 'plain-luxury' ? '3d' : category === 'color-simple' ? 'gradient' : '3d'
     setTemplateCategory(category)
     setActiveDesignTemplate('')
-    setFormData((current) => ({
-      ...current, cardStyle: nextStyle,
-      colorScheme: isPlain ? 'white-blue' : category === 'color-simple' ? 'blue-green' : 'blue-gold',
-      cardEffect: nextEffect, cardBackgroundImage: isPlain ? '' : current.cardBackgroundImage,
-      usernameColor: isPlain ? '#111827' : '#FFD700',
-      networkColor: isPlain ? '#111827' : '#172033',
-      cardNumberColor: isPlain ? '#111827' : '#172033',
-      infoColor: isPlain ? '#111827' : '#172033',
-      labelColor: isPlain ? '#4b5563' : '#374151',
-      borderColor: isPlain ? '#111827' : '#2563eb',
-      textStyles: normalizeTextStylesForCardStyle(
-        isPlain ? current.textStyles : undefined,
-        nextStyle,
-        isPlain ? 'white-blue' : category === 'color-simple' ? 'blue-green' : 'blue-gold'
-      ),
-    }))
+    const nextScheme = isPlain ? 'white-blue' : category === 'color-simple' ? 'blue-green' : 'blue-gold'
+    const nextPalette = colorSchemes[nextScheme] || colorSchemes['blue-gold']
+    setFormData((current) => {
+      const normalized = normalizeTextStylesForCardStyle(current.textStyles, nextStyle, nextScheme)
+      const nextTextStyles = Object.fromEntries(Object.entries(normalized).map(([key, config]) => [
+        key,
+        {
+          ...config,
+          color: isPlain ? '#111827' : nextPalette.text,
+          borderColor: isPlain ? '#9ca3af' : nextPalette.accent,
+          background: isPlain ? (config.background === 'transparent' ? 'transparent' : '#f3f4f6') : 'transparent',
+        },
+      ])) as typeof DEFAULT_TEXT_STYLES
+      return {
+        ...current,
+        cardStyle: nextStyle,
+        colorScheme: nextScheme,
+        cardEffect: nextEffect,
+        cardBackgroundImage: isPlain ? '' : current.cardBackgroundImage,
+        usernameColor: isPlain ? '#111827' : nextPalette.text,
+        networkColor: isPlain ? '#111827' : nextPalette.text,
+        cardNumberColor: isPlain ? '#111827' : nextPalette.text,
+        infoColor: isPlain ? '#111827' : nextPalette.text,
+        labelColor: isPlain ? '#4b5563' : nextPalette.text,
+        borderColor: isPlain ? '#111827' : nextPalette.accent,
+        textStyles: nextTextStyles,
+      }
+    })
   }
 
   const studioSectionSteps = [
@@ -617,7 +629,13 @@ export default function PrintCardsPage() {
       infoColor: isMonochromeCategory ? '#111827' : safeDesignColor(design.infoColor, resolvedTextColor),
       labelColor: isMonochromeCategory ? '#4b5563' : safeDesignColor(design.labelColor, resolvedTextColor),
       textStyles: resolvedTextStyles,
-      cardBackgroundImage: isMonochromeCategory ? '' : current.cardBackgroundImage,
+      cardBackgroundImage: isMonochromeCategory ? '' : (
+        typeof design.cardBackgroundImage === 'string' &&
+        /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(design.cardBackgroundImage) &&
+        design.cardBackgroundImage.length <= 200000
+          ? design.cardBackgroundImage
+          : ''
+      ),
     }))
     setTemplateCategory(resolvedCategory)
     setActiveDesignTemplate(templateId)
