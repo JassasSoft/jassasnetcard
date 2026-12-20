@@ -788,7 +788,7 @@ const fontFamilies: any = {
   }
 
   const getCardShapeStyle = (shape: string) => ({
-    borderRadius: '13px',
+    borderRadius: '14px',
     aspectRatio: shape === 'square' ? '1 / 1' : '1.78 / 1',
   })
 
