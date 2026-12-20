@@ -1,7 +1,5 @@
 "use client"
 
-import Link from "next/link"
-
 import { useCallback, useEffect, useState } from "react"
 import { useRouter } from "next/navigation"
 import BrandLogo from "@/components/BrandLogo"
@@ -51,6 +49,11 @@ function DashboardIcon({
       "M5 16h14a3 3 0 0 0 .4-6A7.5 7.5 0 0 0 5 8a4 4 0 0 0 0 8Z",
       "M8 20h8",
       "M12 16v4",
+    ],
+    wallet: [
+      "M4 6.5A2.5 2.5 0 0 1 6.5 4H20v16H6.5A2.5 2.5 0 0 1 4 17.5Z",
+      "M4 8h16",
+      "M16 13h.01",
     ],
     arrow: ["M5 12h14", "m12 5 7 7-7 7"],
     logout: ["M10 17l5-5-5-5", "M15 12H3", "M12 3h6a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3h-6"],
@@ -393,6 +396,36 @@ export default function DashboardPage() {
           <div className="dashboard-action-grid">
             <button
               type="button"
+              className="dashboard-action-card"
+              onClick={() => router.push("/dashboard/settings")}
+            >
+              <span className="dashboard-action-icon">
+                <DashboardIcon name="shield" size={25} />
+              </span>
+              <span className="dashboard-action-copy">
+                <strong>إعدادات الحساب</strong>
+                <small>حدّث الاسم ورقم الهاتف وراجع بيانات حسابك</small>
+              </span>
+              <span className="dashboard-action-arrow"><DashboardIcon name="arrow" size={19} /></span>
+            </button>
+
+            <button
+              type="button"
+              className="dashboard-action-card"
+              onClick={() => router.push("/dashboard/help")}
+            >
+              <span className="dashboard-action-icon stat-icon-gold">
+                <DashboardIcon name="spark" size={25} />
+              </span>
+              <span className="dashboard-action-copy">
+                <strong>مركز المساعدة</strong>
+                <small>إرشادات التصميم والطباعة والرصيد والاتصال</small>
+              </span>
+              <span className="dashboard-action-arrow"><DashboardIcon name="arrow" size={19} /></span>
+            </button>
+
+            <button
+              type="button"
               className="dashboard-action-card dashboard-action-primary"
               onClick={() => router.push("/dashboard/print-cards")}
             >
@@ -425,19 +458,39 @@ export default function DashboardPage() {
               </span>
             </button>
 
-            <article className="dashboard-action-card dashboard-router-card">
+            <button
+              type="button"
+              className="dashboard-action-card"
+              onClick={() => router.push("/dashboard/billing")}
+            >
+              <span className="dashboard-action-icon stat-icon-gold">
+                <DashboardIcon name="wallet" size={25} />
+              </span>
+              <span className="dashboard-action-copy">
+                <strong>الاشتراك والرصيد</strong>
+                <small>تابع رصيد الكروت وخطة الاشتراك وسجل المعاملات</small>
+              </span>
+              <span className="dashboard-action-arrow"><DashboardIcon name="arrow" size={19} /></span>
+            </button>
+
+            <button
+              type="button"
+              className="dashboard-action-card dashboard-router-card"
+              onClick={() => router.push("/dashboard/mikrotik")}
+            >
               <span className="dashboard-action-icon router-action-icon">
                 <DashboardIcon name="router" size={25} />
               </span>
               <span className="dashboard-action-copy">
-                <strong>تكامل MikroTik</strong>
-                <small>تحقق من إعداد الراوتر وربطه قبل اعتماد التوليد المباشر</small>
+                <strong>أجهزة MikroTik</strong>
+                <small>اعرض الأجهزة المحفوظة وحالة الاتصال الحالية</small>
                 <span className="dashboard-integration-status">
                   <DashboardIcon name="alert" size={14} />
-                  يحتاج إلى التحقق من الاتصال
+                  أوامر الربط متوقفة لحين اكتمال التفويض الآمن
                 </span>
               </span>
-            </article>
+              <span className="dashboard-action-arrow"><DashboardIcon name="arrow" size={19} /></span>
+            </button>
           </div>
         </section>
 
@@ -451,16 +504,6 @@ export default function DashboardPage() {
           </div>
           <span className="dashboard-account-role">عميل</span>
         </section>
-
-        <nav className="dashboard-info-links" aria-label="معلومات وخدمات جساس">
-          <Link href="/academy">أكاديمية جساس</Link>
-          <Link href="/mikrotik">إدارة MikroTik</Link>
-          <Link href="/rewards">مكافآت جساس</Link>
-          <Link href="/help">مركز المساعدة</Link>
-          <Link href="/about">عن التطبيق</Link>
-          <Link href="/privacy">الخصوصية</Link>
-          <Link href="/terms">الشروط والأحكام</Link>
-        </nav>
 
         <footer className="dashboard-footer">
           <BrandLogo compact />
@@ -485,7 +528,7 @@ export default function DashboardPage() {
           onClick={() => router.push("/dashboard/print-cards")}
         >
           <DashboardIcon name="cards" size={21} />
-          <span>الكروت والطباعة</span>
+          <span>الطباعة</span>
         </button>
         <button
           type="button"
@@ -494,6 +537,14 @@ export default function DashboardPage() {
         >
           <DashboardIcon name="package" size={21} />
           <span>الخزنة</span>
+        </button>
+        <button
+          type="button"
+          className="dashboard-nav-item"
+          onClick={() => router.push("/dashboard/billing")}
+        >
+          <DashboardIcon name="wallet" size={21} />
+          <span>الاشتراك</span>
         </button>
         <button
           type="button"
