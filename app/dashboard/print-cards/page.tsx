@@ -347,6 +347,7 @@ export default function PrintCardsPage() {
     cardBackgroundImage: '',
     cardEffect: '3d',
     colorScheme: 'blue-gold',
+    accentColor: '#f7d77a',
     cardShape: 'rectangle',
     enableQR: true,
     qrSize: 55,
@@ -532,6 +533,7 @@ export default function PrintCardsPage() {
   const createDesignSnapshot = (source: typeof formData) => ({
     cardStyle: source.cardStyle,
     colorScheme: source.colorScheme,
+    accent: source.accentColor,
     cardBackgroundImage: source.cardBackgroundImage,
     cardEffect: source.cardEffect,
     cardShape: source.cardShape,
@@ -626,6 +628,7 @@ export default function PrintCardsPage() {
       ...current,
       cardStyle: resolvedCardStyle,
       colorScheme: resolvedColorScheme,
+      accentColor: isMonochromeCategory ? '#111827' : resolvedAccent,
       cardEffect: isMonochromeCategory ? (['plain', '3d', 'shadow'].includes(design.cardEffect) ? design.cardEffect : resolvedCategory === 'plain-luxury' ? '3d' : 'plain') : allowedEffects.includes(design.cardEffect) ? design.cardEffect : current.cardEffect,
       cardShape: allowedShapes.includes(design.cardShape) ? design.cardShape : current.cardShape,
       borderWidth: Number.isFinite(Number(design.borderWidth)) ? Math.min(8, Math.max(1, Number(design.borderWidth))) : current.borderWidth,
@@ -754,7 +757,7 @@ export default function PrintCardsPage() {
     'lime-green': { bg: 'linear-gradient(135deg, #263B16 0%, #5F8F24 45%, #B7F34A 100%)', accent: '#B7F34A', text: '#FFFFFF', border: '#D9FF83' },
   }
 
-  const getCardColors = (style: string, scheme: string, accentOverride?: string, textOverride?: string) => {
+  const getCardColors = (style: string, scheme: string, accentOverride?: string, borderOverride?: string, textOverride?: string) => {
   const base =
     style === "plain"
       ? { bg: "#ffffff", accent: "#111827", text: "#111827", border: "#111827" }
@@ -782,10 +785,13 @@ export default function PrintCardsPage() {
   const safeText = monochrome
     ? '#111827'
     : (typeof textOverride === 'string' && /^#[0-9a-f]{6}$/i.test(textOverride) ? textOverride : base.text)
+  const safeBorder = monochrome
+    ? '#111827'
+    : (typeof borderOverride === 'string' && /^#[0-9a-f]{6}$/i.test(borderOverride) ? borderOverride : base.border)
   const resolvedBase = {
     ...base,
     accent: safeAccent,
-    border: monochrome ? '#111827' : safeAccent,
+    border: safeBorder,
     text: safeText,
   }
 
@@ -2083,12 +2089,13 @@ const fontFamilies: any = {
                 setFormData((current) => ({
                   ...current,
                   colorScheme: nextScheme,
+                  accentColor: palette.accent,
                   usernameColor: palette.text,
                   networkColor: palette.text,
                   cardNumberColor: palette.text,
                   infoColor: palette.text,
                   labelColor: palette.text,
-                  borderColor: palette.accent,
+                  borderColor: palette.border,
                   textStyles: Object.fromEntries(Object.entries(current.textStyles).map(([key, config]) => [key, {
                     ...config,
                     color: palette.text,
