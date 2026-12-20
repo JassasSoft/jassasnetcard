@@ -333,7 +333,7 @@ export default function PrintCardsPage() {
     colsCount: 3,
     cardStyle: 'colored',
     cardBackgroundImage: '',
-    cardEffect: 'gradient',
+    cardEffect: '3d',
     colorScheme: 'blue-gold',
     cardShape: 'rectangle',
     enableQR: true,
@@ -348,10 +348,10 @@ export default function PrintCardsPage() {
     cardNumberColor: '#FFD700',
     infoColor: '#ffffff',
     labelColor: '#e0e0e0',
-    borderWidth: 2,
+    borderWidth: 3,
     borderStyle: 'solid',
-    borderColor: '#FFD700',
-    fontFamily: 'default'
+    borderColor: '#f7d77a',
+    fontFamily: 'kufi'
   })
 
   const selectedTextStyle =
@@ -572,14 +572,22 @@ export default function PrintCardsPage() {
       resolvedCardStyle,
       resolvedColorScheme
     )
+    const hasSavedFieldStyles = Boolean(
+      design.textStyles && typeof design.textStyles === 'object' && !Array.isArray(design.textStyles)
+    )
     const resolvedTextStyles = Object.fromEntries(
       Object.entries(normalizedStyles).map(([key, config]) => {
-        const source = design.textStyles?.[key] || {}
+        const source = hasSavedFieldStyles ? design.textStyles?.[key] || {} : {}
+        const sourceColor = hasSavedFieldStyles ? safeDesignColor(source.color, resolvedTextColor) : resolvedTextColor
+        const sourceBorderColor = hasSavedFieldStyles ? safeDesignColor(source.borderColor, resolvedAccent) : resolvedAccent
+        const sourceFont = hasSavedFieldStyles && allowedFonts.includes(source.fontFamily) && source.fontFamily !== 'default'
+          ? source.fontFamily
+          : (allowedFonts.includes(design.fontFamily) ? design.fontFamily : config.fontFamily)
         return [key, {
           ...config,
-          color: isMonochromeCategory ? '#111827' : safeDesignColor(source.color, resolvedTextColor),
-          borderColor: isMonochromeCategory ? '#9ca3af' : safeDesignColor(source.borderColor, resolvedAccent),
-          fontFamily: allowedFonts.includes(source.fontFamily) ? source.fontFamily : (allowedFonts.includes(design.fontFamily) ? design.fontFamily : config.fontFamily),
+          color: isMonochromeCategory ? '#111827' : sourceColor,
+          borderColor: isMonochromeCategory ? '#9ca3af' : sourceBorderColor,
+          fontFamily: sourceFont,
         }]
       })
     ) as typeof DEFAULT_TEXT_STYLES
@@ -1081,7 +1089,7 @@ const fontFamilies: any = {
     const shapeStyle = getCardShapeStyle(card.cardShape)
     const monochrome = card.cardStyle === 'plain'
     let shadow = monochrome ? 'none' : '0 10px 30px rgba(0,0,0,0.3)'
-    let border = monochrome ? '1px solid #111827' : card.borderWidth + 'px ' + card.borderStyle + ' ' + (/^#[0-9a-f]{6}$/i.test(String(card.borderColor)) ? card.borderColor : c.border)
+    let border = monochrome ? card.borderWidth + 'px ' + card.borderStyle + ' #111827' : card.borderWidth + 'px ' + card.borderStyle + ' ' + (/^#[0-9a-f]{6}$/i.test(String(card.borderColor)) ? card.borderColor : c.border)
     let extraStyle: any = {}
     if (card.cardEffect === '3d') {
       shadow = monochrome
@@ -1325,7 +1333,7 @@ const fontFamilies: any = {
 
     const monochrome = card.cardStyle === 'plain'
     let shadow = monochrome ? 'none' : '0 10px 30px rgba(0,0,0,0.3)'
-    let border = monochrome ? '1px solid #111827' : card.borderWidth + 'px ' + card.borderStyle + ' ' + (/^#[0-9a-f]{6}$/i.test(String(card.borderColor)) ? card.borderColor : c.border)
+    let border = monochrome ? card.borderWidth + 'px ' + card.borderStyle + ' #111827' : card.borderWidth + 'px ' + card.borderStyle + ' ' + (/^#[0-9a-f]{6}$/i.test(String(card.borderColor)) ? card.borderColor : c.border)
     if (card.cardEffect === '3d') {
       shadow = monochrome ? '0 5px 0 rgba(17,24,39,.14), inset 0 1px 0 #ffffff, inset 0 -2px 0 rgba(17,24,39,.12)' : '0 20px 50px rgba(0,0,0,0.5), inset 0 2px 10px rgba(255,255,255,0.3), inset 0 -2px 10px rgba(0,0,0,0.2)'
       border = (card.borderWidth + 2) + 'px ' + card.borderStyle + ' ' + (monochrome ? '#111827' : c.accent)
@@ -1353,8 +1361,8 @@ const fontFamilies: any = {
             ${card.qrEnabled ? `<div style="background:#fff; border-radius:10px; padding:4px; box-shadow:0 4px 15px rgba(0,0,0,0.3); border:2px solid ${c.accent};">
               <img src="${qrDataUrl}" width="${card.qrSize}" height="${card.qrSize}" alt="QR Code" style="display:block; width:${card.qrSize}px; height:${card.qrSize}px;" />
             </div>` : ''}
-            ${card.rechargeText && card.textStyles?.recharge?.show !== false ? `<div style="background:${c.rechargeBg}; border-radius:10px; padding:6px 10px; box-shadow:0 4px 15px rgba(37,99,235,0.35); border:1px solid ${c.accent};">
-              <div style="${getCardTextCss(card, 'recharge')}font-weight:bold;white-space:nowrap;text-shadow:0 2px 5px rgba(0,0,0,0.3);">⚡ ${escapeHtml(card.rechargeText)}</div>
+            ${card.rechargeText && card.textStyles?.recharge?.show !== false ? `<div style="background:${c.rechargeBg}; border-radius:10px; padding:6px 10px; box-shadow:${card.cardStyle === 'plain' ? 'none' : '0 4px 15px rgba(37,99,235,0.35)'}; border:1px solid ${c.accent};">
+              <div style="${getCardTextCss(card, 'recharge')}font-weight:bold;white-space:nowrap;text-shadow:${card.cardStyle === 'plain' ? 'none' : '0 2px 5px rgba(0,0,0,0.3)'};">${card.cardStyle === 'plain' ? 'نص الشحن: ' : '⚡ '}${escapeHtml(card.rechargeText)}</div>
             </div>` : ''}
           </div>` : ''}
         </div>
@@ -1381,7 +1389,7 @@ const fontFamilies: any = {
           </div>
         </div>
         ${card.distributor && card.textStyles?.distributor?.show !== false ? `<div style="grid-column:1 / -1; margin-top:0;${getCardTextCss(card, 'distributor')}">الموزع: ${escapeHtml(card.distributor)}</div>` : ''}
-        ${card.specialOffer && card.textStyles?.offer?.show !== false ? `<div style="grid-column:1 / -1; margin-top:0;position:relative;z-index:1;${getCardTextCss(card, 'offer')}">✦ ${escapeHtml(card.specialOffer)}</div>` : ''}
+        ${card.specialOffer && card.textStyles?.offer?.show !== false ? `<div style="grid-column:1 / -1; margin-top:0;position:relative;z-index:1;${getCardTextCss(card, 'offer')}background:${card.textStyles?.offer?.background && card.textStyles.offer.background !== 'transparent' ? card.textStyles.offer.background : c.offerBg};border:${Number(card.textStyles?.offer?.borderWidth) > 0 ? getCardTextStyle(card, 'offer').border : '1px solid ' + c.accent};border-radius:8px;padding:6px;text-align:center;">✦ ${escapeHtml(card.specialOffer)}</div>` : ''}
         ${card.customMessage && card.textStyles?.customMessage?.show !== false ? `<div style="grid-column:1 / -1; margin-top:0;position:relative;z-index:1;${getCardTextCss(card, 'customMessage')}">${escapeHtml(card.customMessage)}</div>` : ''}
         ${card.textStyles?.warning?.show !== false ? `<div style="grid-column:1 / -1; position:relative;z-index:1;margin-top:0;${getCardTextCss(card, 'warning')}line-height:1.6;font-weight:600;">احتفظ بهذا الكرت بعد التسجيل لاستكمال المدة والاستفادة من الباقة كاملة</div>` : ''}
             <div style="grid-column:1 / -1; position:relative; z-index:1; text-align:center; margin-top:0; padding-top:6px; border-top:1px solid ${c.accent}; font-size:10px; opacity:0.8; color:${c.text};">جساس نت كرت – JASSAS NET CARD</div>
@@ -1490,8 +1498,8 @@ const fontFamilies: any = {
                       </div>
                     )}
                     {previewCard.rechargeText && previewCard.textStyles?.recharge?.show !== false && (
-                      <div style={{ background: previewCard.colors.rechargeBg, borderRadius: '10px', padding: '6px 10px', boxShadow: '0 4px 15px rgba(37,99,235,0.35)', border: '1px solid ' + previewCard.colors.accent }}>
-                        <div style={{ fontWeight: 'bold', whiteSpace: 'nowrap', textShadow: '0 2px 5px rgba(0,0,0,0.3)', ...getCardTextStyle(previewCard, 'recharge') }}>⚡ {previewCard.rechargeText}</div>
+                      <div style={{ background: previewCard.colors.rechargeBg, borderRadius: '10px', padding: '6px 10px', boxShadow: previewCard.cardStyle === 'plain' ? 'none' : '0 4px 15px rgba(37,99,235,0.35)', border: '1px solid ' + previewCard.colors.accent }}>
+                        <div style={{ fontWeight: 'bold', whiteSpace: 'nowrap', textShadow: previewCard.cardStyle === 'plain' ? 'none' : '0 2px 5px rgba(0,0,0,0.3)', ...getCardTextStyle(previewCard, 'recharge') }}>{previewCard.cardStyle === 'plain' ? 'نص الشحن: ' : '⚡ '}{previewCard.rechargeText}</div>
                       </div>
                     )}
                   </div>
