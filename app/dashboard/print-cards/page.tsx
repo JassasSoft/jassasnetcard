@@ -1630,6 +1630,11 @@ const fontFamilies: any = {
               </div>
             </div>
           </div>
+          <div className="studio-preview-caption" aria-label="مقاسات الطباعة">
+            <span>الورق: {formData.paperSize}</span>
+            <span>عرض الكرت: {formData.cardWidthMm} مم</span>
+            <span>الأعمدة: {formData.colsCount}</span>
+          </div>
         </div>
 
 
