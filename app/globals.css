@@ -7164,8 +7164,6 @@ html[data-auth-theme="dark"] .print-cards-shell .print-cards-settings > .print-c
   background: #f3f4f6 !important;
   box-shadow: none !important;
 }
-.print-cards-shell .studio-preview-card h3,
-.print-cards-shell .studio-preview-card > div { font-family: inherit !important; }
 .print-cards-shell .studio-preview-caption { color: #7b6845 !important; }
 .print-cards-shell .studio-workspace-tabs {
   display: flex !important;
@@ -7569,14 +7567,14 @@ html[data-auth-theme="dark"] .print-cards-shell .print-cards-settings #studio-fi
   .print-cards-shell .studio-preview-card {
     max-width: min(100%,430px) !important;
     max-height: 39svh !important;
-    border-radius: 15px !important;
-    gap: 5px !important;
-    padding: 9px !important;
+    border-radius: 13px !important;
+    gap: 6px !important;
+    padding: 10px !important;
   }
-  .print-cards-shell .studio-preview-card::before { inset: 6px; border-radius: 10px; }
+  .print-cards-shell .studio-preview-card::before { inset: 10px; border-radius: 12px; }
   .print-cards-shell .studio-preview-card > div[style*="grid-area: header"],
-  .print-cards-shell .studio-preview-card > div[style*="grid-area: username"],
-  .print-cards-shell .studio-preview-card > div[style*="grid-area: info"] { border-radius: 9px !important; }
+  .print-cards-shell .studio-preview-card > div[style*="grid-area: username"] { border-radius: 12px !important; }
+  .print-cards-shell .studio-preview-card > div[style*="grid-area: info"] { border-radius: 10px !important; }
   .print-cards-shell .studio-workspace-tabs { margin-top: 8px !important; padding: 5px !important; }
   .print-cards-shell .studio-workspace-tabs > button { flex-basis: 140px !important; min-height: 48px !important; }
   .print-cards-shell .studio-stepper-wrap { margin-bottom: 11px !important; }
@@ -7626,7 +7624,7 @@ html[data-auth-theme="dark"] .print-cards-shell .print-cards-settings #studio-fi
 }
 @media (max-width: 720px) {
   .print-cards-shell button { font-size: 12px !important; }
-  .print-cards-shell .studio-preview-card { grid-template-columns: minmax(0,.88fr) minmax(0,1.12fr) !important; }
+  .print-cards-shell .studio-preview-card { grid-template-columns: minmax(0,.92fr) minmax(0,1.08fr) !important; }
 }
 
 
