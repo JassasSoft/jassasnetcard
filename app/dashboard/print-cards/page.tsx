@@ -615,7 +615,7 @@ export default function PrintCardsPage() {
       borderStyle: ['solid', 'dashed', 'dotted'].includes(design.borderStyle) ? design.borderStyle : current.borderStyle,
       borderColor: isMonochromeCategory ? '#111827' : /^#[0-9a-f]{6}$/i.test(String(design.borderColor)) ? design.borderColor : current.borderColor,
       fontFamily: allowedFonts.includes(design.fontFamily) ? design.fontFamily : current.fontFamily,
-      usernameColor: isMonochromeCategory ? '#111827' : safeDesignColor(design.usernameColor, resolvedTextColor),
+      usernameColor: isMonochromeCategory ? '#111827' : (resolvedTextStyles.username?.color || safeDesignColor(design.usernameColor, resolvedTextColor)),
       networkFontSize: Number.isFinite(Number(design.networkFontSize)) ? Math.min(40, Math.max(8, Number(design.networkFontSize))) : current.networkFontSize,
       cardNumberFontSize: Number.isFinite(Number(design.cardNumberFontSize)) ? Math.min(40, Math.max(8, Number(design.cardNumberFontSize))) : current.cardNumberFontSize,
       infoFontSize: Number.isFinite(Number(design.infoFontSize)) ? Math.min(30, Math.max(8, Number(design.infoFontSize))) : current.infoFontSize,
@@ -1914,7 +1914,18 @@ const fontFamilies: any = {
 
           {formData.cardStyle !== 'plain' && (
             <InputRow activeField={activeField} label="لون اسم المستخدم" icon="◈" fieldId="usernameColor">
-              <input type="color" value={formData.usernameColor} onChange={(e) => { setFormData({...formData, usernameColor: e.target.value}); setActiveField('usernameColor') }} style={{ flex: 1, height: '45px', border: 'none', borderRadius: '8px', cursor: 'pointer' }} />
+              <input type="color" value={formData.usernameColor} onChange={(e) => {
+                const nextColor = e.target.value
+                setFormData((current) => ({
+                  ...current,
+                  usernameColor: nextColor,
+                  textStyles: {
+                    ...current.textStyles,
+                    username: { ...current.textStyles.username, color: nextColor },
+                  },
+                }))
+                setActiveField('usernameColor')
+              }} style={{ flex: 1, height: '45px', border: 'none', borderRadius: '8px', cursor: 'pointer' }} />
             </InputRow>
           )}
 
