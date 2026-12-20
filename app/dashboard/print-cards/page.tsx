@@ -754,7 +754,7 @@ export default function PrintCardsPage() {
     'lime-green': { bg: 'linear-gradient(135deg, #263B16 0%, #5F8F24 45%, #B7F34A 100%)', accent: '#B7F34A', text: '#FFFFFF', border: '#D9FF83' },
   }
 
-  const getCardColors = (style: string, scheme: string) => {
+  const getCardColors = (style: string, scheme: string, accentOverride?: string, textOverride?: string) => {
   const base =
     style === "plain"
       ? { bg: "#ffffff", accent: "#111827", text: "#111827", border: "#111827" }
@@ -774,16 +774,29 @@ export default function PrintCardsPage() {
         }
       : (colorSchemes[scheme] || colorSchemes["blue-gold"]);
 
-  const light = style === "plain" || (style === "three-color" && scheme === "white-blue");
+  const monochrome = style === "plain"
+  const light = monochrome || (style === "three-color" && scheme === "white-blue")
+  const safeAccent = monochrome
+    ? '#111827'
+    : (typeof accentOverride === 'string' && /^#[0-9a-f]{6}$/i.test(accentOverride) ? accentOverride : base.accent)
+  const safeText = monochrome
+    ? '#111827'
+    : (typeof textOverride === 'string' && /^#[0-9a-f]{6}$/i.test(textOverride) ? textOverride : base.text)
+  const resolvedBase = {
+    ...base,
+    accent: safeAccent,
+    border: monochrome ? '#111827' : safeAccent,
+    text: safeText,
+  }
 
   return {
-    ...base,
+    ...resolvedBase,
     panel: light ? "#f3f4f6" : "rgba(0,0,0,0.3)",
     panelStrong: light ? "#ffffff" : "rgba(0,0,0,0.3)",
     panelAlt: light ? "#f8fafc" : "rgba(255,255,255,0.1)",
     labelText: light ? "#4b5563" : "#e5e7eb",
-    infoText: light ? "#111827" : base.text,
-    numberText: light ? "#111827" : base.accent,
+    infoText: light ? "#111827" : safeText,
+    numberText: light ? "#111827" : safeAccent,
     offerBg: style === "plain" ? "#f3f4f6" : light ? "#ede9fe" : "rgba(215,175,80,0.2)",
     offerText: style === "plain" ? "#374151" : light ? "#5b21b6" : "#f7d77a",
     rechargeBg: style === "plain" ? "#e5e7eb" : "linear-gradient(135deg, #2563eb, #7c3aed)",
@@ -975,7 +988,7 @@ const fontFamilies: any = {
         textStyles: sanitizeTextStyles(template.textStyles ?? rawSettings.textStyles),
       }
 
-      const fallbackColors = getCardColors(safeSettings.cardStyle, safeSettings.colorScheme)
+      const fallbackColors = getCardColors(safeSettings.cardStyle, safeSettings.colorScheme, safeSettings.borderColor, safeSettings.labelColor)
 
       // Preserve the exact palette saved with the original print batch.
       // Only allow safe CSS color values; fall back per property if invalid.
@@ -1138,7 +1151,7 @@ const fontFamilies: any = {
     cardBackgroundImage: formData.cardBackgroundImage,
     cardEffect: formData.cardEffect,
     cardShape: formData.cardShape,
-    colors: getCardColors(formData.cardStyle, formData.colorScheme),
+    colors: getCardColors(formData.cardStyle, formData.colorScheme, formData.borderColor, formData.labelColor),
     usernameColor: formData.usernameColor,
     networkFontSize: formData.networkFontSize,
     cardNumberFontSize: formData.cardNumberFontSize,
