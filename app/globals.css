@@ -7133,7 +7133,7 @@ html[data-auth-theme="dark"] .print-cards-shell .print-cards-settings > .print-c
 .print-cards-shell .studio-preview-card {
   max-width: min(100%,520px) !important;
   min-height: 0 !important;
-  padding: clamp(12px,2.2vw,20px) !important;
+  padding: 10px !important;
   animation: studio-card-enter .5s cubic-bezier(.2,.8,.2,1) both;
 }
 .print-cards-shell .studio-preview-card::before {
