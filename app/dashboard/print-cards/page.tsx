@@ -111,6 +111,18 @@ const CARD_DESIGN_TEMPLATES = [
   { id: 'color-amethyst', name: 'جمشت فضي', note: 'ملون فاخر · بنفسجي وفضي', category: 'color-luxury', cardStyle: 'colored', colorScheme: 'purple-silver', cardEffect: '3d', cardShape: 'rectangle', borderWidth: 2, borderColor: '#d8b4fe', accent: '#e9d5ff', textColor: '#ffffff', fontFamily: 'arabic' },
 ] as const
 
+const INITIAL_ROYAL_TEXT_STYLES = Object.fromEntries(
+  Object.entries(DEFAULT_TEXT_STYLES).map(([key, config]) => [
+    key,
+    {
+      ...config,
+      color: key === 'username' || key === 'customMessage' ? '#f7d77a' : '#fffaf0',
+      borderColor: '#f7d77a',
+      fontFamily: 'kufi',
+    },
+  ])
+) as typeof DEFAULT_TEXT_STYLES;
+
 const sanitizeTextStyles = (value: unknown) => {
   const input = value && typeof value === 'object' && !Array.isArray(value)
     ? value as Record<string, any>
@@ -313,7 +325,7 @@ export default function PrintCardsPage() {
   const [formData, setFormData] = useState({
     profile: 'DEFAULT',
     customMessage: '',
-    textStyles: DEFAULT_TEXT_STYLES,
+    textStyles: INITIAL_ROYAL_TEXT_STYLES,
     validity: '1',
     validityType: 'no-expiry',
     userDuration: '1',
@@ -578,7 +590,9 @@ export default function PrintCardsPage() {
     const resolvedTextStyles = Object.fromEntries(
       Object.entries(normalizedStyles).map(([key, config]) => {
         const source = hasSavedFieldStyles ? design.textStyles?.[key] || {} : {}
-        const sourceColor = hasSavedFieldStyles ? safeDesignColor(source.color, resolvedTextColor) : resolvedTextColor
+        const sourceColor = hasSavedFieldStyles
+          ? safeDesignColor(source.color, key === 'username' || key === 'customMessage' ? resolvedAccent : resolvedTextColor)
+          : (key === 'username' || key === 'customMessage' ? resolvedAccent : resolvedTextColor)
         const sourceBorderColor = hasSavedFieldStyles ? safeDesignColor(source.borderColor, resolvedAccent) : resolvedAccent
         const sourceFont = hasSavedFieldStyles && allowedFonts.includes(source.fontFamily) && source.fontFamily !== 'default'
           ? source.fontFamily
