@@ -988,13 +988,14 @@ const fontFamilies: any = {
         networkColor: safeHex(rawSettings.networkColor, '#ffffff'),
         cardNumberColor: safeHex(rawSettings.cardNumberColor, '#FFD700'),
         infoColor: safeHex(rawSettings.infoColor, '#ffffff'),
-        labelColor: safeHex(rawSettings.labelColor, '#e0e0e0'),
-        borderColor: safeHex(rawSettings.borderColor, '#FFD700'),
+        labelColor: rawSettings.cardStyle === 'plain' ? '#4b5563' : safeHex(rawSettings.labelColor, (colorSchemes[rawSettings.colorScheme] || colorSchemes['blue-gold']).text),
+        accentColor: rawSettings.cardStyle === 'plain' ? '#111827' : safeHex(rawSettings.accentColor, (colorSchemes[rawSettings.colorScheme] || colorSchemes['blue-gold']).accent),
+        borderColor: rawSettings.cardStyle === 'plain' ? '#111827' : safeHex(rawSettings.borderColor, (colorSchemes[rawSettings.colorScheme] || colorSchemes['blue-gold']).border),
         customMessage: String(rawSettings.customMessage ?? '').slice(0, 240),
         textStyles: sanitizeTextStyles(template.textStyles ?? rawSettings.textStyles),
       }
 
-      const fallbackColors = getCardColors(safeSettings.cardStyle, safeSettings.colorScheme, safeSettings.borderColor, safeSettings.labelColor)
+      const fallbackColors = getCardColors(safeSettings.cardStyle, safeSettings.colorScheme, safeSettings.accentColor, safeSettings.borderColor, safeSettings.labelColor)
 
       // Preserve the exact palette saved with the original print batch.
       // Only allow safe CSS color values; fall back per property if invalid.
@@ -1157,7 +1158,7 @@ const fontFamilies: any = {
     cardBackgroundImage: formData.cardBackgroundImage,
     cardEffect: formData.cardEffect,
     cardShape: formData.cardShape,
-    colors: getCardColors(formData.cardStyle, formData.colorScheme, formData.borderColor, formData.labelColor),
+    colors: getCardColors(formData.cardStyle, formData.colorScheme, formData.accentColor, formData.borderColor, formData.labelColor),
     usernameColor: formData.usernameColor,
     networkFontSize: formData.networkFontSize,
     cardNumberFontSize: formData.cardNumberFontSize,
@@ -1265,7 +1266,7 @@ const fontFamilies: any = {
       return
     }
 
-    const colors = getCardColors(formData.cardStyle, formData.colorScheme, formData.borderColor, formData.labelColor)
+    const colors = getCardColors(formData.cardStyle, formData.colorScheme, formData.accentColor, formData.borderColor, formData.labelColor)
     const usedNumbers = new Set<string>()
 
     for (let i = 0; i < qty; i++) {
