@@ -870,7 +870,10 @@ const fontFamilies: any = {
       const allowedStyles = ['colored', 'plain', 'three-color', 'luxury']
       const allowedShapes = ['rectangle', 'square']
       const allowedBorders = ['solid', 'dashed', 'dotted']
+      const allowedEffects = ['plain', 'gradient', '3d', 'shadow', 'glow']
       const allowedProfiles = ['DEFAULT', 'PREMIUM', 'BASIC']
+      const allowedValidityTypes = ['no-expiry', 'hour', 'day', 'week', 'month']
+      const allowedTimeTypes = ['hour', 'day', 'week', 'month']
       const safeHex = (value: unknown, fallback: string) =>
         typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value)
           ? value
@@ -896,6 +899,7 @@ const fontFamilies: any = {
         cardBackgroundImage: safeBackgroundImage,
         profile: allowedProfiles.includes(rawSettings.profile) ? rawSettings.profile : 'DEFAULT',
         cardStyle: allowedStyles.includes(rawSettings.cardStyle) ? rawSettings.cardStyle : 'colored',
+        cardEffect: allowedEffects.includes(rawSettings.cardEffect) ? rawSettings.cardEffect : 'gradient',
         colorScheme: Object.prototype.hasOwnProperty.call(colorSchemes, rawSettings.colorScheme)
           ? rawSettings.colorScheme
           : 'blue-gold',
@@ -905,6 +909,21 @@ const fontFamilies: any = {
           ? rawSettings.fontFamily
           : 'default',
         networkName: String(rawSettings.networkName ?? 'Jassas Net').slice(0, 100),
+        validity: String(rawSettings.validity ?? '1').replace(/[^0-9]/g, '').slice(0, 8) || '1',
+        validityType: allowedValidityTypes.includes(rawSettings.validityType) ? rawSettings.validityType : 'no-expiry',
+        cardTime: String(rawSettings.cardTime ?? '1').replace(/[^0-9]/g, '').slice(0, 8) || '1',
+        cardTimeType: allowedTimeTypes.includes(rawSettings.cardTimeType) ? rawSettings.cardTimeType : 'hour',
+        dataPackage: rawSettings.dataPackage === 'limited' ? 'limited' : 'unlimited',
+        dataAmount: String(rawSettings.dataAmount ?? '1').replace(/[^0-9]/g, '').slice(0, 8) || '1',
+        dataUnit: rawSettings.dataUnit === 'MB' ? 'MB' : 'GB',
+        cardPrice: String(rawSettings.cardPrice ?? '500').replace(/[^0-9]/g, '').slice(0, 12),
+        distributor: String(rawSettings.distributor ?? '').slice(0, 100),
+        rechargeText: String(rawSettings.rechargeText ?? '').slice(0, 160),
+        specialOffer: String(rawSettings.specialOffer ?? '').slice(0, 160),
+        usernamePrefix: String(rawSettings.usernamePrefix ?? '86').replace(/[^0-9]/g, '').slice(0, 5),
+        usernameLength: clamp(rawSettings.usernameLength, 8, 6, 20),
+        cardsCount: clamp(rawSettings.cardsCount, 100, 1, 10000),
+        enableQR: rawSettings.enableQR === true,
         colsCount: clamp(rawSettings.colsCount, 3, 1, 6),
         paperSize: ['A4', 'A5', 'Letter'].includes(String(rawSettings.paperSize)) ? String(rawSettings.paperSize) : 'A4',
         cardWidthMm: clamp(rawSettings.cardWidthMm, 70, 50, 100),
