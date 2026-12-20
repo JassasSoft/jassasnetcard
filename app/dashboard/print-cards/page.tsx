@@ -1165,6 +1165,13 @@ const fontFamilies: any = {
       return
     }
 
+    const cleanPrefix = formData.usernamePrefix.replace(/[^0-9]/g, '').slice(0, formData.usernameLength)
+    const availableSuffixes = 10 ** Math.max(0, formData.usernameLength - cleanPrefix.length)
+    if (qty > availableSuffixes) {
+      alert('عدد الكروت المطلوب أكبر من عدد الأرقام الفريدة المتاحة. زِد عدد خانات اسم المستخدم أو قلّل طول البادئة.')
+      return
+    }
+
     let nextIdempotencyKey: string
 
     try {
@@ -1184,7 +1191,7 @@ const fontFamilies: any = {
       do {
         username = generateUsername(formData.usernamePrefix, formData.usernameLength)
         attempts++
-      } while (usedNumbers.has(username) && attempts < 100)
+      } while (usedNumbers.has(username) && attempts < 100000)
 
       if (usedNumbers.has(username)) {
         alert('تعذر توليد أرقام فريدة لهذه الدفعة. زِد طول الرقم أو غيّر البادئة.')
