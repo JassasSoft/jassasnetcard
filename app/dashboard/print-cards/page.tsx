@@ -807,6 +807,16 @@ const fontFamilies: any = {
     aspectRatio: shape === 'square' ? '1 / 1' : '1.78 / 1',
   })
 
+  const getEffectiveCardWidthMm = (paperSize: string, requestedWidth: number, columns: number) => {
+    const paperWidthMm = ({ A4: 210, A5: 148, Letter: 216 } as Record<string, number>)[paperSize] || 210
+    const pageMarginMm = paperSize === 'A5' ? 8 : 15
+    const columnCount = Math.max(1, Math.min(6, Math.floor(Number(columns) || 1)))
+    const gapMm = 12 * 25.4 / 96
+    const availableWidthMm = (paperWidthMm - pageMarginMm * 2 - gapMm * (columnCount - 1)) / columnCount
+    const desiredWidthMm = Math.min(100, Math.max(50, Number(requestedWidth) || 70))
+    return Math.max(1, Math.floor(Math.min(desiredWidthMm, availableWidthMm) * 10) / 10)
+  }
+
   // محرك موحد لتنسيق النصوص في المعاينة وPDF
   const getCardTextStyle = (card: any, key: string) => {
     const defaults = DEFAULT_TEXT_STYLES[key as keyof typeof DEFAULT_TEXT_STYLES];
@@ -1384,7 +1394,8 @@ const fontFamilies: any = {
     const cardsHTML: string[] = []
     const safePaperSize = ['A4', 'A5', 'Letter'].includes(String(printSettings.paperSize)) ? String(printSettings.paperSize) : 'A4'
     const safePaperMargin = safePaperSize === 'A5' ? '8mm' : '15mm'
-    const safeCardWidthMm = Math.round(Math.min(100, Math.max(50, Number(printSettings.cardWidthMm) || 70)))
+    const safeColumns = batch ? Math.max(1, Math.min(6, Number(printSettings.colsCount) || 3)) : 1
+    const safeCardWidthMm = getEffectiveCardWidthMm(safePaperSize, Number(printSettings.cardWidthMm) || 70, safeColumns)
 
     for (const card of cardsToPrint) {
     let qrDataUrl = ''
@@ -1477,7 +1488,7 @@ const fontFamilies: any = {
     `
     cardsHTML.push(cardHTML)
     }
-    printWindow.document.write(`<!DOCTYPE html><html dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Noto+Kufi+Arabic:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet"><title>عينة كرت - ${escapeHtml(printSettings.networkName)}</title><style>@page { size: ${safePaperSize}; margin: ${safePaperMargin}; } body { font-family: Arial, Tahoma, sans-serif; background: #f5f5f5; padding: 20px; } .no-print { background: linear-gradient(135deg, #0f172a, #1e293b); color: #fff; padding: 20px; text-align: center; margin-bottom: 20px; border-radius: 12px; } .no-print button { padding: 12px 25px; margin: 5px; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; } @media print { body { padding: 0; background: #fff; } .no-print { display: none !important; } }</style></head><body><div class="no-print"><h2>▣ عينة الكرت - طباعة PDF</h2><p>حجم الورق: ${safePaperSize} · عرض الكرت: ${safeCardWidthMm} مم · اضغط زر الطباعة واختر حفظ كملف PDF.</p><button onclick="window.print()" style="background: linear-gradient(135deg, #2563eb, #7c3aed); color: #0f172a;">️ طباعة / حفظ PDF</button><button onclick="window.close()" style="background: #ef4444; color: #fff;">إغلاق</button></div><div class="cards-grid" style="display:grid;grid-template-columns:repeat(${batch ? Math.max(1, Math.min(6, Number(printSettings.colsCount) || 3)) : 1},minmax(0,1fr));gap:12px;align-items:start;">${cardsHTML.join('')}</div></body></html>`)
+    printWindow.document.write(`<!DOCTYPE html><html dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Noto+Kufi+Arabic:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet"><title>عينة كرت - ${escapeHtml(printSettings.networkName)}</title><style>@page { size: ${safePaperSize}; margin: ${safePaperMargin}; } body { margin: 0; font-family: Arial, Tahoma, sans-serif; background: #f5f5f5; padding: 20px; } .no-print { background: linear-gradient(135deg, #0f172a, #1e293b); color: #fff; padding: 20px; text-align: center; margin-bottom: 20px; border-radius: 12px; } .no-print button { padding: 12px 25px; margin: 5px; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; } @media print { body { padding: 0; background: #fff; } .no-print { display: none !important; } }</style></head><body><div class="no-print"><h2>▣ عينة الكرت - طباعة PDF</h2><p>حجم الورق: ${safePaperSize} · العرض الفعلي للكرت: ${safeCardWidthMm} مم · الأعمدة: ${safeColumns} · اضغط زر الطباعة واختر حفظ كملف PDF.</p><button onclick="window.print()" style="background: linear-gradient(135deg, #2563eb, #7c3aed); color: #0f172a;">️ طباعة / حفظ PDF</button><button onclick="window.close()" style="background: #ef4444; color: #fff;">إغلاق</button></div><div class="cards-grid" style="display:grid;grid-template-columns:repeat(${safeColumns},minmax(0,1fr));gap:12px;align-items:start;">${cardsHTML.join('')}</div></body></html>`)
     printWindow.document.close()
     return true
   }
@@ -1643,7 +1654,7 @@ const fontFamilies: any = {
           </div>
           <div className="studio-preview-caption" aria-label="مقاسات الطباعة" style={{ direction: 'rtl' }}>
             <span>الورق: {formData.paperSize}</span>
-            <span>عرض الكرت: {formData.cardWidthMm} مم</span>
+            <span>العرض الفعلي: {getEffectiveCardWidthMm(formData.paperSize, formData.cardWidthMm, formData.colsCount)} مم</span>
             <span>الأعمدة: {formData.colsCount}</span>
           </div>
         </div>
@@ -2038,7 +2049,7 @@ const fontFamilies: any = {
             </select>
           </InputRow>
 
-          <InputRow activeField={activeField} label={`عرض الكرت: ${formData.cardWidthMm} مم`} icon="⌁" fieldId="cardWidthMm">
+          <InputRow activeField={activeField} label={`الحد الأقصى لعرض الكرت: ${formData.cardWidthMm} مم`} icon="⌁" fieldId="cardWidthMm">
             <input type="range" min="50" max="100" step="1" value={formData.cardWidthMm}
               onChange={(e) => {
                 setFormData((current) => ({ ...current, cardWidthMm: Number(e.target.value) }))
