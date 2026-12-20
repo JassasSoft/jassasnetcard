@@ -1159,18 +1159,26 @@ const fontFamilies: any = {
       extraStyle.transform = 'scale(1.01)'
     }
     const uploadedBackground = getCardBackgroundImage(card)
-    const backgroundLayers = [uploadedBackground, bg].filter(
+    const gradientBackground = typeof bg === 'string' && /^(linear-gradient|radial-gradient)\(/i.test(bg)
+      ? bg
+      : undefined
+    const backgroundLayers = [uploadedBackground, gradientBackground].filter(
       (layer): layer is string => typeof layer === 'string' && layer.length > 0
     )
+    const solidFallback = typeof bg === 'string' ? bg.match(/#[0-9a-f]{6}/i)?.[0] : undefined
 
     return {
       // Keep the solid fallback separate from layered gradients/images.
       // React warns when the background shorthand and backgroundImage are
       // updated together on the same element.
-      backgroundColor: monochrome ? '#ffffff' : '#1e3c72',
+      backgroundColor: monochrome ? '#ffffff' : (solidFallback || '#1e3c72'),
       backgroundImage: backgroundLayers.length ? backgroundLayers.join(', ') : undefined,
-      backgroundSize: uploadedBackground ? 'cover, cover, 100% 100%' : undefined,
-      backgroundPosition: uploadedBackground ? 'center, center, center' : undefined,
+      backgroundSize: uploadedBackground
+        ? (gradientBackground ? 'cover, cover, 100% 100%' : 'cover, cover')
+        : undefined,
+      backgroundPosition: uploadedBackground
+        ? (gradientBackground ? 'center, center, center' : 'center, center')
+        : undefined,
       boxShadow: shadow,
       borderRadius: shapeStyle.borderRadius,
       aspectRatio: shapeStyle.aspectRatio,
