@@ -542,6 +542,7 @@ export default function PrintCardsPage() {
     borderColor: source.borderColor,
     fontFamily: source.fontFamily,
     fieldFontsExplicit: true,
+    fieldColorsExplicit: true,
     usernameColor: source.usernameColor,
     networkFontSize: source.networkFontSize,
     cardNumberFontSize: source.cardNumberFontSize,
@@ -592,13 +593,25 @@ export default function PrintCardsPage() {
     const hasSavedFieldStyles = Boolean(
       design.textStyles && typeof design.textStyles === 'object' && !Array.isArray(design.textStyles)
     )
+    const hasCustomizedFieldColors = hasSavedFieldStyles && (
+      design.fieldColorsExplicit === true ||
+      Object.entries(design.textStyles || {}).some(([fieldKey, fieldStyle]) => {
+        const defaults = DEFAULT_TEXT_STYLES[fieldKey as keyof typeof DEFAULT_TEXT_STYLES]
+        const style = fieldStyle as any
+        return Boolean(defaults && (
+          (typeof style?.color === 'string' && style.color !== defaults.color) ||
+          (typeof style?.borderColor === 'string' && style.borderColor !== defaults.borderColor)
+        ))
+      })
+    )
     const resolvedTextStyles = Object.fromEntries(
       Object.entries(normalizedStyles).map(([key, config]) => {
         const source = hasSavedFieldStyles ? design.textStyles?.[key] || {} : {}
-        const sourceColor = hasSavedFieldStyles
-          ? safeDesignColor(source.color, key === 'username' || key === 'customMessage' ? resolvedAccent : resolvedTextColor)
-          : (key === 'username' || key === 'customMessage' ? resolvedAccent : resolvedTextColor)
-        const sourceBorderColor = hasSavedFieldStyles ? safeDesignColor(source.borderColor, resolvedAccent) : resolvedAccent
+        const inheritedColor = key === 'username' || key === 'customMessage' ? resolvedAccent : resolvedTextColor
+        const sourceColor = hasCustomizedFieldColors
+          ? safeDesignColor(source.color, inheritedColor)
+          : inheritedColor
+        const sourceBorderColor = hasCustomizedFieldColors ? safeDesignColor(source.borderColor, resolvedAccent) : resolvedAccent
         const sourceFont = hasSavedFieldStyles && allowedFonts.includes(source.fontFamily) &&
           (source.fontFamily !== 'default' || design.fieldFontsExplicit === true)
           ? source.fontFamily
