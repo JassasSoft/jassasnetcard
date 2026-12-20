@@ -541,6 +541,7 @@ export default function PrintCardsPage() {
     borderStyle: source.borderStyle,
     borderColor: source.borderColor,
     fontFamily: source.fontFamily,
+    fieldFontsExplicit: true,
     usernameColor: source.usernameColor,
     networkFontSize: source.networkFontSize,
     cardNumberFontSize: source.cardNumberFontSize,
@@ -598,7 +599,8 @@ export default function PrintCardsPage() {
           ? safeDesignColor(source.color, key === 'username' || key === 'customMessage' ? resolvedAccent : resolvedTextColor)
           : (key === 'username' || key === 'customMessage' ? resolvedAccent : resolvedTextColor)
         const sourceBorderColor = hasSavedFieldStyles ? safeDesignColor(source.borderColor, resolvedAccent) : resolvedAccent
-        const sourceFont = hasSavedFieldStyles && allowedFonts.includes(source.fontFamily) && source.fontFamily !== 'default'
+        const sourceFont = hasSavedFieldStyles && allowedFonts.includes(source.fontFamily) &&
+          (source.fontFamily !== 'default' || design.fieldFontsExplicit === true)
           ? source.fontFamily
           : (allowedFonts.includes(design.fontFamily) ? design.fontFamily : config.fontFamily)
         return [key, {
