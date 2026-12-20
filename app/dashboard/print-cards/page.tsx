@@ -817,6 +817,14 @@ const fontFamilies: any = {
     };
   };
 
+  const getCardBaseBackground = (card: any) => {
+    const background = card.colors?.bg
+    if (card.cardStyle !== 'plain' && card.cardEffect === 'plain' && typeof background === 'string') {
+      return background.match(/#[0-9a-f]{6}/i)?.[0] || '#1e3c72'
+    }
+    return background
+  }
+
   const getCardBackgroundImage = (card: any) => {
     const layers: string[] = []
     if (['colored', 'three-color'].includes(card.cardStyle) && typeof card.cardBackgroundImage === 'string' &&
@@ -1125,7 +1133,7 @@ const fontFamilies: any = {
 
   const getCardStyle = (card: any, isActive: boolean = false) => {
     const c = card.colors
-    let bg = c.bg
+    let bg = getCardBaseBackground(card)
     const shapeStyle = getCardShapeStyle(card.cardShape)
     const monochrome = card.cardStyle === 'plain'
     let shadow = monochrome ? 'none' : '0 10px 30px rgba(0,0,0,0.3)'
@@ -1378,7 +1386,7 @@ const fontFamilies: any = {
     }
 
     const c = card.colors
-    let bg = c.bg
+    let bg = getCardBaseBackground(card)
     const shapeStyle = getCardShapeStyle(card.cardShape)
 
     const monochrome = card.cardStyle === 'plain'
