@@ -99,7 +99,7 @@ const DEFAULT_TEXT_STYLES = {
 const CARD_DESIGN_TEMPLATES = [
   { id: 'plain-paper', name: 'ورق نقي', note: 'عادي مبسط · أبيض نقي وحبر أسود', category: 'plain-simple', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: 'plain', cardShape: 'rectangle', borderWidth: 1, borderColor: '#d1d5db', accent: '#111827', textColor: '#111827', fontFamily: 'naskh' },
   { id: 'plain-ink', name: 'حبر كلاسيكي', note: 'عادي مبسط · تباين أحادي للطباعة', category: 'plain-simple', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: 'plain', cardShape: 'rectangle', borderWidth: 1, borderColor: '#111827', accent: '#111827', textColor: '#111827', fontFamily: 'system' },
-  { id: 'plain-blueprint', name: 'شبكة هندسية', note: 'عادي مبسط · تقسيمات وخطوط سوداء', category: 'plain-simple', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: 'plain', cardShape: 'square', borderWidth: 2, borderColor: '#111827', accent: '#111827', textColor: '#111827', fontFamily: 'sans' },
+  { id: 'plain-blueprint', name: 'مربع هندسي', note: 'عادي مبسط · مربع بإطار أسود واضح', category: 'plain-simple', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: 'plain', cardShape: 'square', borderWidth: 2, borderColor: '#111827', accent: '#111827', textColor: '#111827', fontFamily: 'sans' },
   { id: 'plain-gold-frame', name: 'الإطار الملكي الأحادي', note: 'عادي فاخر · إطار وزخرفة بالأبيض والأسود', category: 'plain-luxury', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: '3d', cardShape: 'rectangle', borderWidth: 3, borderColor: '#111827', accent: '#111827', textColor: '#111827', fontFamily: 'kufi' },
   { id: 'plain-noir', name: 'أسود ملكي', note: 'عادي فاخر · حبر أسود على ورق أبيض', category: 'plain-luxury', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: 'shadow', cardShape: 'square', borderWidth: 2, borderColor: '#111827', accent: '#111827', textColor: '#111827', fontFamily: 'serif' },
   { id: 'plain-heritage', name: 'تراث عربي', note: 'عادي فاخر · زخارف عربية أحادية اللون', category: 'plain-luxury', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: '3d', cardShape: 'rectangle', borderWidth: 3, borderColor: '#4b5563', accent: '#111827', textColor: '#111827', fontFamily: 'naskh' },
@@ -1648,7 +1648,7 @@ const fontFamilies: any = {
                 const swatches: Record<string,string> = {
                   'plain-paper': 'linear-gradient(145deg,#ffffff 0%,#f8fafc 72%,#e5e7eb 100%)',
                   'plain-ink': 'linear-gradient(145deg,#ffffff 0%,#e5e7eb 52%,#111827 53%,#111827 56%,#ffffff 57%)',
-                  'plain-blueprint': 'linear-gradient(90deg,transparent 48%,#9ca3af 49%,#9ca3af 51%,transparent 52%),linear-gradient(0deg,#fff,#f3f4f6)',
+                  'plain-blueprint': 'linear-gradient(145deg,#ffffff 0%,#f3f4f6 100%)',
                   'plain-gold-frame': 'linear-gradient(145deg,#ffffff 0%,#f9fafb 100%)',
                   'plain-noir': 'linear-gradient(145deg,#ffffff 0%,#d1d5db 100%)',
                   'plain-heritage': 'linear-gradient(145deg,#ffffff 0%,#f3f4f6 100%)',
