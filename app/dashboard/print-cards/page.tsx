@@ -945,17 +945,24 @@ const fontFamilies: any = {
         : ''
       const safeBackgroundImage = /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(rawBackgroundImage) &&
         rawBackgroundImage.length <= 200000 ? rawBackgroundImage : ''
+      const restoredCardStyle = allowedStyles.includes(rawSettings.cardStyle) ? rawSettings.cardStyle : 'colored'
+      const restoredColorScheme = Object.prototype.hasOwnProperty.call(colorSchemes, rawSettings.colorScheme)
+        ? rawSettings.colorScheme
+        : 'blue-gold'
+      const restoredTextStyles = normalizeTextStylesForCardStyle(
+        sanitizeTextStyles(template.textStyles ?? rawSettings.textStyles),
+        restoredCardStyle,
+        restoredColorScheme
+      )
 
       const safeSettings = {
         ...formData,
         ...rawSettings,
         cardBackgroundImage: safeBackgroundImage,
         profile: allowedProfiles.includes(rawSettings.profile) ? rawSettings.profile : 'DEFAULT',
-        cardStyle: allowedStyles.includes(rawSettings.cardStyle) ? rawSettings.cardStyle : 'colored',
+        cardStyle: restoredCardStyle,
         cardEffect: allowedEffects.includes(rawSettings.cardEffect) ? rawSettings.cardEffect : 'gradient',
-        colorScheme: Object.prototype.hasOwnProperty.call(colorSchemes, rawSettings.colorScheme)
-          ? rawSettings.colorScheme
-          : 'blue-gold',
+        colorScheme: restoredColorScheme,
         cardShape: allowedShapes.includes(rawSettings.cardShape) ? rawSettings.cardShape : 'rectangle',
         borderStyle: allowedBorders.includes(rawSettings.borderStyle) ? rawSettings.borderStyle : 'solid',
         fontFamily: Object.prototype.hasOwnProperty.call(fontFamilies, rawSettings.fontFamily)
@@ -986,7 +993,7 @@ const fontFamilies: any = {
         cardNumberFontSize: Math.floor(clamp(rawSettings.cardNumberFontSize, 22, 8, 40)),
         infoFontSize: Math.floor(clamp(rawSettings.infoFontSize, 12, 8, 30)),
         labelFontSize: Math.floor(clamp(rawSettings.labelFontSize, 10, 8, 24)),
-        usernameColor: safeHex(template.textStyles?.username?.color, safeHex(rawSettings.usernameColor, '#f7d77a')),
+        usernameColor: safeHex(restoredTextStyles.username?.color, safeHex(rawSettings.usernameColor, '#f7d77a')),
         networkColor: safeHex(rawSettings.networkColor, '#ffffff'),
         cardNumberColor: safeHex(rawSettings.cardNumberColor, '#FFD700'),
         infoColor: safeHex(rawSettings.infoColor, '#ffffff'),
@@ -996,7 +1003,7 @@ const fontFamilies: any = {
           ? (['#111827', '#4b5563', '#6b7280', '#9ca3af', '#d1d5db'].includes(String(rawSettings.borderColor).toLowerCase()) ? rawSettings.borderColor : '#111827')
           : safeHex(rawSettings.borderColor, (colorSchemes[rawSettings.colorScheme] || colorSchemes['blue-gold']).border),
         customMessage: String(rawSettings.customMessage ?? '').slice(0, 240),
-        textStyles: sanitizeTextStyles(template.textStyles ?? rawSettings.textStyles),
+        textStyles: restoredTextStyles,
       }
 
       const fallbackColors = getCardColors(safeSettings.cardStyle, safeSettings.colorScheme, safeSettings.accentColor, safeSettings.borderColor, safeSettings.labelColor)
