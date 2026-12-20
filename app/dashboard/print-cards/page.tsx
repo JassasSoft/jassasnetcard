@@ -328,8 +328,6 @@ export default function PrintCardsPage() {
     textStyles: INITIAL_ROYAL_TEXT_STYLES,
     validity: '1',
     validityType: 'no-expiry',
-    userDuration: '1',
-    userDurationType: 'no-expiry',
     dataPackage: 'unlimited',
     dataAmount: '1',
     dataUnit: 'GB',
