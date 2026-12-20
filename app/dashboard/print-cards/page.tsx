@@ -343,6 +343,8 @@ export default function PrintCardsPage() {
     usernamePrefix: '86',
     cardsCount: 100,
     colsCount: 3,
+    paperSize: 'A4',
+    cardWidthMm: 70,
     cardStyle: 'colored',
     cardBackgroundImage: '',
     cardEffect: '3d',
@@ -904,6 +906,8 @@ const fontFamilies: any = {
           : 'default',
         networkName: String(rawSettings.networkName ?? 'Jassas Net').slice(0, 100),
         colsCount: clamp(rawSettings.colsCount, 3, 1, 6),
+        paperSize: ['A4', 'A5', 'Letter'].includes(String(rawSettings.paperSize)) ? String(rawSettings.paperSize) : 'A4',
+        cardWidthMm: clamp(rawSettings.cardWidthMm, 70, 50, 100),
         qrSize: clamp(rawSettings.qrSize, 55, 40, 80),
         borderWidth: clamp(rawSettings.borderWidth, 2, 1, 8),
         networkFontSize: clamp(rawSettings.networkFontSize, 20, 8, 40),
@@ -1326,6 +1330,9 @@ const fontFamilies: any = {
     }
 
     const cardsHTML: string[] = []
+    const safePaperSize = ['A4', 'A5', 'Letter'].includes(String(printSettings.paperSize)) ? String(printSettings.paperSize) : 'A4'
+    const safePaperMargin = safePaperSize === 'A5' ? '8mm' : '15mm'
+    const safeCardWidthMm = Math.round(Math.min(100, Math.max(50, Number(printSettings.cardWidthMm) || 70)))
 
     for (const card of cardsToPrint) {
     let qrDataUrl = ''
@@ -1370,7 +1377,7 @@ const fontFamilies: any = {
       : fontFamilies.default
 
     const cardHTML = `
-      <div style="position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); grid-template-areas: 'header header' 'username info' 'footer footer'; align-items: start; gap: 6px; background: ${bg}; ${getCardBackgroundImage(card) ? 'background-image: ' + getCardBackgroundImage(card) + '; background-size:cover; background-position:center;' : ''} border-radius: ${shapeStyle.borderRadius}; aspect-ratio: ${shapeStyle.aspectRatio}; border: ${border}; padding: 10px; width: 100%; box-sizing: border-box; color: ${c.text}; margin: 0; break-inside: avoid; page-break-inside: avoid; box-shadow: ${shadow}; font-family: ${fontFamily};">
+      <div style="position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); grid-template-areas: 'header header' 'username info' 'footer footer'; align-items: start; gap: 6px; background: ${bg}; ${getCardBackgroundImage(card) ? 'background-image: ' + getCardBackgroundImage(card) + '; background-size:cover; background-position:center;' : ''} border-radius: ${shapeStyle.borderRadius}; aspect-ratio: ${shapeStyle.aspectRatio}; border: ${border}; padding: 10px; width: ${safeCardWidthMm}mm; max-width: 100%; justify-self: center; box-sizing: border-box; color: ${c.text}; margin: 0; break-inside: avoid; page-break-inside: avoid; box-shadow: ${shadow}; font-family: ${fontFamily};">
             <div aria-hidden="true" style="position:absolute;inset:10px;z-index:4;pointer-events:none;border:1px solid ${card.cardStyle === 'plain' ? '#6b7280' : 'rgba(240,213,142,.48)'};border-radius:12px;"></div>
             ${card.cardStyle !== 'plain' ? `<div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%) rotate(-25deg); width:95%; text-align:center; font-size:16px; line-height:1.8; font-weight:900; color:${c.accent}; opacity:0.12; pointer-events:none; z-index:0;">جساس نت كرت<br>JASSAS NET CARD</div>` : ''}
         <div style="grid-area:header; display:flex; justify-content:space-between; align-items:center; position:relative; z-index:1; min-width:0; margin-bottom:0;">
@@ -1418,7 +1425,7 @@ const fontFamilies: any = {
     `
     cardsHTML.push(cardHTML)
     }
-    printWindow.document.write(`<!DOCTYPE html><html dir="rtl"><head><meta charset="UTF-8"><title>عينة كرت - ${escapeHtml(printSettings.networkName)}</title><style>@page { size: A4; margin: 20mm; } body { font-family: Arial, Tahoma, sans-serif; background: #f5f5f5; padding: 20px; } .no-print { background: linear-gradient(135deg, #0f172a, #1e293b); color: #fff; padding: 20px; text-align: center; margin-bottom: 20px; border-radius: 12px; } .no-print button { padding: 12px 25px; margin: 5px; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; } @media print { body { padding: 0; background: #fff; } .no-print { display: none !important; } }</style></head><body><div class="no-print"><h2>▣ عينة الكرت - طباعة PDF</h2><p>اضغط Ctrl+P ثم اختر "حفظ كـ PDF"</p><button onclick="window.print()" style="background: linear-gradient(135deg, #2563eb, #7c3aed); color: #0f172a;">️ طباعة / حفظ PDF</button><button onclick="window.close()" style="background: #ef4444; color: #fff;">إغلاق</button></div><div class="cards-grid" style="display:grid;grid-template-columns:repeat(${batch ? Math.max(1, Math.min(6, Number(printSettings.colsCount) || 3)) : 1},minmax(0,1fr));gap:12px;align-items:start;">${cardsHTML.join('')}</div></body></html>`)
+    printWindow.document.write(`<!DOCTYPE html><html dir="rtl"><head><meta charset="UTF-8"><title>عينة كرت - ${escapeHtml(printSettings.networkName)}</title><style>@page { size: ${safePaperSize}; margin: ${safePaperMargin}; } body { font-family: Arial, Tahoma, sans-serif; background: #f5f5f5; padding: 20px; } .no-print { background: linear-gradient(135deg, #0f172a, #1e293b); color: #fff; padding: 20px; text-align: center; margin-bottom: 20px; border-radius: 12px; } .no-print button { padding: 12px 25px; margin: 5px; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; } @media print { body { padding: 0; background: #fff; } .no-print { display: none !important; } }</style></head><body><div class="no-print"><h2>▣ عينة الكرت - طباعة PDF</h2><p>حجم الورق: ${safePaperSize} · عرض الكرت: ${safeCardWidthMm} مم · اضغط زر الطباعة واختر حفظ كملف PDF.</p><button onclick="window.print()" style="background: linear-gradient(135deg, #2563eb, #7c3aed); color: #0f172a;">️ طباعة / حفظ PDF</button><button onclick="window.close()" style="background: #ef4444; color: #fff;">إغلاق</button></div><div class="cards-grid" style="display:grid;grid-template-columns:repeat(${batch ? Math.max(1, Math.min(6, Number(printSettings.colsCount) || 3)) : 1},minmax(0,1fr));gap:12px;align-items:start;">${cardsHTML.join('')}</div></body></html>`)
     printWindow.document.close()
     return true
   }
@@ -1953,6 +1960,25 @@ const fontFamilies: any = {
                 setColsCountDraft(String(formData.colsCount))
               }
             }} aria-label="عدد الأعمدة من 1 إلى 6" style={{ flex: 1, padding: '12px', background: 'rgba(0,0,0,0.5)', border: '2px solid rgba(124,58,237,0.45)', borderRadius: '10px', color: '#fff', fontSize: '16px', textAlign: 'center', minWidth: 0 }} />
+          </InputRow>
+
+          <InputRow activeField={activeField} label="حجم ورق الطباعة" icon="▣" fieldId="paperSize">
+            <select value={formData.paperSize} onChange={(e) => {
+              setFormData((current) => ({ ...current, paperSize: e.target.value }))
+              setActiveField('paperSize')
+            }} style={{ flex: 1, padding: '10px', background: 'rgba(0,0,0,0.5)', border: '2px solid rgba(124,58,237,0.45)', borderRadius: '8px', color: '#fff', fontSize: '14px', textAlign: 'center' }}>
+              <option value="A4">A4 — قياسي (21 × 29.7 سم)</option>
+              <option value="A5">A5 — صغير (14.8 × 21 سم)</option>
+              <option value="Letter">Letter — أمريكي (21.6 × 27.9 سم)</option>
+            </select>
+          </InputRow>
+
+          <InputRow activeField={activeField} label={`عرض الكرت: ${formData.cardWidthMm} مم`} icon="⌁" fieldId="cardWidthMm">
+            <input type="range" min="50" max="100" step="1" value={formData.cardWidthMm}
+              onChange={(e) => {
+                setFormData((current) => ({ ...current, cardWidthMm: Number(e.target.value) }))
+                setActiveField('cardWidthMm')
+              }} style={{ flex: 1 }} />
           </InputRow>
 
 
