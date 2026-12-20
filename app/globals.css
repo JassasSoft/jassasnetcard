@@ -8150,3 +8150,70 @@ html[data-auth-theme="light"] .print-cards-shell .jassas-template-search input::
     max-height: none !important;
   }
 }
+
+
+/* Category-aware monochrome controls: match the plain card's paper-and-ink identity. */
+.print-cards-shell[data-card-style="plain"] .print-cards-row {
+  background: linear-gradient(145deg,#ffffff,#f3f4f6) !important;
+  border: 1px solid #cbd5e1 !important;
+  box-shadow: 0 3px 10px rgba(15,23,42,.045) !important;
+}
+.print-cards-shell[data-card-style="plain"] .print-cards-row:focus-within {
+  border-color: #111827 !important;
+  box-shadow: 0 0 0 2px rgba(17,24,39,.09) !important;
+}
+.print-cards-shell[data-card-style="plain"] .print-cards-row > div:last-child {
+  color: #111827 !important;
+}
+.print-cards-shell[data-card-style="plain"] .print-cards-row input:not([type="checkbox"]):not([type="range"]),
+.print-cards-shell[data-card-style="plain"] .print-cards-row select,
+.print-cards-shell[data-card-style="plain"] .print-cards-row textarea {
+  color: #111827 !important;
+  background: #ffffff !important;
+  border: 1px solid #9ca3af !important;
+  box-shadow: inset 0 1px 2px rgba(15,23,42,.04) !important;
+}
+.print-cards-shell[data-card-style="plain"] .print-cards-row input::placeholder,
+.print-cards-shell[data-card-style="plain"] .print-cards-row textarea::placeholder {
+  color: #6b7280 !important;
+}
+.print-cards-shell[data-card-style="plain"] .studio-design-guidance,
+.print-cards-shell[data-card-style="plain"] #studio-section-typography p {
+  color: #4b5563 !important;
+}
+.print-cards-shell[data-card-style="plain"] .jassas-design-mode-heading,
+.print-cards-shell[data-card-style="plain"] #studio-section-typography h3 {
+  color: #111827 !important;
+}
+.print-cards-shell[data-card-style="plain"] #studio-section-typography {
+  background: linear-gradient(145deg,#ffffff,#f3f4f6) !important;
+  border: 1px solid #9ca3af !important;
+  box-shadow: 0 8px 20px rgba(15,23,42,.06) !important;
+}
+.print-cards-shell[data-card-style="plain"] #studio-section-typography label {
+  color: #1f2937 !important;
+}
+.print-cards-shell[data-card-style="plain"] #studio-section-typography select {
+  color: #111827 !important;
+  background: #ffffff !important;
+  border: 1px solid #9ca3af !important;
+}
+.print-cards-shell[data-card-style="plain"] #studio-section-typography > div {
+  background: #f8fafc !important;
+}
+.print-cards-shell[data-card-style="plain"] #studio-section-typography button {
+  color: #111827 !important;
+  background: #ffffff !important;
+  border: 1px solid #9ca3af !important;
+}
+.print-cards-shell[data-card-style="plain"] .studio-template-area .jassas-template-card.is-selected {
+  border-color: #111827 !important;
+  box-shadow: 0 0 0 2px rgba(17,24,39,.12),0 8px 18px rgba(15,23,42,.07) !important;
+}
+.print-cards-shell[data-card-style="plain"] .studio-template-area .jassas-template-check {
+  color: #111827 !important;
+}
+.print-cards-shell[data-card-style="plain"] .studio-template-area .jassas-custom-library {
+  background: #f8fafc !important;
+  border-color: #cbd5e1 !important;
+}
