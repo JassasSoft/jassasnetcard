@@ -633,7 +633,9 @@ export default function PrintCardsPage() {
       cardShape: allowedShapes.includes(design.cardShape) ? design.cardShape : current.cardShape,
       borderWidth: Number.isFinite(Number(design.borderWidth)) ? Math.min(8, Math.max(1, Number(design.borderWidth))) : current.borderWidth,
       borderStyle: ['solid', 'dashed', 'dotted'].includes(design.borderStyle) ? design.borderStyle : current.borderStyle,
-      borderColor: isMonochromeCategory ? '#111827' : /^#[0-9a-f]{6}$/i.test(String(design.borderColor)) ? design.borderColor : current.borderColor,
+      borderColor: isMonochromeCategory
+        ? (['#111827', '#4b5563', '#6b7280', '#9ca3af', '#d1d5db'].includes(String(design.borderColor).toLowerCase()) ? design.borderColor : '#111827')
+        : /^#[0-9a-f]{6}$/i.test(String(design.borderColor)) ? design.borderColor : current.borderColor,
       fontFamily: allowedFonts.includes(design.fontFamily) ? design.fontFamily : current.fontFamily,
       usernameColor: isMonochromeCategory ? '#111827' : (resolvedTextStyles.username?.color || safeDesignColor(design.usernameColor, resolvedTextColor)),
       networkFontSize: Number.isFinite(Number(design.networkFontSize)) ? Math.min(40, Math.max(8, Number(design.networkFontSize))) : current.networkFontSize,
@@ -786,7 +788,7 @@ export default function PrintCardsPage() {
     ? '#111827'
     : (typeof textOverride === 'string' && /^#[0-9a-f]{6}$/i.test(textOverride) ? textOverride : base.text)
   const safeBorder = monochrome
-    ? '#111827'
+    ? (['#111827', '#4b5563', '#6b7280', '#9ca3af', '#d1d5db'].includes(String(borderOverride).toLowerCase()) ? borderOverride : '#111827')
     : (typeof borderOverride === 'string' && /^#[0-9a-f]{6}$/i.test(borderOverride) ? borderOverride : base.border)
   const resolvedBase = {
     ...base,
@@ -990,7 +992,9 @@ const fontFamilies: any = {
         infoColor: safeHex(rawSettings.infoColor, '#ffffff'),
         labelColor: rawSettings.cardStyle === 'plain' ? '#4b5563' : safeHex(rawSettings.labelColor, (colorSchemes[rawSettings.colorScheme] || colorSchemes['blue-gold']).text),
         accentColor: rawSettings.cardStyle === 'plain' ? '#111827' : safeHex(rawSettings.accentColor, (colorSchemes[rawSettings.colorScheme] || colorSchemes['blue-gold']).accent),
-        borderColor: rawSettings.cardStyle === 'plain' ? '#111827' : safeHex(rawSettings.borderColor, (colorSchemes[rawSettings.colorScheme] || colorSchemes['blue-gold']).border),
+        borderColor: rawSettings.cardStyle === 'plain'
+          ? (['#111827', '#4b5563', '#6b7280', '#9ca3af', '#d1d5db'].includes(String(rawSettings.borderColor).toLowerCase()) ? rawSettings.borderColor : '#111827')
+          : safeHex(rawSettings.borderColor, (colorSchemes[rawSettings.colorScheme] || colorSchemes['blue-gold']).border),
         customMessage: String(rawSettings.customMessage ?? '').slice(0, 240),
         textStyles: sanitizeTextStyles(template.textStyles ?? rawSettings.textStyles),
       }
@@ -1180,13 +1184,13 @@ const fontFamilies: any = {
     const shapeStyle = getCardShapeStyle(card.cardShape)
     const monochrome = card.cardStyle === 'plain'
     let shadow = monochrome ? 'none' : '0 10px 30px rgba(0,0,0,0.3)'
-    let border = monochrome ? card.borderWidth + 'px ' + card.borderStyle + ' #111827' : card.borderWidth + 'px ' + card.borderStyle + ' ' + (/^#[0-9a-f]{6}$/i.test(String(card.borderColor)) ? card.borderColor : c.border)
+    let border = monochrome ? card.borderWidth + 'px ' + card.borderStyle + ' ' + card.borderColor : card.borderWidth + 'px ' + card.borderStyle + ' ' + (/^#[0-9a-f]{6}$/i.test(String(card.borderColor)) ? card.borderColor : c.border)
     let extraStyle: any = {}
     if (card.cardEffect === '3d') {
       shadow = monochrome
         ? '0 5px 0 rgba(17,24,39,.14), inset 0 1px 0 #ffffff, inset 0 -2px 0 rgba(17,24,39,.12)'
         : '0 20px 50px rgba(0,0,0,0.5), inset 0 2px 10px rgba(255,255,255,0.3), inset 0 -2px 10px rgba(0,0,0,0.2)'
-      border = (card.borderWidth + 2) + 'px ' + card.borderStyle + ' ' + (monochrome ? '#111827' : c.accent)
+      border = (card.borderWidth + 2) + 'px ' + card.borderStyle + ' ' + (monochrome ? card.borderColor : c.accent)
     } else if (card.cardEffect === 'shadow') {
       shadow = monochrome
         ? '0 12px 28px rgba(17,24,39,.16), 0 3px 7px rgba(17,24,39,.08)'
@@ -1443,10 +1447,10 @@ const fontFamilies: any = {
 
     const monochrome = card.cardStyle === 'plain'
     let shadow = monochrome ? 'none' : '0 10px 30px rgba(0,0,0,0.3)'
-    let border = monochrome ? card.borderWidth + 'px ' + card.borderStyle + ' #111827' : card.borderWidth + 'px ' + card.borderStyle + ' ' + (/^#[0-9a-f]{6}$/i.test(String(card.borderColor)) ? card.borderColor : c.border)
+    let border = monochrome ? card.borderWidth + 'px ' + card.borderStyle + ' ' + card.borderColor : card.borderWidth + 'px ' + card.borderStyle + ' ' + (/^#[0-9a-f]{6}$/i.test(String(card.borderColor)) ? card.borderColor : c.border)
     if (card.cardEffect === '3d') {
       shadow = monochrome ? '0 5px 0 rgba(17,24,39,.14), inset 0 1px 0 #ffffff, inset 0 -2px 0 rgba(17,24,39,.12)' : '0 20px 50px rgba(0,0,0,0.5), inset 0 2px 10px rgba(255,255,255,0.3), inset 0 -2px 10px rgba(0,0,0,0.2)'
-      border = (card.borderWidth + 2) + 'px ' + card.borderStyle + ' ' + (monochrome ? '#111827' : c.accent)
+      border = (card.borderWidth + 2) + 'px ' + card.borderStyle + ' ' + (monochrome ? card.borderColor : c.accent)
     } else if (card.cardEffect === 'shadow') {
       shadow = monochrome ? '0 12px 28px rgba(17,24,39,.16), 0 3px 7px rgba(17,24,39,.08)' : '0 25px 60px rgba(0,0,0,0.6), 0 15px 40px rgba(0,0,0,0.4)'
     } else if (!monochrome && card.cardEffect === 'glow') {
