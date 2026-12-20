@@ -534,6 +534,7 @@ export default function PrintCardsPage() {
   const createDesignSnapshot = (source: typeof formData) => ({
     cardStyle: source.cardStyle,
     colorScheme: source.colorScheme,
+    cardBackgroundImage: source.cardBackgroundImage,
     cardEffect: source.cardEffect,
     cardShape: source.cardShape,
     borderWidth: source.borderWidth,
@@ -592,6 +593,7 @@ export default function PrintCardsPage() {
           ...config,
           color: isMonochromeCategory ? '#111827' : safeDesignColor(source.color, resolvedTextColor),
           borderColor: isMonochromeCategory ? '#9ca3af' : safeDesignColor(source.borderColor, resolvedAccent),
+          fontFamily: allowedFonts.includes(source.fontFamily) ? source.fontFamily : (allowedFonts.includes(design.fontFamily) ? design.fontFamily : config.fontFamily),
         }]
       })
     )
@@ -1941,7 +1943,26 @@ const fontFamilies: any = {
 
           {['colored', 'three-color'].includes(formData.cardStyle) && (
             <InputRow activeField={activeField} label="نظام الألوان" icon="◒" fieldId="colorScheme">
-              <select value={formData.colorScheme} onChange={(e) => { setFormData({...formData, colorScheme: e.target.value}); setActiveField('colorScheme') }} style={{ flex: 1, padding: '10px', background: 'rgba(0,0,0,0.5)', border: '2px solid rgba(124,58,237,0.45)', borderRadius: '8px', color: '#fff', fontSize: '14px', textAlign: 'center' }}>
+              <select value={formData.colorScheme} onChange={(e) => {
+                const nextScheme = e.target.value
+                const palette = colorSchemes[nextScheme] || colorSchemes['blue-gold']
+                setFormData((current) => ({
+                  ...current,
+                  colorScheme: nextScheme,
+                  usernameColor: palette.text,
+                  networkColor: palette.text,
+                  cardNumberColor: palette.text,
+                  infoColor: palette.text,
+                  labelColor: palette.text,
+                  borderColor: palette.accent,
+                  textStyles: Object.fromEntries(Object.entries(current.textStyles).map(([key, config]) => [key, {
+                    ...config,
+                    color: palette.text,
+                    borderColor: palette.accent,
+                  }])) as typeof DEFAULT_TEXT_STYLES,
+                }))
+                setActiveField('colorScheme')
+              }} style={{ flex: 1, padding: '10px', background: 'rgba(0,0,0,0.5)', border: '2px solid rgba(124,58,237,0.45)', borderRadius: '8px', color: '#fff', fontSize: '14px', textAlign: 'center' }}>
                 {Object.keys(colorSchemes).map((key: string) => (
                   <option key={key} value={key}>
                     {key === 'blue-gold' && 'أزرق ذهبي'}
