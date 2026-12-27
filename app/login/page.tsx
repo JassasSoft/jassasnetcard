@@ -66,7 +66,7 @@ function LoginContent() {
       const supabase = createClient()
 
       const authRequest = supabase.auth.signInWithPassword({
-        email: email.trim(),
+        email: email.trim().toLowerCase(),
         password,
       })
 
@@ -82,10 +82,33 @@ function LoginContent() {
       ])
 
       if (authError) {
-        if (authError.message.toLowerCase().includes("email not confirmed")) {
+        const authCode = String(authError.code || "").toLowerCase()
+        const authMessage = String(authError.message || "").toLowerCase()
+
+        if (
+          authCode === "email_not_confirmed" ||
+          authMessage.includes("email not confirmed")
+        ) {
           setError("يرجى تأكيد بريدك الإلكتروني أولاً، ثم حاول تسجيل الدخول.")
+        } else if (
+          authCode === "invalid_credentials" ||
+          authMessage.includes("invalid login credentials")
+        ) {
+          setError("البريد الإلكتروني أو كلمة المرور غير صحيحة. راجع البيانات وحاول مرة أخرى.")
+        } else if (
+          authCode === "over_request_rate_limit" ||
+          authCode === "too_many_requests" ||
+          authError.status === 429
+        ) {
+          setError("محاولات الدخول كثيرة خلال وقت قصير. انتظر قليلاً ثم حاول مجدداً.")
+        } else if (
+          authMessage.includes("fetch failed") ||
+          authMessage.includes("network") ||
+          authMessage.includes("timeout")
+        ) {
+          setError("تعذر الاتصال بخدمة تسجيل الدخول. قد تكون الخدمة قيد التشغيل أو الاستعادة؛ حاول بعد قليل.")
         } else {
-          setError("تعذّر تسجيل الدخول. تحقق من البريد الإلكتروني وكلمة المرور.")
+          setError("تعذر التحقق من بيانات الدخول حالياً. حاول مرة أخرى، وإذا استمرت المشكلة تواصل مع الدعم.")
         }
         return
       }
