@@ -8367,3 +8367,66 @@ html[data-auth-theme="light"] .print-cards-shell .jassas-template-search input::
   .print-cards-shell .studio-preview-username { padding: 7px 9px !important; }
   .jassas-template-art { min-height: 78px !important; }
 }
+
+
+/* Per-template finish on the live card preview (not only the library swatches). */
+.print-cards-shell .studio-preview-card[data-template="plain-paper"] {
+  border: 1px solid #9ca3af !important;
+  border-radius: 13px !important;
+  box-shadow: 0 3px 8px rgba(15,23,42,.08), inset 0 0 0 3px #fff !important;
+}
+.print-cards-shell .studio-preview-card[data-template="plain-ink"] {
+  border: 3px solid #111827 !important;
+  border-radius: 3px !important;
+  box-shadow: 5px 5px 0 #d1d5db, inset 0 0 0 2px #fff !important;
+}
+.print-cards-shell .studio-preview-card[data-template="plain-blueprint"] {
+  border: 2px dashed #111827 !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 0 4px #fff, inset 0 0 0 5px #111827 !important;
+}
+.print-cards-shell .studio-preview-card[data-template="plain-gold-frame"] {
+  border: 4px double #111827 !important;
+  border-radius: 12px !important;
+  box-shadow: inset 0 0 0 4px #fff, inset 0 0 0 5px #6b7280 !important;
+}
+.print-cards-shell .studio-preview-card[data-template="plain-noir"] {
+  border: 4px solid #111827 !important;
+  border-radius: 22px 4px !important;
+  box-shadow: 0 10px 20px rgba(17,24,39,.18), inset 0 0 0 2px #fff !important;
+}
+.print-cards-shell .studio-preview-card[data-template="plain-heritage"] {
+  border: 5px double #4b5563 !important;
+  border-radius: 2px !important;
+  box-shadow: inset 0 0 0 4px #fff, inset 0 0 0 5px #9ca3af !important;
+}
+.print-cards-shell .studio-preview-card[data-template="color-ocean"] {
+  border: 3px solid #67e8f9 !important;
+  border-radius: 20px 5px !important;
+  box-shadow: 0 10px 24px rgba(8,145,178,.28), inset 0 0 0 2px rgba(255,255,255,.22) !important;
+}
+.print-cards-shell .studio-preview-card[data-template="color-sky"] {
+  border: 2px solid #2563eb !important;
+  border-radius: 5px !important;
+  box-shadow: inset 0 0 0 4px rgba(255,255,255,.68), 0 8px 18px rgba(37,99,235,.18) !important;
+}
+.print-cards-shell .studio-preview-card[data-template="color-emerald"] {
+  border: 3px dashed #a3e635 !important;
+  border-radius: 22px 5px 5px !important;
+  box-shadow: 0 10px 24px rgba(22,101,52,.25), inset 0 0 0 2px rgba(255,255,255,.18) !important;
+}
+.print-cards-shell .studio-preview-card[data-template="color-royal"] {
+  border: 4px double #f7d77a !important;
+  border-radius: 14px !important;
+  box-shadow: 0 12px 28px rgba(7,27,58,.32), inset 0 0 0 3px rgba(247,215,122,.25) !important;
+}
+.print-cards-shell .studio-preview-card[data-template="color-midnight"] {
+  border: 3px solid #facc15 !important;
+  border-radius: 3px !important;
+  box-shadow: 0 0 18px rgba(250,204,21,.28), inset 0 0 0 3px rgba(250,204,21,.16) !important;
+}
+.print-cards-shell .studio-preview-card[data-template="color-amethyst"] {
+  border: 3px solid #d8b4fe !important;
+  border-radius: 22px 5px 22px 5px !important;
+  box-shadow: 0 10px 26px rgba(139,92,246,.28), inset 0 0 0 2px rgba(233,213,255,.3) !important;
+}
