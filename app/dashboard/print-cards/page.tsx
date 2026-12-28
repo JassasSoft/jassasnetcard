@@ -109,6 +109,22 @@ const CARD_DESIGN_TEMPLATES = [
   { id: 'color-royal', name: 'الأزرق الملكي', note: 'ملون فاخر · أزرق عميق وذهب', category: 'color-luxury', cardStyle: 'colored', colorScheme: 'blue-gold', cardEffect: '3d', cardShape: 'rectangle', borderWidth: 3, borderColor: '#f7d77a', accent: '#f7d77a', textColor: '#fffaf0', fontFamily: 'kufi' },
   { id: 'color-midnight', name: 'ليل وذهب', note: 'ملون فاخر · أسود وذهبي متوهج', category: 'color-luxury', cardStyle: 'colored', colorScheme: 'black-gold', cardEffect: 'glow', cardShape: 'square', borderWidth: 3, borderColor: '#facc15', accent: '#facc15', textColor: '#fff7d6', fontFamily: 'serif' },
   { id: 'color-amethyst', name: 'جمشت فضي', note: 'ملون فاخر · بنفسجي وفضي', category: 'color-luxury', cardStyle: 'colored', colorScheme: 'purple-silver', cardEffect: '3d', cardShape: 'rectangle', borderWidth: 2, borderColor: '#d8b4fe', accent: '#e9d5ff', textColor: '#ffffff', fontFamily: 'arabic' },
+  { id: 'plain-simple-grid', name: 'شبكة مرتبة', note: 'عادي مبسط · اسم الشبكة وQR في عمودين واضحين', category: 'plain-simple', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: 'plain', cardShape: 'rectangle', borderWidth: 2, borderColor: '#374151', accent: '#111827', textColor: '#111827', fontFamily: 'system' },
+  { id: 'plain-luxury-column', name: 'عمود النخبة', note: 'عادي فاخر · اسم الشبكة أعلى اليمين وQR تحته', category: 'plain-luxury', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: '3d', cardShape: 'rectangle', borderWidth: 3, borderColor: '#111827', accent: '#111827', textColor: '#111827', fontFamily: 'kufi' },
+  { id: 'plain-luxury-arch', name: 'قوس أصيل', note: 'عادي فاخر · تكوين مقوس ورقم مركزي', category: 'plain-luxury', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: 'shadow', cardShape: 'rectangle', borderWidth: 3, borderColor: '#374151', accent: '#111827', textColor: '#111827', fontFamily: 'naskh' },
+  { id: 'plain-luxury-editorial', name: 'محراب طباعي', note: 'عادي فاخر · عنوان جانبي وتفاصيل متوازنة', category: 'plain-luxury', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: '3d', cardShape: 'rectangle', borderWidth: 4, borderColor: '#111827', accent: '#111827', textColor: '#111827', fontFamily: 'serif' },
+  { id: 'plain-luxury-stamp', name: 'ختم فاخر', note: 'عادي فاخر · QR داخل ختم وإطار مزدوج', category: 'plain-luxury', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: 'shadow', cardShape: 'rectangle', borderWidth: 4, borderColor: '#4b5563', accent: '#111827', textColor: '#111827', fontFamily: 'kufi' },
+  { id: 'plain-luxury-rail', name: 'شريط كلاسيكي', note: 'عادي فاخر · شريط جانبي وبيانات في شبكة', category: 'plain-luxury', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: '3d', cardShape: 'rectangle', borderWidth: 3, borderColor: '#111827', accent: '#111827', textColor: '#111827', fontFamily: 'system' },
+  { id: 'plain-luxury-medallion', name: 'وسام جساس', note: 'عادي فاخر · شعار علوي وQR سفلي', category: 'plain-luxury', cardStyle: 'plain', colorScheme: 'white-blue', cardEffect: 'shadow', cardShape: 'rectangle', borderWidth: 4, borderColor: '#374151', accent: '#111827', textColor: '#111827', fontFamily: 'naskh' },
+  { id: 'color-simple-coral', name: 'مرجان سماوي', note: 'ملون مبسط · تركواز ومرجاني بتكوين جانبي', category: 'color-simple', cardStyle: 'three-color', colorScheme: 'blue-green', cardEffect: 'gradient', cardShape: 'rectangle', borderWidth: 2, borderColor: '#fb7185', accent: '#fb7185', textColor: '#ffffff', fontFamily: 'sans' },
+  { id: 'color-simple-lagoon', name: 'بحيرة فيروز', note: 'ملون مبسط · خلفية فاتحة وQR جانبي', category: 'color-simple', cardStyle: 'three-color', colorScheme: 'white-blue', cardEffect: 'gradient', cardShape: 'rectangle', borderWidth: 2, borderColor: '#0891b2', accent: '#0e7490', textColor: '#164e63', fontFamily: 'system' },
+  { id: 'color-luxury-sultan', name: 'سلطان الذهب', note: 'ملون فاخر · اسم الشبكة يمين وQR أسفله', category: 'color-luxury', cardStyle: 'colored', colorScheme: 'blue-gold', cardEffect: '3d', cardShape: 'rectangle', borderWidth: 4, borderColor: '#fbbf24', accent: '#fbbf24', textColor: '#fff7d6', fontFamily: 'kufi' },
+  { id: 'color-luxury-onyx', name: 'أونيكس أسود', note: 'ملون فاخر · شريط أسود وQR داخل لوحة', category: 'color-luxury', cardStyle: 'colored', colorScheme: 'black-gold', cardEffect: 'glow', cardShape: 'rectangle', borderWidth: 3, borderColor: '#d6ad55', accent: '#d6ad55', textColor: '#fff7d6', fontFamily: 'serif' },
+  { id: 'color-luxury-pearl', name: 'لؤلؤة زرقاء', note: 'ملون فاخر · سطح لؤلؤي وإطار أزرق', category: 'color-luxury', cardStyle: 'colored', colorScheme: 'white-blue', cardEffect: '3d', cardShape: 'rectangle', borderWidth: 3, borderColor: '#60a5fa', accent: '#1d4ed8', textColor: '#172554', fontFamily: 'naskh' },
+  { id: 'color-luxury-copper', name: 'نحاس ملكي', note: 'ملون فاخر · نحاسي داكن وQR جانبي', category: 'color-luxury', cardStyle: 'colored', colorScheme: 'blue-gold', cardEffect: 'gradient', cardShape: 'rectangle', borderWidth: 3, borderColor: '#fb923c', accent: '#fdba74', textColor: '#fff7ed', fontFamily: 'kufi' },
+  { id: 'color-luxury-aurora', name: 'شفق بنفسجي', note: 'ملون فاخر · تدرج بنفسجي وتكوين قطري', category: 'color-luxury', cardStyle: 'colored', colorScheme: 'purple-silver', cardEffect: 'glow', cardShape: 'rectangle', borderWidth: 3, borderColor: '#c4b5fd', accent: '#ddd6fe', textColor: '#faf5ff', fontFamily: 'arabic' },
+  { id: 'color-luxury-royal-teal', name: 'فيروز ملكي', note: 'ملون فاخر · زمرد وذهب مع QR مستقل', category: 'color-luxury', cardStyle: 'colored', colorScheme: 'blue-green', cardEffect: '3d', cardShape: 'rectangle', borderWidth: 4, borderColor: '#5eead4', accent: '#facc15', textColor: '#ecfeff', fontFamily: 'system' },
+  { id: 'color-luxury-crimson', name: 'ياقوت قرمزي', note: 'ملون فاخر · أحمر عميق وطبقات متباينة', category: 'color-luxury', cardStyle: 'colored', colorScheme: 'black-gold', cardEffect: 'shadow', cardShape: 'rectangle', borderWidth: 3, borderColor: '#fda4af', accent: '#fecdd3', textColor: '#fff1f2', fontFamily: 'serif' },
 ] as const
 
 const INITIAL_ROYAL_TEXT_STYLES = Object.fromEntries(
@@ -1485,7 +1501,7 @@ const fontFamilies: any = {
             ${card.textStyles?.network?.show !== false ? `<div style="${getCardTextCss(card, 'network')}font-weight:bold;line-height:1.2;text-shadow:${card.cardStyle === 'plain' ? 'none' : '0 3px 10px rgba(0,0,0,0.4)'};">${escapeHtml(card.network)}</div>` : ''}
           </div>
           ${(card.qrEnabled || card.rechargeText) ? `<div class="card-tools" style="display:flex; flex-direction:column; gap:6px; flex-shrink:0;">
-            ${card.qrEnabled ? `<div style="background:#fff; border-radius:10px; padding:4px; box-shadow:0 4px 15px rgba(0,0,0,0.3); border:2px solid ${c.accent};">
+            ${card.qrEnabled ? `<div class="card-qr-frame" style="background:#fff; border-radius:10px; padding:4px; box-shadow:0 4px 15px rgba(0,0,0,0.3); border:2px solid ${c.accent};">
               <img src="${qrDataUrl}" width="${card.qrSize}" height="${card.qrSize}" alt="QR Code" style="display:block; width:${card.qrSize}px; height:${card.qrSize}px;" />
             </div>` : ''}
             ${card.rechargeText && card.textStyles?.recharge?.show !== false ? `<div style="background:${c.rechargeBg}; border-radius:10px; padding:6px 10px; box-shadow:${card.cardStyle === 'plain' ? 'none' : '0 4px 15px rgba(37,99,235,0.35)'}; border:1px solid ${c.accent};">
@@ -1672,7 +1688,7 @@ const fontFamilies: any = {
                 {(previewCard.qrEnabled || previewCard.rechargeText) && (
                   <div className="studio-preview-tools" style={{ display: 'flex', flexDirection: 'column', gap: '6px', flexShrink: 0 }}>
                     {previewCard.qrEnabled && (
-                      <div style={{ background: '#fff', borderRadius: '10px', padding: '4px', boxShadow: '0 4px 15px rgba(0,0,0,0.3)', border: '2px solid ' + previewCard.colors.accent }}>
+                      <div className="studio-preview-qr-frame" style={{ background: '#fff', borderRadius: '10px', padding: '4px', boxShadow: '0 4px 15px rgba(0,0,0,0.3)', border: '2px solid ' + previewCard.colors.accent }}>
                         <QRCode cardNumber={previewCard.username} size={previewCard.qrSize} />
                       </div>
                     )}
@@ -1824,13 +1840,29 @@ const fontFamilies: any = {
                   'color-royal': 'linear-gradient(135deg,#071b3a,#2457a6,#d6ad55)',
                   'color-midnight': 'linear-gradient(135deg,#020617,#111827,#facc15)',
                   'color-amethyst': 'linear-gradient(135deg,#312e81,#8b5cf6,#e9d5ff)',
+                  'plain-simple-grid': 'linear-gradient(135deg,#fff,#e5e7eb)',
+                  'plain-luxury-column': 'linear-gradient(135deg,#fff,#d1d5db)',
+                  'plain-luxury-arch': 'linear-gradient(135deg,#f9fafb,#9ca3af)',
+                  'plain-luxury-editorial': 'linear-gradient(135deg,#fff,#e5e7eb)',
+                  'plain-luxury-stamp': 'linear-gradient(135deg,#f3f4f6,#fff)',
+                  'plain-luxury-rail': 'linear-gradient(135deg,#fff,#9ca3af)',
+                  'plain-luxury-medallion': 'linear-gradient(135deg,#fff,#d1d5db)',
+                  'color-simple-coral': 'linear-gradient(135deg,#0e7490,#14b8a6,#fb7185)',
+                  'color-simple-lagoon': 'linear-gradient(135deg,#ecfeff,#67e8f9,#0e7490)',
+                  'color-luxury-sultan': 'linear-gradient(135deg,#082f49,#1d4ed8,#fbbf24)',
+                  'color-luxury-onyx': 'linear-gradient(135deg,#020617,#334155,#d6ad55)',
+                  'color-luxury-pearl': 'linear-gradient(135deg,#fff,#bfdbfe,#1d4ed8)',
+                  'color-luxury-copper': 'linear-gradient(135deg,#431407,#c2410c,#fdba74)',
+                  'color-luxury-aurora': 'linear-gradient(135deg,#312e81,#7c3aed,#c4b5fd)',
+                  'color-luxury-royal-teal': 'linear-gradient(135deg,#064e3b,#0f766e,#facc15)',
+                  'color-luxury-crimson': 'linear-gradient(135deg,#4c0519,#be123c,#fda4af)',
                 }
                 return (
                   <button key={template.id} type="button" aria-pressed={selected}
                     className={'jassas-template-card' + (selected ? ' is-selected' : '')}
                     onClick={() => applyDesignSnapshot(template, template.id, template.category)}>
                     <span className={'jassas-template-art jassas-template-art-' + template.id} data-template={template.id} data-category={template.category} style={{ background: swatches[template.id] }}>
-                      <span className="jassas-template-art-inner"><b>JASSAS NET</b><strong>86 123456</strong><small>INTERNET CARD</small></span>
+                      <span className="jassas-template-art-inner"><b>JASSAS NET</b><strong>86 123456</strong><small>INTERNET CARD</small><span className="jassas-template-thumb-qr"><QRCode cardNumber="86123456" size={28} /></span></span>
                     </span>
                     <span className="jassas-template-meta"><strong>{template.name}</strong><small>{template.note}</small></span>
                     <span className="jassas-template-check">{selected ? '✓ مطبق' : 'تطبيق القالب'}</span>
