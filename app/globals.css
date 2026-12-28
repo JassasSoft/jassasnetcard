@@ -8466,3 +8466,202 @@ html[data-auth-theme="light"] .print-cards-shell .jassas-template-search input::
 .print-cards-shell .studio-preview-card > * {
   min-width: 0;
 }
+
+
+/* Adaptive template composition — shared by the live studio preview. */
+.print-cards-shell .studio-preview-card .studio-preview-header { display: contents !important; }
+.print-cards-shell .studio-preview-card .studio-preview-network {
+  grid-area: network !important;
+  min-width: 0;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+  opacity: 1 !important;
+}
+.print-cards-shell .studio-preview-card .studio-preview-tools {
+  grid-area: tools !important;
+  min-width: 0;
+  align-self: center;
+  justify-self: stretch;
+  display: flex;
+  flex-direction: row !important;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px !important;
+}
+.print-cards-shell .studio-preview-card .studio-preview-username {
+  grid-area: username !important;
+  grid-column: auto !important;
+  min-width: 0;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+}
+.print-cards-shell .studio-preview-card .studio-preview-info {
+  grid-area: info !important;
+  grid-column: auto !important;
+  min-width: 0;
+  align-self: stretch;
+  grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+  align-content: center;
+}
+.print-cards-shell .studio-preview-card .studio-preview-info > div {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+  opacity: 1 !important;
+}
+.print-cards-shell .studio-preview-card .studio-preview-info > div > div,
+.print-cards-shell .studio-preview-card .studio-preview-network h3,
+.print-cards-shell .studio-preview-card .studio-preview-username * {
+  opacity: 1 !important;
+  font-weight: 700 !important;
+  line-height: 1.25;
+}
+.print-cards-shell .studio-preview-card[data-template^="plain-"] .studio-preview-network {
+  background: #fff !important;
+  color: #111827 !important;
+  border: 2px solid #111827 !important;
+}
+.print-cards-shell .studio-preview-card[data-template^="plain-"] .studio-preview-network h3,
+.print-cards-shell .studio-preview-card[data-template^="plain-"] .studio-preview-username * {
+  color: #111827 !important;
+  text-shadow: none !important;
+}
+.print-cards-shell .studio-preview-card[data-template^="plain-"] .studio-preview-username {
+  background: #fff !important;
+  border: 2px solid #111827 !important;
+}
+.print-cards-shell .studio-preview-card[data-template^="plain-"] .studio-preview-info > div {
+  background: #fff !important;
+  border: 1px solid #6b7280 !important;
+  color: #111827 !important;
+}
+.print-cards-shell .studio-preview-card[data-template="plain-paper"] {
+  grid-template-columns: minmax(0,1fr) !important;
+  grid-template-areas: "network" "username" "info" "tools" !important;
+}
+.print-cards-shell .studio-preview-card[data-template="plain-ink"] {
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr) !important;
+  grid-template-areas: "username network" "info info" "tools tools" !important;
+}
+.print-cards-shell .studio-preview-card[data-template="plain-blueprint"] {
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr) !important;
+  grid-template-areas: "network username" "network info" "tools tools" !important;
+}
+.print-cards-shell .studio-preview-card[data-template="plain-gold-frame"] {
+  grid-template-columns: minmax(0,1fr) !important;
+  grid-template-areas: "username" "info" "network" "tools" !important;
+}
+.print-cards-shell .studio-preview-card[data-template="plain-noir"] {
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr) !important;
+  grid-template-areas: "network network" "info username" "tools tools" !important;
+}
+.print-cards-shell .studio-preview-card[data-template="plain-heritage"] {
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr) !important;
+  grid-template-areas: "network username" "info info" "tools tools" !important;
+}
+.print-cards-shell .studio-preview-card[data-template="color-ocean"] {
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr) !important;
+  grid-template-areas: "network username" "network info" "tools tools" !important;
+}
+.print-cards-shell .studio-preview-card[data-template="color-sky"] {
+  grid-template-columns: minmax(0,1fr) !important;
+  grid-template-areas: "username" "network" "info" "tools" !important;
+}
+.print-cards-shell .studio-preview-card[data-template="color-emerald"] {
+  grid-template-columns: minmax(0,1fr) !important;
+  grid-template-areas: "network" "info" "username" "tools" !important;
+}
+.print-cards-shell .studio-preview-card[data-template="color-royal"] {
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr) !important;
+  grid-template-areas: "username network" "info info" "tools tools" !important;
+}
+.print-cards-shell .studio-preview-card[data-template="color-midnight"] {
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr) !important;
+  grid-template-areas: "network network" "username info" "tools tools" !important;
+}
+.print-cards-shell .studio-preview-card[data-template="color-amethyst"] {
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr) !important;
+  grid-template-areas: "network username" "info info" "tools tools" !important;
+}
+.print-cards-shell .studio-preview-card[data-template="plain-ink"] .studio-preview-network {
+  border-radius: 2px !important;
+  border-left: 5px solid #111827 !important;
+}
+.print-cards-shell .studio-preview-card[data-template="plain-blueprint"] .studio-preview-network {
+  border-radius: 0 !important;
+  border: 2px dashed #111827 !important;
+}
+.print-cards-shell .studio-preview-card[data-template="plain-gold-frame"] .studio-preview-username {
+  border: 4px double #111827 !important;
+  border-radius: 10px !important;
+}
+.print-cards-shell .studio-preview-card[data-template="plain-noir"] .studio-preview-network {
+  border-radius: 20px 4px !important;
+  border: 3px solid #111827 !important;
+}
+.print-cards-shell .studio-preview-card[data-template="plain-heritage"] .studio-preview-network {
+  border: 4px double #4b5563 !important;
+  border-radius: 2px !important;
+}
+.print-cards-shell .studio-preview-card[data-template="color-ocean"] .studio-preview-network {
+  background: linear-gradient(145deg,#083344,#0e7490) !important;
+  color: #ecfeff !important;
+  border: 2px solid #67e8f9 !important;
+  border-radius: 18px 4px !important;
+}
+.print-cards-shell .studio-preview-card[data-template="color-sky"] .studio-preview-network {
+  background: #eff6ff !important;
+  color: #172554 !important;
+  border: 2px solid #2563eb !important;
+  border-radius: 5px !important;
+}
+.print-cards-shell .studio-preview-card[data-template="color-emerald"] .studio-preview-network {
+  background: linear-gradient(145deg,#064e3b,#166534) !important;
+  color: #f0fdf4 !important;
+  border: 2px dashed #bef264 !important;
+  border-radius: 22px 5px !important;
+}
+.print-cards-shell .studio-preview-card[data-template="color-royal"] .studio-preview-network {
+  background: linear-gradient(145deg,#071b3a,#1d4ed8) !important;
+  color: #fffaf0 !important;
+  border: 3px double #f7d77a !important;
+  border-radius: 14px !important;
+}
+.print-cards-shell .studio-preview-card[data-template="color-midnight"] .studio-preview-network {
+  background: linear-gradient(145deg,#020617,#111827) !important;
+  color: #fef3c7 !important;
+  border: 2px solid #facc15 !important;
+  border-radius: 3px !important;
+}
+.print-cards-shell .studio-preview-card[data-template="color-amethyst"] .studio-preview-network {
+  background: linear-gradient(145deg,#312e81,#6d28d9) !important;
+  color: #faf5ff !important;
+  border: 2px solid #e9d5ff !important;
+  border-radius: 20px 4px !important;
+}
+@media (max-width: 520px) {
+  .print-cards-shell .studio-preview-card[data-template="plain-ink"],
+  .print-cards-shell .studio-preview-card[data-template="plain-blueprint"],
+  .print-cards-shell .studio-preview-card[data-template="plain-noir"],
+  .print-cards-shell .studio-preview-card[data-template="plain-heritage"],
+  .print-cards-shell .studio-preview-card[data-template="color-ocean"],
+  .print-cards-shell .studio-preview-card[data-template="color-royal"],
+  .print-cards-shell .studio-preview-card[data-template="color-midnight"],
+  .print-cards-shell .studio-preview-card[data-template="color-amethyst"] {
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr) !important;
+  }
+  .print-cards-shell .studio-preview-card .studio-preview-info > div {
+    padding: 5px 4px !important;
+  }
+}
