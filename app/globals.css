@@ -8678,3 +8678,59 @@ html[data-auth-theme="light"] .print-cards-shell .jassas-template-search input::
 [data-card-shape="square"][data-template="color-royal"]{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"username" "network" "info" "tools"!important}
 [data-card-shape="square"][data-template="color-midnight"]{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"network" "info" "username" "tools"!important}
 [data-card-shape="square"][data-template="color-amethyst"]{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"network" "username" "info" "tools"!important}
+
+
+/* Template-library thumbnails preview the actual hierarchy, not a repeated mock card. */
+.jassas-template-art-inner {
+  display: grid !important;
+  grid-template-columns: minmax(0,1fr);
+  grid-template-areas: "brand" "number" "kind";
+  align-content: center;
+  justify-items: center;
+  gap: 3px;
+  min-height: 58px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+.jassas-template-art-inner b { grid-area: brand; font-size: 8px; letter-spacing: 1.2px; font-weight: 900; }
+.jassas-template-art-inner strong { grid-area: number; font-size: 13px; line-height: 1.2; font-weight: 900; letter-spacing: 1.5px; }
+.jassas-template-art-inner small { grid-area: kind; font-size: 6px; letter-spacing: 1px; font-weight: 800; }
+.jassas-template-art[data-template="plain-ink"] .jassas-template-art-inner,
+.jassas-template-art[data-template="color-royal"] .jassas-template-art-inner {
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas: "brand number" "kind kind";
+}
+.jassas-template-art[data-template="plain-ink"] .jassas-template-art-inner strong,
+.jassas-template-art[data-template="color-royal"] .jassas-template-art-inner strong { font-size: 11px; }
+.jassas-template-art[data-template="plain-blueprint"] .jassas-template-art-inner,
+.jassas-template-art[data-template="color-ocean"] .jassas-template-art-inner {
+  grid-template-columns: 32% 1fr;
+  grid-template-areas: "brand number" "brand kind";
+}
+.jassas-template-art[data-template="plain-blueprint"] .jassas-template-art-inner b,
+.jassas-template-art[data-template="color-ocean"] .jassas-template-art-inner b {
+  writing-mode: vertical-rl;
+  letter-spacing: 1px;
+}
+.jassas-template-art[data-template="plain-gold-frame"] .jassas-template-art-inner,
+.jassas-template-art[data-template="color-emerald"] .jassas-template-art-inner {
+  grid-template-areas: "number" "brand" "kind";
+}
+.jassas-template-art[data-template="plain-noir"] .jassas-template-art-inner,
+.jassas-template-art[data-template="color-midnight"] .jassas-template-art-inner {
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas: "brand brand" "number kind";
+  border-radius: 18px 3px !important;
+}
+.jassas-template-art[data-template="plain-heritage"] .jassas-template-art-inner,
+.jassas-template-art[data-template="color-amethyst"] .jassas-template-art-inner {
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas: "brand kind" "number number";
+}
+.jassas-template-art[data-template="color-sky"] .jassas-template-art-inner {
+  grid-template-areas: "kind" "brand" "number";
+}
+.jassas-template-art[data-template="plain-paper"] .jassas-template-art-inner {
+  grid-template-areas: "brand" "number" "kind";
+  border-radius: 4px !important;
+}
