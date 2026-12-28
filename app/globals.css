@@ -8430,3 +8430,39 @@ html[data-auth-theme="light"] .print-cards-shell .jassas-template-search input::
   border-radius: 22px 5px 22px 5px !important;
   box-shadow: 0 10px 26px rgba(139,92,246,.28), inset 0 0 0 2px rgba(233,213,255,.3) !important;
 }
+
+
+/* Keep card facts readable at every phone viewport width. */
+.print-cards-shell .studio-preview-info {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  align-items: stretch;
+}
+.print-cards-shell .studio-preview-info > div {
+  min-height: 42px;
+  padding: 7px 6px !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+}
+.print-cards-shell .studio-preview-info > div > div:first-child {
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.print-cards-shell .studio-preview-info > div > div:last-child {
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.print-cards-shell .studio-preview-username {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 48px;
+}
+.print-cards-shell .studio-preview-card {
+  isolation: isolate;
+}
+.print-cards-shell .studio-preview-card > * {
+  min-width: 0;
+}
