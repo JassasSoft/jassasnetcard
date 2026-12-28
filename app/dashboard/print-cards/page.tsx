@@ -1473,7 +1473,7 @@ const fontFamilies: any = {
       : fontFamilies.default
 
     const cardHTML = `
-      <div style="position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); grid-template-areas: 'header header' 'username info' 'footer footer'; align-items: start; gap: 6px; background: ${bg}; ${getCardBackgroundImage(card) ? 'background-image: ' + getCardBackgroundImage(card) + '; background-size:cover; background-position:center;' : ''} border-radius: ${shapeStyle.borderRadius}; aspect-ratio: ${shapeStyle.aspectRatio}; border: ${border}; padding: 10px; width: ${safeCardWidthMm}mm; max-width: 100%; justify-self: center; box-sizing: border-box; color: ${c.text}; margin: 0; break-inside: avoid; page-break-inside: avoid; box-shadow: ${shadow}; font-family: ${fontFamily};">
+      <div style="position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: 'header' 'username' 'info' 'footer'; align-items: stretch; gap: 5px; background: ${bg}; ${getCardBackgroundImage(card) ? 'background-image: ' + getCardBackgroundImage(card) + '; background-size:cover; background-position:center;' : ''} border-radius: ${shapeStyle.borderRadius}; aspect-ratio: ${shapeStyle.aspectRatio}; border: ${border}; padding: 8px; width: ${safeCardWidthMm}mm; max-width: 100%; justify-self: center; box-sizing: border-box; color: ${c.text}; margin: 0; break-inside: avoid; page-break-inside: avoid; box-shadow: ${shadow}; font-family: ${fontFamily};">
             <div aria-hidden="true" style="position:absolute;inset:10px;z-index:4;pointer-events:none;border:1px solid ${card.cardStyle === 'plain' ? '#6b7280' : 'rgba(240,213,142,.48)'};border-radius:12px;"></div>
             ${card.cardStyle !== 'plain' ? `<div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%) rotate(-25deg); width:95%; text-align:center; font-size:16px; line-height:1.8; font-weight:900; color:${c.accent}; opacity:0.12; pointer-events:none; z-index:0;">جساس نت كرت<br>JASSAS NET CARD</div>` : ''}
         <div style="grid-area:header; display:flex; justify-content:space-between; align-items:center; position:relative; z-index:1; min-width:0; margin-bottom:0;">
@@ -1490,11 +1490,11 @@ const fontFamilies: any = {
             </div>` : ''}
           </div>` : ''}
         </div>
-        <div style="grid-area:username; min-width:0; align-self:stretch; background: ${c.panel}; border-radius: 12px; padding: 10px 8px; margin:0; border: ${card.cardStyle === 'plain' ? '1px solid #d1d5db' : '2px dashed ' + c.accent}; text-align: center;">
+        <div style="grid-area:username; grid-column:1/-1; min-width:0; align-self:stretch; background: ${c.panel}; border-radius: 10px; padding: 7px 10px; margin:0; border: ${card.cardStyle === 'plain' ? '1px solid #9ca3af' : '2px solid ' + c.accent}; text-align: center; overflow:hidden;">
           <div style="font-size: ${card.labelFontSize}px; color: ${card.labelColor}; margin-bottom: 5px;">${card.cardStyle === 'plain' ? 'رقم الكرت / اسم المستخدم' : '№ رقم الكرت / بيانات الدخول'}</div>
-          ${card.textStyles?.username?.show !== false ? `<div style="${getCardTextCss(card, 'username')}font-weight:bold;letter-spacing:3px;text-shadow:${card.cardStyle === 'plain' ? 'none' : '0 3px 10px rgba(0,0,0,0.5)'};">${escapeHtml(card.username)}</div>` : ''}
+          ${card.textStyles?.username?.show !== false ? `<div style="${getCardTextCss(card, 'username')}display:block;max-width:100%;overflow-wrap:anywhere;word-break:break-word;font-weight:bold;letter-spacing:1px;line-height:1.2;text-shadow:${card.cardStyle === 'plain' ? 'none' : '0 3px 10px rgba(0,0,0,0.5)'};">${escapeHtml(card.username)}</div>` : ''}
         </div>
-        <div style="grid-area:info; min-width:0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: ${card.infoFontSize}px;">
+        <div style="grid-area:info; grid-column:1/-1; min-width:0; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5px; font-size: ${card.infoFontSize}px;">
           <div style="background: ${c.panel}; padding: 8px; border-radius: 10px; text-align: center; border: 1px solid ${card.cardStyle === 'plain' ? '#d1d5db' : c.accent};">
             <div style="font-size: ${card.labelFontSize}px; color: ${card.labelColor}; margin-bottom: 3px;">◷ الصلاحية</div>
             ${card.textStyles?.validity?.show !== false ? `<div style="${getCardTextCss(card, 'validity')}font-weight:bold;">${escapeHtml(card.validity)}</div>` : ''}
