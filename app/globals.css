@@ -8665,3 +8665,16 @@ html[data-auth-theme="light"] .print-cards-shell .jassas-template-search input::
     padding: 5px 4px !important;
   }
 }
+
+[data-card-shape="square"][data-template="plain-paper"]{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"network" "username" "info" "tools"!important}
+[data-card-shape="square"][data-template="plain-ink"]{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"username" "network" "info" "tools"!important}
+[data-card-shape="square"][data-template="plain-blueprint"]{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"network" "info" "username" "tools"!important}
+[data-card-shape="square"][data-template="plain-gold-frame"]{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"username" "info" "network" "tools"!important}
+[data-card-shape="square"][data-template="plain-noir"]{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"network" "username" "info" "tools"!important}
+[data-card-shape="square"][data-template="plain-heritage"]{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"info" "network" "username" "tools"!important}
+[data-card-shape="square"][data-template="color-ocean"]{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"network" "username" "info" "tools"!important}
+[data-card-shape="square"][data-template="color-sky"]{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"username" "network" "info" "tools"!important}
+[data-card-shape="square"][data-template="color-emerald"]{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"info" "username" "network" "tools"!important}
+[data-card-shape="square"][data-template="color-royal"]{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"username" "network" "info" "tools"!important}
+[data-card-shape="square"][data-template="color-midnight"]{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"network" "info" "username" "tools"!important}
+[data-card-shape="square"][data-template="color-amethyst"]{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"network" "username" "info" "tools"!important}
