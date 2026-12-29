@@ -2336,7 +2336,17 @@ const fontFamilies: any = {
                 const selected = formData.cardShape === shape.value
                 return (
                   <button key={shape.value} type="button" aria-pressed={selected}
-                    onClick={() => { setFormData((current) => ({ ...current, cardShape: shape.value })); setActiveField('cardShape') }}
+                    onClick={() => {
+                      const shapeTemplate = CARD_DESIGN_TEMPLATES.find((template) =>
+                        template.cardShape === shape.value && template.category === templateCategory
+                      )
+                      setFormData((current) => ({ ...current, cardShape: shape.value }))
+                      if (shapeTemplate) {
+                        applyDesignSnapshot(shapeTemplate, shapeTemplate.id, templateCategory)
+                      } else {
+                        setActiveField('cardShape')
+                      }
+                    }}
                     style={{ minHeight: '42px', padding: '8px', background: selected ? 'linear-gradient(135deg, #FFD700, #7c3aed)' : 'rgba(0,0,0,0.5)', color: selected ? '#0f172a' : '#fff', border: selected ? '2px solid #f7d77a' : '1px solid rgba(148,163,184,.3)', borderRadius: '9px', fontSize: '13px', fontWeight: 'bold', cursor: 'pointer' }}>
                     <span aria-hidden="true" style={{ marginInlineEnd: '6px' }}>{shape.icon}</span>{shape.label}
                   </button>
