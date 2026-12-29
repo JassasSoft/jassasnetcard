@@ -9003,3 +9003,28 @@ html[data-auth-theme="dark"] .vault-success{color:#bbf7d0;background:rgba(20,83,
   grid-template-rows:repeat(3,minmax(0,1fr))!important;
   grid-template-areas:"network" "username" "info"!important;
 }
+
+
+/* MikroTik secure connection workspace */
+.mikrotik-connect-panel{margin-bottom:18px}
+.mikrotik-port-badge{display:inline-flex;align-items:center;justify-content:center;padding:8px 12px;border:1px solid rgba(96,165,250,.4);border-radius:999px;background:rgba(37,99,235,.12);color:var(--jassas-blue);font-size:12px;font-weight:800;white-space:nowrap}
+.mikrotik-connect-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.mikrotik-connect-form>label{display:flex;flex-direction:column;gap:7px;min-width:0;color:var(--jassas-light-text);font-weight:800;font-size:14px}
+.mikrotik-connect-form input:not([type="checkbox"]){width:100%;min-height:48px;border:1px solid var(--jassas-light-border);border-radius:12px;background:var(--jassas-light-surface);color:var(--jassas-light-text);padding:10px 13px;font:inherit;outline:none}
+.mikrotik-connect-form input:focus{border-color:var(--jassas-blue);box-shadow:var(--jassas-focus)}
+.mikrotik-password-field{display:flex;gap:8px;min-width:0}
+.mikrotik-password-field input{flex:1;min-width:0}
+.mikrotik-password-field button{border:1px solid var(--jassas-light-border);border-radius:10px;padding:0 12px;background:var(--jassas-blue-soft);color:var(--jassas-blue);font-weight:800}
+.mikrotik-connect-form>.mikrotik-remember-option{grid-column:1/-1;display:flex;flex-direction:row;align-items:flex-start;gap:9px;font-size:13px;font-weight:700}
+.mikrotik-remember-option input{margin-top:4px;accent-color:var(--jassas-blue)}
+.mikrotik-security-note{grid-column:1/-1;padding:14px 16px;border:1px solid rgba(199,160,82,.4);border-radius:14px;background:rgba(199,160,82,.08);color:var(--jassas-light-text);font-size:13px;line-height:1.8}
+.mikrotik-security-note strong{display:block;margin-bottom:4px;color:var(--jassas-blue);font-size:14px}
+.mikrotik-security-note p+p{margin-top:5px}
+.mikrotik-connect-button{grid-column:1/-1;min-height:50px;border:0;border-radius:13px;background:linear-gradient(135deg,#174f86,#2369a5);color:#fff;font:inherit;font-weight:900;cursor:pointer}
+.mikrotik-connect-button:disabled{opacity:.55;cursor:not-allowed}
+.mikrotik-success{grid-column:1/-1;padding:11px 14px;border-radius:12px;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.35);color:#047857;font-weight:800}
+[data-theme="dark"] .mikrotik-connect-form>label{color:var(--jassas-dark-text)}
+[data-theme="dark"] .mikrotik-connect-form input:not([type="checkbox"]){background:var(--jassas-dark-bg);border-color:var(--jassas-dark-border);color:var(--jassas-dark-text)}
+[data-theme="dark"] .mikrotik-password-field button{background:rgba(37,99,235,.2);border-color:var(--jassas-dark-border);color:#bfdbfe}
+[data-theme="dark"] .mikrotik-security-note{color:var(--jassas-dark-text);background:rgba(199,160,82,.1)}
+@media(max-width:640px){.mikrotik-connect-form{grid-template-columns:minmax(0,1fr)}.mikrotik-port-badge{font-size:11px}.mikrotik-connect-form>.mikrotik-remember-option,.mikrotik-security-note,.mikrotik-connect-button,.mikrotik-success{grid-column:1}}
