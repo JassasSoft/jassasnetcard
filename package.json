@@ -19,7 +19,8 @@
     "qrcode.react": "^4.2.0",
     "react": "19.2.8",
     "react-dom": "19.2.8",
-    "@fibercom/routeros-api": "2.0.0"
+    "@fibercom/routeros-api": "2.0.0",
+    "source-map-support": "0.5.21"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
