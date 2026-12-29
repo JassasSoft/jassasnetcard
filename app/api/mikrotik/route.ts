@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { RouterOSClient } from 'routeros-client'
+import { MikrotikAPI } from '@fibercom/routeros-api'
 import { lookup } from 'node:dns/promises'
 import { isIP } from 'node:net'
 import { createClient as createUserClient } from '@/lib/supabase/server'
@@ -10,24 +10,6 @@ export const runtime = 'nodejs'
 
 const MIKROTIK_API_SSL_PORT = 8729
 const CONNECTION_TIMEOUT_SECONDS = 10
-
-type RouterMenu = {
-  menu(path: string): { getOnly(): Promise<Record<string, unknown>> }
-}
-type RouterClient = {
-  connect(): Promise<RouterMenu>
-  close(): Promise<unknown> | unknown
-}
-type RouterClientOptions = {
-  host: string
-  user: string
-  password: string
-  port: number
-  timeout: number
-  keepalive: boolean
-  tls: { servername?: string; rejectUnauthorized: true }
-}
-type RouterClientConstructor = new (options: RouterClientOptions) => RouterClient
 
 
 function jsonResponse(body: Record<string, unknown>, status = 200) {
@@ -124,7 +106,7 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
-  let router: RouterClient | null = null
+  let router: { connected: boolean; connect(): Promise<unknown>; getSystemIdentity(): Promise<string | Record<string, unknown>>; close(): Promise<unknown> } | null = null
   try {
     const user = await getAuthenticatedUser()
     if (!user) return jsonResponse({ success: false, message: 'يرجى تسجيل الدخول أولاً.' }, 401)
@@ -140,7 +122,7 @@ export async function POST(request: Request) {
     }
 
     const resolved = await resolvePublicHost(hostInput)
-    router = new RouterOSClient({
+    router = new MikrotikAPI({
       host: resolved.address,
       user: username,
       password,
@@ -151,15 +133,16 @@ export async function POST(request: Request) {
         ...(isIP(resolved.host) ? {} : { servername: resolved.host }),
         rejectUnauthorized: true,
       },
-    } as any) as unknown as RouterClient
+    } as any) as unknown as NonNullable<typeof router>
 
-    const menu = await router.connect()
+    await router.connect()
     // Read-only command: no configuration, reboot, reset, or user changes.
-    const identityResult = await menu.menu('/system identity').getOnly()
+    const identityResult = await router.getSystemIdentity()
+    const identityRecord = identityResult && typeof identityResult === 'object' ? identityResult : {}
     const identity = String(
-      identityResult?.name ??
-      identityResult?.identity ??
-      Object.values(identityResult ?? {})[0] ??
+      identityRecord.name ??
+      identityRecord.identity ??
+      identityResult ??
       resolved.host
     ).trim().slice(0, 100) || resolved.host
 
@@ -256,7 +239,7 @@ export async function POST(request: Request) {
       : 'تعذر الاتصال. تأكد من عنوان الراوتر، وصحة بيانات الدخول، وتفعيل API-SSL بشهادة موثوقة على المنفذ الثابت 8729.'
     return jsonResponse({ success: false, message: safeMessage }, 422)
   } finally {
-    if (router) {
+    if (router?.connected) {
       try { await router.close() } catch { /* connection cleanup */ }
     }
   }
