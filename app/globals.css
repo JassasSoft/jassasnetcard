@@ -8771,3 +8771,63 @@ html[data-auth-theme="light"] .print-cards-shell .jassas-template-search input::
 .jassas-template-art[data-template="plain-luxury-rail"] .jassas-template-art-inner,.jassas-template-art[data-template="color-simple-lagoon"] .jassas-template-art-inner{grid-template-columns:32px 1fr;grid-template-areas:"qr brand" "qr number" "qr kind"!important}
 .jassas-template-art[data-template="plain-luxury-medallion"] .jassas-template-art-inner,.jassas-template-art[data-template="color-luxury-crimson"] .jassas-template-art-inner{grid-template-columns:1fr;grid-template-areas:"brand" "number" "qr" "kind"!important;justify-items:center}
 @media(max-width:520px){.studio-preview-card[data-template^="plain-"],.studio-preview-card[data-template^="color-"]{gap:5px!important}.studio-preview-card[data-card-shape="square"]{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"network" "username" "tools" "info"!important}.studio-preview-card .studio-preview-tools{align-items:center;justify-content:center}.studio-preview-card .studio-preview-qr-frame{max-width:100%;box-sizing:border-box}}
+
+
+/* JASSAS studio composition pass: balanced two-column card with a dedicated QR lane and a full-width footer. */
+.print-cards-shell .studio-preview-card[data-template],
+.print-cards-shell .studio-preview-card[data-card-shape] {
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr) !important;
+  grid-template-areas: "username network" "tools info" !important;
+  grid-auto-flow: row;
+  align-items: stretch;
+  align-content: stretch;
+  gap: 7px !important;
+  padding: 12px !important;
+}
+.print-cards-shell .studio-preview-card .studio-preview-header { display: contents !important; }
+.print-cards-shell .studio-preview-card .studio-preview-username { grid-area: username !important; grid-column: auto !important; min-width: 0; }
+.print-cards-shell .studio-preview-card .studio-preview-network { grid-area: network !important; grid-column: auto !important; min-width: 0; margin: 0 !important; }
+.print-cards-shell .studio-preview-card .studio-preview-tools {
+  grid-area: tools !important; grid-column: auto !important; min-width: 0;
+  display: flex !important; flex-direction: column !important; flex-wrap: nowrap !important;
+  align-items: center !important; justify-content: center !important; gap: 6px !important;
+}
+.print-cards-shell .studio-preview-card .studio-preview-qr-frame {
+  display: grid; place-items: center; max-width: 100%; padding: 5px !important;
+  box-sizing: border-box; background: #fff !important;
+}
+.print-cards-shell .studio-preview-card .studio-preview-info {
+  grid-area: info !important; grid-column: auto !important; min-width: 0;
+  display: grid !important; grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+  align-content: center; gap: 6px !important;
+}
+.print-cards-shell .studio-preview-card .studio-preview-info > div {
+  min-width: 0; min-height: 42px; padding: 6px 5px !important;
+  display: flex; flex-direction: column; justify-content: center; overflow-wrap: anywhere;
+}
+.print-cards-shell .studio-preview-card > :not(.studio-preview-header):not(.studio-preview-username):not(.studio-preview-info):not([aria-hidden="true"]) {
+  grid-column: 1 / -1;
+}
+.print-cards-shell .studio-preview-card[data-card-shape="square"] {
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr) !important;
+  grid-template-areas: "network network" "username tools" "info info" !important;
+  gap: 6px !important;
+}
+.print-cards-shell .studio-preview-card[data-card-shape="square"] .studio-preview-info {
+  grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+}
+.print-cards-shell .studio-preview-card[data-card-style="plain"] .studio-preview-network,
+.print-cards-shell .studio-preview-card[data-card-style="plain"] .studio-preview-username,
+.print-cards-shell .studio-preview-card[data-card-style="plain"] .studio-preview-info > div {
+  color: #111827 !important; background: #fff !important;
+}
+.print-cards-shell .studio-preview-card .studio-preview-username,
+.print-cards-shell .studio-preview-card .studio-preview-network,
+.print-cards-shell .studio-preview-card .studio-preview-info > div {
+  overflow: hidden; overflow-wrap: anywhere;
+}
+@media (max-width: 520px) {
+  .print-cards-shell .studio-preview-card { gap: 5px !important; padding: 9px !important; }
+  .print-cards-shell .studio-preview-card .studio-preview-info > div { min-height: 36px; padding: 5px 3px !important; }
+  .print-cards-shell .studio-preview-card .studio-preview-qr-frame svg { max-width: 100%; height: auto; }
+}
