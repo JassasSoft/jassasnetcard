@@ -14,6 +14,7 @@ export default function AboutPage() {
       ]}
       relatedLinks={[
         { href: "/help", label: "مركز المساعدة" },
+        { href: "/apps", label: "تطبيقاتنا" },
         { href: "/privacy", label: "سياسة الخصوصية" },
         { href: "/terms", label: "الشروط والأحكام" },
       ]}
