@@ -77,6 +77,7 @@ export default function InfoPageShell({
           <p>إدارة كروت الإنترنت باحتراف وأمان</p>
           <div>
             <Link href="/about">عن التطبيق</Link>
+            <Link href="/apps">تطبيقاتنا</Link>
             <Link href="/privacy">الخصوصية</Link>
             <Link href="/terms">الشروط</Link>
             <Link href="/help">المساعدة</Link>
