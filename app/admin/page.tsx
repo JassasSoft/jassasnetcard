@@ -90,6 +90,8 @@ export default async function AdminPage() {
           <Link href="/privacy">الخصوصية</Link>
           <Link href="/terms">الشروط</Link>
           <Link href="/help">المساعدة</Link>
+          <Link href="/about">حول جساس</Link>
+          <Link href="/apps">تطبيقاتنا</Link>
         </footer>
       </div>
     </main>
