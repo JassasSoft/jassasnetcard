@@ -8980,3 +8980,26 @@ html[data-auth-theme="dark"] .vault-success{color:#bbf7d0;background:rgba(20,83,
 .print-cards-shell .studio-preview-card[data-template="plain-simple-grid"] .studio-preview-qr-frame{
  width:fit-content;max-width:100%;margin-inline:auto;box-sizing:border-box;
 }
+
+
+/* JASSAS TEMPLATE ENGINE — remove unused QR/recharge grid tracks for every template. */
+.print-cards-shell .studio-preview-card:not(:has(.studio-preview-tools)){
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  grid-template-rows:minmax(0,1fr) minmax(0,1fr)!important;
+  grid-template-areas:"username network" "info info"!important;
+}
+.print-cards-shell .studio-preview-card[data-card-shape="square"]:not(:has(.studio-preview-tools)){
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:repeat(3,minmax(0,1fr))!important;
+  grid-template-areas:"network" "username" "info"!important;
+}
+.jassas-print-card:not(:has(.card-tools)){
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  grid-template-rows:minmax(0,1fr) minmax(0,1fr)!important;
+  grid-template-areas:"username network" "info info"!important;
+}
+.jassas-print-card[data-card-shape="square"]:not(:has(.card-tools)){
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:repeat(3,minmax(0,1fr))!important;
+  grid-template-areas:"network" "username" "info"!important;
+}
