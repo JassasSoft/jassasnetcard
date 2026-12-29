@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { useRouter } from 'next/navigation'
 import BrandLogo from '@/components/BrandLogo'
 import AuthThemeToggle from '@/components/AuthThemeToggle'
@@ -67,7 +67,7 @@ export default function DashboardMikroTikPage() {
     return () => controller.abort()
   }, [refresh, router])
 
-  const connectDevice = async (event: React.FormEvent<HTMLFormElement>) => {
+  const connectDevice = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (connecting) return
     setConnecting(true)
