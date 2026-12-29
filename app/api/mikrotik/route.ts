@@ -106,7 +106,8 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
-  let router: { connected: boolean; connect(): Promise<unknown>; getSystemIdentity(): Promise<string | Record<string, unknown>>; close(): Promise<unknown> } | null = null
+  type RouterClient = { connected: boolean; connect(): Promise<unknown>; getSystemIdentity(): Promise<string | Record<string, unknown>>; close(): Promise<unknown> }
+  let routerClient: RouterClient | undefined
   try {
     const user = await getAuthenticatedUser()
     if (!user) return jsonResponse({ success: false, message: 'يرجى تسجيل الدخول أولاً.' }, 401)
@@ -122,7 +123,7 @@ export async function POST(request: Request) {
     }
 
     const resolved = await resolvePublicHost(hostInput)
-    router = new MikrotikAPI({
+    const client = new MikrotikAPI({
       host: resolved.address,
       user: username,
       password,
@@ -133,11 +134,12 @@ export async function POST(request: Request) {
         ...(isIP(resolved.host) ? {} : { servername: resolved.host }),
         rejectUnauthorized: true,
       },
-    } as any) as unknown as NonNullable<typeof router>
+    } as any) as unknown as RouterClient
+    routerClient = client
 
-    await router.connect()
+    await client.connect()
     // Read-only command: no configuration, reboot, reset, or user changes.
-    const identityResult = await router.getSystemIdentity()
+    const identityResult = await client.getSystemIdentity()
     const identityRecord = identityResult && typeof identityResult === 'object' ? identityResult : {}
     const identity = String(
       identityRecord.name ??
@@ -239,8 +241,8 @@ export async function POST(request: Request) {
       : 'تعذر الاتصال. تأكد من عنوان الراوتر، وصحة بيانات الدخول، وتفعيل API-SSL بشهادة موثوقة على المنفذ الثابت 8729.'
     return jsonResponse({ success: false, message: safeMessage }, 422)
   } finally {
-    if (router?.connected) {
-      try { await router.close() } catch { /* connection cleanup */ }
+    if (routerClient?.connected) {
+      try { await routerClient.close() } catch { /* connection cleanup */ }
     }
   }
 }
