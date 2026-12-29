@@ -392,7 +392,7 @@ export default function PrintCardsPage() {
     if (category === templateCategory) return
     // Apply a complete starter template so category changes cannot retain
     // the previous category's shape, border, typography, or visual effects.
-    const firstTemplate = CARD_DESIGN_TEMPLATES.find((template) => template.category === category)
+    const firstTemplate = CARD_DESIGN_TEMPLATES.find((template) => template.category === category && template.cardShape === formData.cardShape)
     if (!firstTemplate) return
     applyDesignSnapshot(firstTemplate, firstTemplate.id, category)
   }
@@ -589,18 +589,21 @@ export default function PrintCardsPage() {
     const allowedEffects = ['plain', 'gradient', '3d', 'shadow', 'glow']
     const allowedShapes = ['rectangle', 'square']
     const allowedFonts = Object.keys(fontFamilies)
+    const sourceIsMonochrome = design.cardStyle === 'plain' || (typeof design.category === 'string' && design.category.startsWith('plain-'))
     const resolvedColorScheme = isMonochromeCategory
       ? 'white-blue'
-      : allowedSchemes.includes(design.colorScheme) ? design.colorScheme : 'blue-gold'
+      : sourceIsMonochrome
+        ? (resolvedCategory === 'color-simple' ? 'blue-green' : 'blue-gold')
+        : allowedSchemes.includes(design.colorScheme) ? design.colorScheme : 'blue-gold'
     const schemePalette = colorSchemes[resolvedColorScheme] || colorSchemes['blue-gold']
     const safeDesignColor = (value: unknown, fallback: string) =>
       typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value) ? value : fallback
     const resolvedTextColor = isMonochromeCategory
       ? '#111827'
-      : safeDesignColor(design.textColor, schemePalette.text)
+      : sourceIsMonochrome ? schemePalette.text : safeDesignColor(design.textColor, schemePalette.text)
     const resolvedAccent = isMonochromeCategory
       ? '#111827'
-      : safeDesignColor(design.accent, safeDesignColor(design.borderColor, schemePalette.accent))
+      : sourceIsMonochrome ? schemePalette.accent : safeDesignColor(design.accent, safeDesignColor(design.borderColor, schemePalette.accent))
     const normalizedStyles = normalizeTextStylesForCardStyle(
       design.textStyles,
       resolvedCardStyle,
@@ -646,12 +649,16 @@ export default function PrintCardsPage() {
       templateId,
       colorScheme: resolvedColorScheme,
       accentColor: isMonochromeCategory ? '#111827' : resolvedAccent,
-      cardEffect: isMonochromeCategory ? (['plain', '3d', 'shadow'].includes(design.cardEffect) ? design.cardEffect : resolvedCategory === 'plain-luxury' ? '3d' : 'plain') : allowedEffects.includes(design.cardEffect) ? design.cardEffect : current.cardEffect,
+      cardEffect: isMonochromeCategory
+        ? (['plain', '3d', 'shadow'].includes(design.cardEffect) ? design.cardEffect : resolvedCategory === 'plain-luxury' ? '3d' : 'plain')
+        : sourceIsMonochrome ? (resolvedCategory === 'color-simple' ? 'gradient' : '3d')
+          : allowedEffects.includes(design.cardEffect) ? design.cardEffect : current.cardEffect,
       borderWidth: Number.isFinite(Number(design.borderWidth)) ? Math.min(8, Math.max(1, Number(design.borderWidth))) : current.borderWidth,
       borderStyle: ['solid', 'dashed', 'dotted'].includes(design.borderStyle) ? design.borderStyle : current.borderStyle,
       borderColor: isMonochromeCategory
         ? (['#111827', '#4b5563', '#6b7280', '#9ca3af', '#d1d5db'].includes(String(design.borderColor).toLowerCase()) ? design.borderColor : '#111827')
-        : /^#[0-9a-f]{6}$/i.test(String(design.borderColor)) ? design.borderColor : current.borderColor,
+        : sourceIsMonochrome ? schemePalette.border
+          : /^#[0-9a-f]{6}$/i.test(String(design.borderColor)) ? design.borderColor : current.borderColor,
       fontFamily: allowedFonts.includes(design.fontFamily) ? design.fontFamily : current.fontFamily,
       usernameColor: isMonochromeCategory ? '#111827' : (resolvedTextStyles.username?.color || safeDesignColor(design.usernameColor, resolvedTextColor)),
       networkFontSize: Number.isFinite(Number(design.networkFontSize)) ? Math.min(40, Math.max(8, Number(design.networkFontSize))) : current.networkFontSize,
@@ -1875,7 +1882,7 @@ const fontFamilies: any = {
               ))}
             </div>
             <div className="jassas-template-grid">
-              {CARD_DESIGN_TEMPLATES.filter((template) => template.category === templateCategory).map((template) => {
+              {CARD_DESIGN_TEMPLATES.filter((template) => template.cardShape === formData.cardShape).map((template) => {
                 const selected = activeDesignTemplate === template.id
                 const swatches: Record<string,string> = {
                   'plain-paper': 'linear-gradient(145deg,#ffffff 0%,#f8fafc 72%,#e5e7eb 100%)',
@@ -1909,7 +1916,7 @@ const fontFamilies: any = {
                 return (
                   <button key={template.id} type="button" aria-pressed={selected}
                     className={'jassas-template-card' + (selected ? ' is-selected' : '')}
-                    onClick={() => applyDesignSnapshot(template, template.id, template.category)}>
+                    onClick={() => applyDesignSnapshot(template, template.id, templateCategory)}>
                     <span className={'jassas-template-art jassas-template-art-' + template.id} data-template={template.id} data-category={template.category} style={{ background: swatches[template.id] }}>
                       <span className="jassas-template-art-inner"><b>JASSAS NET</b><strong>86 123456</strong><small>INTERNET CARD</small><span className="jassas-template-thumb-qr"><QRCode cardNumber="86123456" size={28} /></span></span>
                     </span>
