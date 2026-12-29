@@ -113,6 +113,74 @@ export async function POST(request: Request) {
     if (!user) return jsonResponse({ success: false, message: 'يرجى تسجيل الدخول أولاً.' }, 401)
 
     const body = await request.json().catch(() => null) as Record<string, unknown> | null
+
+    if (body?.action === 'reconnect') {
+      const deviceId = typeof body.deviceId === 'string' ? body.deviceId : ''
+      if (!deviceId || deviceId.length > 64) {
+        return jsonResponse({ success: false, message: 'معرّف الجهاز غير صحيح.' }, 400)
+      }
+
+      const supabase = getSupabaseServer()
+      const { data: device, error: deviceError } = await supabase
+        .from('mikrotik_devices')
+        .select('id,device_name,ip_address,username,port,password_secret_id')
+        .eq('id', deviceId)
+        .eq('user_id', user.id)
+        .maybeSingle()
+
+      if (deviceError || !device) {
+        return jsonResponse({ success: false, message: 'الجهاز غير موجود ضمن أجهزتك.' }, 404)
+      }
+      if (!device.password_secret_id) {
+        return jsonResponse({ success: false, message: 'لا توجد كلمة مرور محفوظة لهذا الجهاز. أدخل بياناته من نموذج الربط.' }, 409)
+      }
+
+      const { data: savedPassword, error: secretError } = await supabase.rpc('read_mikrotik_device_secret', {
+        p_user_id: user.id,
+        p_device_id: device.id,
+      })
+      if (secretError || typeof savedPassword !== 'string' || !savedPassword) {
+        console.error('MikroTik encrypted credential retrieval failed:', secretError?.code)
+        return jsonResponse({ success: false, message: 'تعذر استرجاع كلمة المرور المشفرة. أعد إدخال بيانات الجهاز.' }, 500)
+      }
+
+      const resolved = await resolvePublicHost(String(device.ip_address || ''))
+      const client = new MikrotikAPI({
+        host: resolved.address,
+        user: String(device.username || ''),
+        password: savedPassword,
+        port: MIKROTIK_API_SSL_PORT,
+        timeout: CONNECTION_TIMEOUT_SECONDS,
+        keepalive: false,
+        tls: {
+          ...(isIP(resolved.host) ? {} : { servername: resolved.host }),
+          rejectUnauthorized: true,
+        },
+      } as any) as unknown as RouterClient
+      routerClient = client
+      await client.connect()
+      const identityResult = await client.getSystemIdentity()
+      const identityRecord = identityResult && typeof identityResult === 'object' ? identityResult : {}
+      const identity = String(identityRecord.name ?? identityRecord.identity ?? identityResult ?? device.device_name ?? resolved.host).trim().slice(0, 100)
+
+      const now = new Date().toISOString()
+      const { error: updateError } = await supabase
+        .from('mikrotik_devices')
+        .update({ device_name: identity, status: 'connected', last_connected: now, port: MIKROTIK_API_SSL_PORT })
+        .eq('id', device.id)
+        .eq('user_id', user.id)
+      if (updateError) {
+        console.error('MikroTik reconnect status update failed:', updateError.code)
+        return jsonResponse({ success: false, message: 'تم الاتصال، لكن تعذر تحديث سجل الجهاز.' }, 500)
+      }
+
+      return jsonResponse({
+        success: true,
+        message: 'تمت إعادة الاتصال باستخدام كلمة المرور المحفوظة بأمان.',
+        device: { id: device.id, device_name: identity, ip_address: device.ip_address, username: device.username, port: MIKROTIK_API_SSL_PORT, status: 'connected', last_connected: now, password_saved: true },
+      })
+    }
+
     const hostInput = typeof body?.host === 'string' ? body.host : ''
     const username = typeof body?.username === 'string' ? body.username.trim() : ''
     const password = typeof body?.password === 'string' ? body.password : ''
