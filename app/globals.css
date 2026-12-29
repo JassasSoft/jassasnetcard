@@ -8961,3 +8961,22 @@ html[data-auth-theme="light"] .print-cards-shell .jassas-template-search input::
  .vault-card-details{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
 html[data-auth-theme="dark"] .vault-success{color:#bbf7d0;background:rgba(20,83,45,.28);border-color:rgba(74,222,128,.38)}
+
+
+/* JASSAS TEMPLATE QA — stable live composition for the monochrome grid template. */
+.print-cards-shell .studio-preview-card[data-template="plain-simple-grid"]{
+ grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+ grid-template-rows:minmax(0,1fr) minmax(0,1fr)!important;
+ grid-template-areas:"tools network" "username info"!important;
+}
+.print-cards-shell .studio-preview-card[data-template="plain-simple-grid"][data-card-shape="square"]{
+ grid-template-columns:minmax(0,1fr)!important;
+ grid-template-rows:repeat(4,minmax(0,1fr))!important;
+ grid-template-areas:"network" "username" "tools" "info"!important;
+}
+.print-cards-shell .studio-preview-card[data-template="plain-simple-grid"] .studio-preview-tools{
+ min-width:0!important;max-width:100%;align-self:stretch!important;justify-self:stretch!important;
+}
+.print-cards-shell .studio-preview-card[data-template="plain-simple-grid"] .studio-preview-qr-frame{
+ width:fit-content;max-width:100%;margin-inline:auto;box-sizing:border-box;
+}
