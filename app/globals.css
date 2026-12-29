@@ -8773,61 +8773,31 @@ html[data-auth-theme="light"] .print-cards-shell .jassas-template-search input::
 @media(max-width:520px){.studio-preview-card[data-template^="plain-"],.studio-preview-card[data-template^="color-"]{gap:5px!important}.studio-preview-card[data-card-shape="square"]{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"network" "username" "tools" "info"!important}.studio-preview-card .studio-preview-tools{align-items:center;justify-content:center}.studio-preview-card .studio-preview-qr-frame{max-width:100%;box-sizing:border-box}}
 
 
-/* JASSAS studio composition pass: balanced two-column card with a dedicated QR lane and a full-width footer. */
-.print-cards-shell .studio-preview-card[data-template],
-.print-cards-shell .studio-preview-card[data-card-shape] {
-  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr) !important;
-  grid-template-areas: "username network" "tools info" !important;
-  grid-auto-flow: row;
-  align-items: stretch;
-  align-content: stretch;
-  gap: 7px !important;
-  padding: 12px !important;
+/* JASSAS TEMPLATE ENGINE — distinct composition for every template and card aspect. */
+.print-cards-preview-card[data-template], [data-template].print-card {
+ display:grid!important; grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+ grid-auto-flow:row; grid-auto-rows:minmax(0,auto); align-items:stretch; align-content:stretch;
+ gap:clamp(4px,1.2%,8px)!important; padding:clamp(7px,2%,12px)!important;
 }
-.print-cards-shell .studio-preview-card .studio-preview-header { display: contents !important; }
-.print-cards-shell .studio-preview-card .studio-preview-username { grid-area: username !important; grid-column: auto !important; min-width: 0; }
-.print-cards-shell .studio-preview-card .studio-preview-network { grid-area: network !important; grid-column: auto !important; min-width: 0; margin: 0 !important; }
-.print-cards-shell .studio-preview-card .studio-preview-tools {
-  grid-area: tools !important; grid-column: auto !important; min-width: 0;
-  display: flex !important; flex-direction: column !important; flex-wrap: nowrap !important;
-  align-items: center !important; justify-content: center !important; gap: 6px !important;
-}
-.print-cards-shell .studio-preview-card .studio-preview-qr-frame {
-  display: grid; place-items: center; max-width: 100%; padding: 5px !important;
-  box-sizing: border-box; background: #fff !important;
-}
-.print-cards-shell .studio-preview-card .studio-preview-info {
-  grid-area: info !important; grid-column: auto !important; min-width: 0;
-  display: grid !important; grid-template-columns: repeat(2,minmax(0,1fr)) !important;
-  align-content: center; gap: 6px !important;
-}
-.print-cards-shell .studio-preview-card .studio-preview-info > div {
-  min-width: 0; min-height: 42px; padding: 6px 5px !important;
-  display: flex; flex-direction: column; justify-content: center; overflow-wrap: anywhere;
-}
-.print-cards-shell .studio-preview-card > :not(.studio-preview-header):not(.studio-preview-username):not(.studio-preview-info):not([aria-hidden="true"]) {
-  grid-column: 1 / -1;
-}
-.print-cards-shell .studio-preview-card[data-card-shape="square"] {
-  grid-template-columns: minmax(0,1fr) minmax(0,1fr) !important;
-  grid-template-areas: "network network" "username tools" "info info" !important;
-  gap: 6px !important;
-}
-.print-cards-shell .studio-preview-card[data-card-shape="square"] .studio-preview-info {
-  grid-template-columns: repeat(2,minmax(0,1fr)) !important;
-}
-.print-cards-shell .studio-preview-card[data-card-style="plain"] .studio-preview-network,
-.print-cards-shell .studio-preview-card[data-card-style="plain"] .studio-preview-username,
-.print-cards-shell .studio-preview-card[data-card-style="plain"] .studio-preview-info > div {
-  color: #111827 !important; background: #fff !important;
-}
-.print-cards-shell .studio-preview-card .studio-preview-username,
-.print-cards-shell .studio-preview-card .studio-preview-network,
-.print-cards-shell .studio-preview-card .studio-preview-info > div {
-  overflow: hidden; overflow-wrap: anywhere;
-}
-@media (max-width: 520px) {
-  .print-cards-shell .studio-preview-card { gap: 5px !important; padding: 9px !important; }
-  .print-cards-shell .studio-preview-card .studio-preview-info > div { min-height: 36px; padding: 5px 3px !important; }
-  .print-cards-shell .studio-preview-card .studio-preview-qr-frame svg { max-width: 100%; height: auto; }
+.print-cards-preview-card .studio-preview-header,[data-template] .card-header{display:contents!important}
+.print-cards-preview-card .studio-preview-network,[data-template] .card-network{grid-area:network!important;min-width:0;min-height:0;margin:0!important;align-self:stretch;display:flex;flex-direction:column;justify-content:center;box-sizing:border-box}
+.print-cards-preview-card .studio-preview-tools,[data-template] .card-tools{grid-area:tools!important;min-width:0;min-height:0;align-self:stretch;justify-self:stretch;display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:center;justify-content:center;gap:5px!important}
+.print-cards-preview-card .studio-preview-username,[data-template] .card-username{grid-area:username!important;grid-column:auto!important;min-width:0;min-height:0;align-self:stretch;display:flex;flex-direction:column;justify-content:center;box-sizing:border-box}
+.print-cards-preview-card .studio-preview-info,[data-template] .card-info{grid-area:info!important;grid-column:auto!important;min-width:0;min-height:0;align-self:stretch;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-content:center;gap:5px!important}
+.print-cards-preview-card .studio-preview-info>div,[data-template] .card-info>div{min-width:0;min-height:0;padding:clamp(4px,1.5%,8px)!important;display:flex;flex-direction:column;justify-content:center;overflow-wrap:anywhere;word-break:normal;box-sizing:border-box}
+.print-cards-preview-card .studio-preview-qr-frame,[data-template] .card-qr-frame{display:grid;place-items:center;max-width:100%;padding:4px!important;box-sizing:border-box;background:#fff!important}
+.print-cards-preview-card .studio-preview-qr-frame svg,[data-template] .card-qr-frame img{display:block;max-width:100%;height:auto;object-fit:contain}
+[data-template="plain-paper"]{grid-template-areas:"username network" "tools info"!important}[data-template="plain-paper"][data-card-shape="square"]{grid-template-areas:"network network" "username tools" "info info"!important}[data-template="plain-ink"]{grid-template-areas:"network username" "info tools"!important}[data-template="plain-ink"][data-card-shape="square"]{grid-template-areas:"username username" "network tools" "info info"!important}[data-template="plain-blueprint"]{grid-template-areas:"tools network" "username info"!important}[data-template="plain-blueprint"][data-card-shape="square"]{grid-template-areas:"tools network" "username username" "info info"!important}[data-template="plain-gold-frame"]{grid-template-areas:"network tools" "info username"!important}[data-template="plain-gold-frame"][data-card-shape="square"]{grid-template-areas:"network tools" "info info" "username username"!important}[data-template="plain-noir"]{grid-template-areas:"username tools" "network info"!important}[data-template="plain-noir"][data-card-shape="square"]{grid-template-areas:"username tools" "network network" "info info"!important}[data-template="plain-heritage"]{grid-template-areas:"tools username" "info network"!important}[data-template="plain-heritage"][data-card-shape="square"]{grid-template-areas:"tools username" "info info" "network network"!important}[data-template="color-ocean"]{grid-template-areas:"network username" "info tools"!important}[data-template="color-ocean"][data-card-shape="square"]{grid-template-areas:"username username" "network tools" "info info"!important}[data-template="color-sky"]{grid-template-areas:"tools network" "username info"!important}[data-template="color-sky"][data-card-shape="square"]{grid-template-areas:"tools network" "username username" "info info"!important}[data-template="color-emerald"]{grid-template-areas:"network tools" "info username"!important}[data-template="color-emerald"][data-card-shape="square"]{grid-template-areas:"network tools" "info info" "username username"!important}[data-template="color-royal"]{grid-template-areas:"username tools" "network info"!important}[data-template="color-royal"][data-card-shape="square"]{grid-template-areas:"username tools" "network network" "info info"!important}[data-template="color-midnight"]{grid-template-areas:"tools username" "info network"!important}[data-template="color-midnight"][data-card-shape="square"]{grid-template-areas:"tools username" "info info" "network network"!important}[data-template="color-amethyst"]{grid-template-areas:"username network" "tools info"!important}[data-template="color-amethyst"][data-card-shape="square"]{grid-template-areas:"network network" "username tools" "info info"!important}[data-template="plain-simple-grid"]{grid-template-areas:"tools network" "username info"!important}[data-template="plain-simple-grid"][data-card-shape="square"]{grid-template-areas:"tools network" "username username" "info info"!important}[data-template="plain-luxury-column"]{grid-template-areas:"network tools" "info username"!important}[data-template="plain-luxury-column"][data-card-shape="square"]{grid-template-areas:"network tools" "info info" "username username"!important}[data-template="plain-luxury-arch"]{grid-template-areas:"username tools" "network info"!important}[data-template="plain-luxury-arch"][data-card-shape="square"]{grid-template-areas:"username tools" "network network" "info info"!important}[data-template="plain-luxury-editorial"]{grid-template-areas:"tools username" "info network"!important}[data-template="plain-luxury-editorial"][data-card-shape="square"]{grid-template-areas:"tools username" "info info" "network network"!important}[data-template="plain-luxury-stamp"]{grid-template-areas:"username network" "tools info"!important}[data-template="plain-luxury-stamp"][data-card-shape="square"]{grid-template-areas:"network network" "username tools" "info info"!important}[data-template="plain-luxury-rail"]{grid-template-areas:"network username" "info tools"!important}[data-template="plain-luxury-rail"][data-card-shape="square"]{grid-template-areas:"username username" "network tools" "info info"!important}[data-template="color-simple-coral"]{grid-template-areas:"username tools" "network info"!important}[data-template="color-simple-coral"][data-card-shape="square"]{grid-template-areas:"username tools" "network network" "info info"!important}[data-template="color-simple-lagoon"]{grid-template-areas:"tools username" "info network"!important}[data-template="color-simple-lagoon"][data-card-shape="square"]{grid-template-areas:"tools username" "info info" "network network"!important}[data-template="color-luxury-sultan"]{grid-template-areas:"username network" "tools info"!important}[data-template="color-luxury-sultan"][data-card-shape="square"]{grid-template-areas:"network network" "username tools" "info info"!important}[data-template="color-luxury-onyx"]{grid-template-areas:"network username" "info tools"!important}[data-template="color-luxury-onyx"][data-card-shape="square"]{grid-template-areas:"username username" "network tools" "info info"!important}[data-template="color-luxury-pearl"]{grid-template-areas:"tools network" "username info"!important}[data-template="color-luxury-pearl"][data-card-shape="square"]{grid-template-areas:"tools network" "username username" "info info"!important}[data-template="color-luxury-copper"]{grid-template-areas:"network tools" "info username"!important}[data-template="color-luxury-copper"][data-card-shape="square"]{grid-template-areas:"network tools" "info info" "username username"!important}[data-template="color-luxury-aurora"]{grid-template-areas:"username tools" "network info"!important}[data-template="color-luxury-aurora"][data-card-shape="square"]{grid-template-areas:"username tools" "network network" "info info"!important}[data-template="color-luxury-royal-teal"]{grid-template-areas:"tools username" "info network"!important}[data-template="color-luxury-royal-teal"][data-card-shape="square"]{grid-template-areas:"tools username" "info info" "network network"!important}[data-template="color-luxury-crimson"]{grid-template-areas:"tools network" "username info"!important}[data-template="color-luxury-crimson"][data-card-shape="square"]{grid-template-areas:"tools network" "username username" "info info"!important}
+.print-cards-preview-card:not(:has(.studio-preview-tools)),[data-template]:not(:has(.card-tools)){grid-template-rows:auto auto!important}
+.print-cards-preview-card:not(:has(.studio-preview-tools))[data-card-shape="rectangle"],[data-template]:not(:has(.card-tools))[data-card-shape="rectangle"]{grid-template-areas:"username network" "info info"!important}
+.print-cards-preview-card:not(:has(.studio-preview-tools))[data-card-shape="square"],[data-template]:not(:has(.card-tools))[data-card-shape="square"]{grid-template-areas:"network network" "username username" "info info"!important}
+.print-cards-preview-card[data-card-shape="square"] .studio-preview-info,[data-template][data-card-shape="square"] .card-info{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.print-cards-preview-card[data-card-style="plain"] .studio-preview-network,.print-cards-preview-card[data-card-style="plain"] .studio-preview-username,.print-cards-preview-card[data-card-style="plain"] .studio-preview-info>div,[data-template^="plain-"] .card-network,[data-template^="plain-"] .card-username,[data-template^="plain-"] .card-info>div{background:#fff!important;color:#111827!important}
+.print-cards-preview-card .studio-preview-network,.print-cards-preview-card .studio-preview-username,.print-cards-preview-card .studio-preview-info>div,[data-template] .card-network,[data-template] .card-username,[data-template] .card-info>div{overflow:hidden;overflow-wrap:anywhere}
+.print-cards-preview-card .studio-preview-username,[data-template] .card-username{grid-column:auto!important}
+.print-cards-preview-card .studio-preview-info,[data-template] .card-info{grid-column:auto!important}
+@media(max-width:520px){
+ .print-cards-preview-card[data-template]{gap:4px!important;padding:7px!important}
+ .print-cards-preview-card .studio-preview-info>div{padding:4px 3px!important}
+ .print-cards-preview-card .studio-preview-qr-frame svg{width:min(100%,var(--qr-size,64px));height:auto}
 }
