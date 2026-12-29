@@ -8947,3 +8947,17 @@ html[data-auth-theme="light"] .print-cards-shell .jassas-template-search input::
 @media(max-width:520px){
  .print-cards-shell .jassas-template-grid .jassas-template-art{aspect-ratio:1.72 / 1!important}
 }
+
+
+/* Dashboard account pages: clear feedback and compact mobile form controls. */
+.vault-success{
+ padding:12px 14px;border:1px solid #86efac;border-radius:12px;
+ color:#166534;background:#f0fdf4;font-size:13px;font-weight:800;
+}
+.vault-search > input{display:block;width:100%;box-sizing:border-box;margin:0 0 14px}
+.vault-search > button[type="submit"]{width:100%;min-height:46px;margin-top:6px}
+@media(max-width:620px){
+ .vault-card-item{grid-template-columns:minmax(0,1fr)!important}
+ .vault-card-details{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+html[data-auth-theme="dark"] .vault-success{color:#bbf7d0;background:rgba(20,83,45,.28);border-color:rgba(74,222,128,.38)}
