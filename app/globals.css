@@ -8920,3 +8920,30 @@ html[data-auth-theme="light"] .print-cards-shell .jassas-template-search input::
 .print-cards-shell .studio-preview-card:not(:has(.studio-preview-tools)){grid-template-areas:"username network" "info info"!important}
 .print-cards-shell .studio-preview-card:not(:has(.studio-preview-tools))[data-card-shape="square"]{grid-template-rows:repeat(3,minmax(0,1fr))!important;grid-template-areas:"network network" "username username" "info info"!important}
 @media(max-width:520px){.print-cards-shell .studio-preview-card[data-template]{gap:4px!important;padding:6px!important}.print-cards-shell .studio-preview-card .studio-preview-qr-frame{width:min(100%,62px)!important}.print-cards-shell .studio-preview-card .studio-preview-info>div{padding:3px 2px!important}}
+
+/* JASSAS QA PATCH — compact fallback when optional QR/recharge block is disabled. */
+.print-cards-shell .studio-preview-card[data-template="plain-simple-grid"]:not(:has(.studio-preview-tools)){
+ grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+ grid-template-rows:minmax(0,1fr) minmax(0,1fr)!important;
+ grid-template-areas:"username network" "info info"!important;
+}
+.print-cards-shell .studio-preview-card[data-template="plain-simple-grid"]:not(:has(.studio-preview-tools))[data-card-shape="square"]{
+ grid-template-columns:minmax(0,1fr)!important;
+ grid-template-rows:repeat(3,minmax(0,1fr))!important;
+ grid-template-areas:"network" "username" "info"!important;
+}
+/* Library thumbnails are previews, never square cards: lock a consistent landscape frame. */
+.print-cards-shell .jassas-template-grid .jassas-template-card{min-width:0!important;align-self:start!important}
+.print-cards-shell .jassas-template-grid .jassas-template-art{
+ width:100%!important;min-width:0!important;min-height:0!important;height:auto!important;
+ aspect-ratio:1.78 / 1!important;max-height:none!important;box-sizing:border-box!important;
+ display:grid!important;place-items:center!important;overflow:hidden!important;
+}
+.print-cards-shell .jassas-template-grid .jassas-template-art-inner{
+ width:min(88%,260px)!important;min-width:0!important;min-height:0!important;
+ max-height:82%!important;box-sizing:border-box!important;
+}
+.print-cards-shell .jassas-template-grid .jassas-template-thumb-qr{max-width:100%!important;overflow:hidden!important}
+@media(max-width:520px){
+ .print-cards-shell .jassas-template-grid .jassas-template-art{aspect-ratio:1.72 / 1!important}
+}
