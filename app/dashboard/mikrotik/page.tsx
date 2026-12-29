@@ -26,6 +26,7 @@ export default function DashboardMikroTikPage() {
   const [devices, setDevices] = useState<Device[]>([])
   const [loading, setLoading] = useState(true)
   const [connecting, setConnecting] = useState(false)
+  const [reconnectingId, setReconnectingId] = useState<string | null>(null)
   const [error, setError] = useState('')
   const [connectMessage, setConnectMessage] = useState('')
   const [host, setHost] = useState('')
@@ -66,6 +67,35 @@ export default function DashboardMikroTikPage() {
     void load()
     return () => controller.abort()
   }, [refresh, router])
+
+  const reconnectDevice = async (device: Device) => {
+    if (reconnectingId || connecting) return
+    setReconnectingId(device.id)
+    setError('')
+    setConnectMessage('')
+    try {
+      const response = await fetch('/api/mikrotik', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'reconnect', deviceId: device.id }),
+      })
+      const result = await response.json().catch(() => null)
+      if (response.status === 401) {
+        router.replace('/login?redirect=%2Fdashboard%2Fmikrotik')
+        return
+      }
+      if (!response.ok || result?.success !== true || !result.device) {
+        throw new Error(result?.message || 'تعذرت إعادة الاتصال بالجهاز.')
+      }
+      setDevices(current => current.map(item => item.id === device.id ? result.device as Device : item))
+      setConnectMessage(result.message || 'تمت إعادة الاتصال.')
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'حدث خطأ أثناء إعادة الاتصال.')
+    } finally {
+      setReconnectingId(null)
+    }
+  }
 
   const connectDevice = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -196,6 +226,14 @@ export default function DashboardMikroTikPage() {
                     <div><span>كلمة المرور</span><strong>{device.password_saved ? 'محفوظة مشفرة' : 'غير محفوظة'}</strong></div>
                     <div><span>آخر اتصال ناجح</span><strong>{dateLabel(device.last_connected)}</strong></div>
                   </div>
+                  <button
+                    type="button"
+                    className="mikrotik-connect-button"
+                    onClick={() => void reconnectDevice(device)}
+                    disabled={!device.password_saved || Boolean(reconnectingId) || connecting}
+                  >
+                    {reconnectingId === device.id ? 'جارٍ إعادة الاتصال...' : device.password_saved ? 'إعادة الاتصال بكلمة المرور المحفوظة' : 'أدخل كلمة المرور لإعادة الربط'}
+                  </button>
                 </article>
               ))}
             </div>
