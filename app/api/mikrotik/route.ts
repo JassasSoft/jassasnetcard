@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { createRequire } from 'node:module'
+import { RouterOSClient } from 'routeros-client'
 import { lookup } from 'node:dns/promises'
 import { isIP } from 'node:net'
 import { createClient as createUserClient } from '@/lib/supabase/server'
@@ -29,8 +29,6 @@ type RouterClientOptions = {
 }
 type RouterClientConstructor = new (options: RouterClientOptions) => RouterClient
 
-const require = createRequire(process.cwd() + '/package.json')
-const { RouterOSClient } = require('routeros-client') as { RouterOSClient: RouterClientConstructor }
 
 function jsonResponse(body: Record<string, unknown>, status = 200) {
   return NextResponse.json(body, {
@@ -153,7 +151,7 @@ export async function POST(request: Request) {
         ...(isIP(resolved.host) ? {} : { servername: resolved.host }),
         rejectUnauthorized: true,
       },
-    })
+    } as any) as unknown as RouterClient
 
     const menu = await router.connect()
     // Read-only command: no configuration, reboot, reset, or user changes.
