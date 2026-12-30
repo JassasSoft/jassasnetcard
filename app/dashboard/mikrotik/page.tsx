@@ -5,6 +5,8 @@ import { useRouter } from 'next/navigation'
 import BrandLogo from '@/components/BrandLogo'
 import AuthThemeToggle from '@/components/AuthThemeToggle'
 
+type Diagnostics = { system: Record<string, unknown>; counts: Record<string, number | null>; unavailable: string[] }
+
 type Device = {
   id: string
   device_name: string | null
@@ -27,6 +29,8 @@ export default function DashboardMikroTikPage() {
   const [loading, setLoading] = useState(true)
   const [connecting, setConnecting] = useState(false)
   const [reconnectingId, setReconnectingId] = useState<string | null>(null)
+  const [diagnosingId, setDiagnosingId] = useState<string | null>(null)
+  const [diagnostics, setDiagnostics] = useState<Record<string, Diagnostics>>({})
   const [error, setError] = useState('')
   const [connectMessage, setConnectMessage] = useState('')
   const [host, setHost] = useState('')
@@ -94,6 +98,34 @@ export default function DashboardMikroTikPage() {
       setError(cause instanceof Error ? cause.message : 'حدث خطأ أثناء إعادة الاتصال.')
     } finally {
       setReconnectingId(null)
+    }
+  }
+
+  const inspectDevice = async (device: Device) => {
+    if (diagnosingId || connecting || reconnectingId) return
+    setDiagnosingId(device.id)
+    setError('')
+    try {
+      const response = await fetch('/api/mikrotik/diagnostics', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ deviceId: device.id }),
+      })
+      const result = await response.json().catch(() => null)
+      if (response.status === 401) {
+        router.replace('/login?redirect=%2Fdashboard%2Fmikrotik')
+        return
+      }
+      if (!response.ok || result?.success !== true || !result.diagnostics) {
+        throw new Error(result?.message || 'تعذر فحص الجهاز.')
+      }
+      setDiagnostics(current => ({ ...current, [device.id]: result.diagnostics as Diagnostics }))
+      setConnectMessage(result.message || 'اكتمل الفحص الآمن.')
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'حدث خطأ أثناء فحص الجهاز.')
+    } finally {
+      setDiagnosingId(null)
     }
   }
 
@@ -230,10 +262,22 @@ export default function DashboardMikroTikPage() {
                     type="button"
                     className="mikrotik-connect-button"
                     onClick={() => void reconnectDevice(device)}
-                    disabled={!device.password_saved || Boolean(reconnectingId) || connecting}
+                    disabled={!device.password_saved || Boolean(reconnectingId) || connecting || Boolean(diagnosingId)}
                   >
                     {reconnectingId === device.id ? 'جارٍ إعادة الاتصال...' : device.password_saved ? 'إعادة الاتصال بكلمة المرور المحفوظة' : 'أدخل كلمة المرور لإعادة الربط'}
                   </button>
+                  <button type="button" className="vault-refresh" onClick={() => void inspectDevice(device)} disabled={!device.password_saved || Boolean(diagnosingId) || Boolean(reconnectingId) || connecting}>
+                    {diagnosingId === device.id ? 'جارٍ الفحص الآمن...' : 'فحص الجهاز دون تغيير الإعدادات'}
+                  </button>
+                  {diagnostics[device.id] && (
+                    <div className="mikrotik-diagnostics" role="status">
+                      <strong>نتيجة الفحص الآمن</strong>
+                      <p>RouterOS: {String(diagnostics[device.id].system.version ?? 'غير متاح')} · الموديل: {String(diagnostics[device.id].system['board-name'] ?? 'غير متاح')}</p>
+                      <p>مدة التشغيل: {String(diagnostics[device.id].system.uptime ?? 'غير متاح')}</p>
+                      <p>واجهات: {diagnostics[device.id].counts.interfaces ?? '—'} · عناوين: {diagnostics[device.id].counts.addresses ?? '—'} · Bridge: {diagnostics[device.id].counts.bridges ?? '—'} · DHCP: {diagnostics[device.id].counts.dhcpServers ?? '—'}</p>
+                      <small>قراءة فقط؛ لم يتم تغيير أي إعداد في الراوتر.</small>
+                    </div>
+                  )}
                 </article>
               ))}
             </div>
