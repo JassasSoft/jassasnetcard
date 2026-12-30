@@ -68,6 +68,7 @@ function rows(value: unknown): RouterRow[] {
 export async function POST(request: Request) {
   let router: RouterClient | undefined
   let createdByThisRequest = false
+  let creationAttempted = false
   let routerUserId: string | undefined
   let database: ReturnType<typeof getSupabaseServer> | undefined
   let userId = ''
@@ -133,7 +134,8 @@ export async function POST(request: Request) {
 
     // Verify an existing HotSpot service and the actual default profile before creating anything.
     const hotspotServers = rows(await router.write('/ip/hotspot/print'))
-    if (hotspotServers.length === 0) {
+    const activeHotspotServers = hotspotServers.filter(server => String(server.disabled || 'false').toLowerCase() !== 'true')
+    if (activeHotspotServers.length === 0) {
       return reply({ success: false, message: 'لم يتم العثور على HotSpot Server مفعّل في الراوتر. لم نغيّر أي إعداد.' }, 409)
     }
 
@@ -152,6 +154,7 @@ export async function POST(request: Request) {
     }
 
     if (!existingUser) {
+      creationAttempted = true
       await router.write(
         '/ip/hotspot/user/add',
         `=name=${cardCode}`,
@@ -220,24 +223,36 @@ export async function POST(request: Request) {
       safety: 'لم يتم عمل Reset أو فرمتة أو تعديل أي إعداد للشبكة؛ أُضيف مستخدم HotSpot واحد فقط.',
     })
   } catch (error) {
-    if (createdByThisRequest && routerUserId && router?.connected) {
+    let cleanupFailed = false
+    if (creationAttempted && router?.connected) {
       try {
-        await router.write('/ip/hotspot/user/remove', `=.id=${routerUserId}`)
+        const candidates = routerUserId
+          ? [{ '.id': routerUserId, comment: `JASSAS-NET-CARD-TEST:${idempotencyKey}` }]
+          : rows(await router.write(['/ip/hotspot/user/print', `?name=${cardCode}`]))
+        const created = candidates.find(item =>
+          item['.id'] && item.comment === `JASSAS-NET-CARD-TEST:${idempotencyKey}`
+        )
+        if (created?.['.id']) {
+          await router.write('/ip/hotspot/user/remove', `=.id=${created['.id']}`)
+        }
       } catch {
+        cleanupFailed = true
         console.error('MikroTik test user compensation failed')
       }
     }
     const message = error instanceof Error ? error.message : ''
-    const safe = message.startsWith('عنوان الراوتر') ||
-      message.startsWith('العنوان غير') ||
-      message.startsWith('لم يتم العثور') ||
-      message.startsWith('لم نعثر') ||
-      message.startsWith('رقم الكرت موجود') ||
-      message.startsWith('تم إنشاء المستخدم') ||
-      message.startsWith('لم نستطع') ||
-      message.startsWith('تعذر التحقق')
-      ? message
-      : 'تعذر إنشاء كرت الاختبار. تحقق من صلاحيات write لحساب MikroTik ومن اتصال API-SSL.'
+    const safe = cleanupFailed
+      ? 'تعذر إكمال العملية وتعذر التراجع عن مستخدم الاختبار تلقائياً. افحص مستخدم HotSpot الذي يحمل تعليق JASSAS-NET-CARD-TEST قبل إعادة المحاولة.'
+      : message.startsWith('عنوان الراوتر') ||
+        message.startsWith('العنوان غير') ||
+        message.startsWith('لم يتم العثور') ||
+        message.startsWith('لم نعثر') ||
+        message.startsWith('رقم الكرت موجود') ||
+        message.startsWith('تم إنشاء المستخدم') ||
+        message.startsWith('لم نستطع') ||
+        message.startsWith('تعذر التحقق')
+        ? message
+        : 'تعذر إنشاء كرت الاختبار. تحقق من صلاحيات write لحساب MikroTik ومن اتصال API-SSL.'
     return reply({ success: false, message: safe }, 422)
   } finally {
     if (router?.connected) {
