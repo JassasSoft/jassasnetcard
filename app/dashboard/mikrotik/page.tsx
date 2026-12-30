@@ -31,6 +31,8 @@ export default function DashboardMikroTikPage() {
   const [reconnectingId, setReconnectingId] = useState<string | null>(null)
   const [diagnosingId, setDiagnosingId] = useState<string | null>(null)
   const [diagnostics, setDiagnostics] = useState<Record<string, Diagnostics>>({})
+  const [creatingTestCardId, setCreatingTestCardId] = useState<string | null>(null)
+  const [testCards, setTestCards] = useState<Record<string, { code: string; batchId: string; profile: string }>>({})
   const [error, setError] = useState('')
   const [connectMessage, setConnectMessage] = useState('')
   const [host, setHost] = useState('')
@@ -126,6 +128,46 @@ export default function DashboardMikroTikPage() {
       setError(cause instanceof Error ? cause.message : 'حدث خطأ أثناء فحص الجهاز.')
     } finally {
       setDiagnosingId(null)
+    }
+  }
+
+  const createTestCard = async (device: Device) => {
+    if (creatingTestCardId || connecting || reconnectingId || diagnosingId) return
+    setCreatingTestCardId(device.id)
+    setError('')
+    setConnectMessage('')
+    try {
+      const random = new Uint32Array(1)
+      window.crypto.getRandomValues(random)
+      const cardCode = String(10000000 + (random[0] % 90000000))
+      const idempotencyKey = window.crypto.randomUUID()
+      const response = await fetch('/api/mikrotik/test-card', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ deviceId: device.id, cardCode, idempotencyKey }),
+      })
+      const result = await response.json().catch(() => null)
+      if (response.status === 401) {
+        router.replace('/login?redirect=%2Fdashboard%2Fmikrotik')
+        return
+      }
+      if (!response.ok || result?.success !== true || !result.card) {
+        throw new Error(result?.message || 'تعذر إنشاء كرت الاختبار.')
+      }
+      setTestCards(current => ({
+        ...current,
+        [device.id]: {
+          code: String(result.card.code),
+          batchId: String(result.card.batchId),
+          profile: String(result.card.profile),
+        },
+      }))
+      setConnectMessage(result.message || 'تم إنشاء كرت الاختبار والتحقق منه.')
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'حدث خطأ أثناء إنشاء كرت الاختبار.')
+    } finally {
+      setCreatingTestCardId(null)
     }
   }
 
@@ -276,6 +318,23 @@ export default function DashboardMikroTikPage() {
                       <p>مدة التشغيل: {String(diagnostics[device.id].system.uptime ?? 'غير متاح')}</p>
                       <p>واجهات: {diagnostics[device.id].counts.interfaces ?? '—'} · عناوين: {diagnostics[device.id].counts.addresses ?? '—'} · Bridge: {diagnostics[device.id].counts.bridges ?? '—'} · DHCP: {diagnostics[device.id].counts.dhcpServers ?? '—'}</p>
                       <small>قراءة فقط؛ لم يتم تغيير أي إعداد في الراوتر.</small>
+                    </div>
+                  )}
+                  <button
+                    type="button"
+                    className="mikrotik-connect-button"
+                    onClick={() => void createTestCard(device)}
+                    disabled={!device.password_saved || Boolean(creatingTestCardId) || Boolean(reconnectingId) || Boolean(diagnosingId) || connecting}
+                  >
+                    {creatingTestCardId === device.id ? 'جارٍ إنشاء كرت ساعة والتحقق منه...' : 'إنشاء كرت اختبار حقيقي · ساعة واحدة'}
+                  </button>
+                  {testCards[device.id] && (
+                    <div className="mikrotik-diagnostics" role="status">
+                      <strong>كرت الاختبار الذي تم التحقق منه</strong>
+                      <p>رقم الكرت: <b dir="ltr">{testCards[device.id].code}</b></p>
+                      <p>اسم المستخدم: <b dir="ltr">{testCards[device.id].code}</b> · كلمة المرور: <b dir="ltr">{testCards[device.id].code}</b></p>
+                      <p>المدة: ساعة استخدام تراكمية · البروفايل: <b dir="ltr">{testCards[device.id].profile}</b></p>
+                      <small>تم حفظ الكرت في سجل المنصة. رقم الدفعة: {testCards[device.id].batchId}</small>
                     </div>
                   )}
                 </article>
