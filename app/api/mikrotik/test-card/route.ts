@@ -74,7 +74,6 @@ export async function POST(request: Request) {
   let deviceId = ''
   let cardCode = ''
   let idempotencyKey = ''
-  const ownershipComment = ''
 
   try {
     const auth = await createUserClient()
