@@ -9028,3 +9028,48 @@ html[data-auth-theme="dark"] .vault-success{color:#bbf7d0;background:rgba(20,83,
 [data-theme="dark"] .mikrotik-password-field button{background:rgba(37,99,235,.2);border-color:var(--jassas-dark-border);color:#bfdbfe}
 [data-theme="dark"] .mikrotik-security-note{color:var(--jassas-dark-text);background:rgba(199,160,82,.1)}
 @media(max-width:640px){.mikrotik-connect-form{grid-template-columns:minmax(0,1fr)}.mikrotik-port-badge{font-size:11px}.mikrotik-connect-form>.mikrotik-remember-option,.mikrotik-security-note,.mikrotik-connect-button,.mikrotik-success{grid-column:1}}
+
+
+/* JASSAS mobile studio header: reclaim vertical space above the live card. */
+@media (max-width: 600px) {
+  .print-cards-shell { padding: 8px !important; }
+  .print-cards-header {
+    display: flex !important;
+    align-items: center !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    gap: 8px !important;
+    margin-bottom: 10px !important;
+    padding: 9px 11px !important;
+    border-radius: 14px !important;
+  }
+  .print-cards-brand { flex: 1 1 auto !important; min-width: 0 !important; gap: 8px !important; }
+  .print-cards-brand .brand-logo,
+  .print-cards-brand [class*="logo"] { flex: 0 0 auto; }
+  .print-cards-brand-copy h1 {
+    margin: 0 !important;
+    font-size: 15px !important;
+    line-height: 1.35 !important;
+  }
+  .print-cards-brand-copy p { display: none !important; }
+  .print-cards-header-actions {
+    width: auto !important;
+    flex: 0 0 auto !important;
+    flex-wrap: nowrap !important;
+    gap: 6px !important;
+  }
+  .print-cards-back {
+    flex: 0 0 40px !important;
+    width: 40px !important;
+    min-width: 40px !important;
+    min-height: 40px !important;
+    padding: 6px !important;
+  }
+  .print-cards-preview {
+    top: 4px !important;
+    margin-bottom: 10px !important;
+    padding: 10px !important;
+    border-radius: 15px !important;
+  }
+  .print-cards-preview > div:first-child { gap: 8px !important; }
+}
