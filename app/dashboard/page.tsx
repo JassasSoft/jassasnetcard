@@ -483,11 +483,7 @@ export default function DashboardPage() {
               </span>
               <span className="dashboard-action-copy">
                 <strong>أجهزة MikroTik</strong>
-                <small>اعرض الأجهزة المحفوظة وحالة الاتصال الحالية</small>
-                <span className="dashboard-integration-status">
-                  <DashboardIcon name="alert" size={14} />
-                  أوامر الربط متوقفة لحين اكتمال التفويض الآمن
-                </span>
+                <small>اربط الراوتر مباشرة، وافحصه وأنشئ كرت اختبار لمدة ساعة</small>
               </span>
               <span className="dashboard-action-arrow"><DashboardIcon name="arrow" size={19} /></span>
             </button>
