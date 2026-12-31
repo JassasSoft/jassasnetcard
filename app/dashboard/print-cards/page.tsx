@@ -1882,7 +1882,7 @@ const fontFamilies: any = {
               ))}
             </div>
             <div className="jassas-template-grid">
-              {CARD_DESIGN_TEMPLATES.filter((template) => template.cardShape === formData.cardShape).map((template) => {
+              {CARD_DESIGN_TEMPLATES.filter((template) => template.category === templateCategory && template.cardShape === formData.cardShape).map((template) => {
                 const selected = activeDesignTemplate === template.id
                 const swatches: Record<string,string> = {
                   'plain-paper': 'linear-gradient(145deg,#ffffff 0%,#f8fafc 72%,#e5e7eb 100%)',
@@ -1916,7 +1916,7 @@ const fontFamilies: any = {
                 return (
                   <button key={template.id} type="button" aria-pressed={selected}
                     className={'jassas-template-card' + (selected ? ' is-selected' : '')}
-                    onClick={() => applyDesignSnapshot(template, template.id, templateCategory)}>
+                    onClick={() => applyDesignSnapshot(template, template.id, template.category)}>
                     <span className={'jassas-template-art jassas-template-art-' + template.id} data-template={template.id} data-category={template.category} style={{ background: swatches[template.id] }}>
                       <span className="jassas-template-art-inner"><b>JASSAS NET</b><strong>86 123456</strong><small>INTERNET CARD</small><span className="jassas-template-thumb-qr"><QRCode cardNumber="86123456" size={28} /></span></span>
                     </span>
